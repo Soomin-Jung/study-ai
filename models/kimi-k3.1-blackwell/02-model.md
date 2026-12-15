@@ -1,6 +1,5 @@
 # 02. Kimi K3.1 Pro — tensor shape에서 신경망을 복원하기
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3.1-blackwell/02-model.md) · 원전 및 수치 재검증 전.
 
 [이전](01-blackwell.md) · [목차](README.md) · [다음](03-cost-memory.md)
 

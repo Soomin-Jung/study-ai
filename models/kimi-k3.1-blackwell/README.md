@@ -1,6 +1,5 @@
 # Kimi K3.1 Pro × Blackwell Ultra
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3.1-blackwell/README.md) · 원전 및 수치 재검증 전.
 ## LLM Inference Engineering — 신경망에서 48-GPU 클러스터까지
 
 > [!IMPORTANT]

@@ -1,6 +1,5 @@
 # 00 — 기술 발전 계보
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/decision-models/00-lineage.md) · 원전 및 수치 재검증 전.
 
 [목차](README.md) · [다음: 의사결정 이론](01-decision-theory.md)
 

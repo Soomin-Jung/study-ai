@@ -1,11 +1,10 @@
 # 00c. GPU 메모리에서 실제 연산까지: Weight Tile, GEMM, KV Cache를 처음부터
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/00c-gpu-memory-weight-kv-tiling-from-zero.md) · 원전 및 수치 재검증 전.
 
 > 작성: 2026-11-03  
 > 독자: “SM Cache가 작으면 어떻게 거대한 Weight와 10GiB 이상의 KV를 계산하나?”에서 출발하는 LLM 서빙 엔지니어  
 > 선행: [행렬곱 원소별 계산과 FMA(00a)](00a-matrix-gemm-to-qkv-from-zero.md)  
-> 후속: [TP, KV Shard, All-Reduce 비용(00b)](00b-tp-and-llm-inference-cost-from-first-principles.md), [1회차 발표 플로우](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/presentation-session-01-hardware-attention-kv-cache.md)  
+> 후속: [TP, KV Shard, All-Reduce 비용(00b)](00b-tp-and-llm-inference-cost-from-first-principles.md), [1회차 발표 플로우](presentation-session-01-hardware-attention-kv-cache.md)  
 > 범위: Hopper 계열 GPU의 **설명용 실행 모델**, Qwen3.8-27B의 FFN/Full Attention 구성. 특정 vLLM 버전의 커널 트레이스와는 구분한다.
 
 <br>
@@ -442,5 +441,5 @@ HBM KV History → K/V Tile 64 Token씩(64 KiB/head)
 - Hopper H100의 L2 50MB, SM당 최대 Shared 228KB, Register File 256KB, SM 구조: https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/
 - NVIDIA FlashAttention Tile의 HBM→온칩 SRAM, QK/Softmax/PV 및 Online Softmax 설명: https://developer.nvidia.com/blog/co-designing-ai-model-attention-for-fast-interactive-long-context-inference
 - FlashAttention의 Tile 크기·Occupancy·Online Softmax 트레이드오프: https://developer.nvidia.com/blog/tuning-flash-attention-for-peak-performance-in-nvidia-cuda-tile/
-- Qwen3.8-27B의 config와 실제 Layer별 Projection/FFN/KV의 정의: [PR #27 종합 마스터 노트](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/LLM-serving-hardware-attention-master-notes.md) 12~15장.
+- Qwen3.8-27B의 config와 실제 Layer별 Projection/FFN/KV의 정의: [PR #27 종합 마스터 노트](LLM-serving-hardware-attention-master-notes.md) 12~15장.
 - 수치 170 MiB, 32/16/32 KiB, 167.969 MiB 및 10.498 GiB, Tile 40·136회 등은 **위 Shape/Byte 가정으로 계산한 산술값**. 특정 vLLM 커널의 실제 Load Transaction/Cache Hit를 측정한 값이 아니다.

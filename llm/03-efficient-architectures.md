@@ -1,8 +1,7 @@
 # 03. 효율적 아키텍처: 무엇을 계산하고 무엇을 기억할 것인가?
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/03-efficient-architectures.md) · 원전 및 수치 재검증 전.
 
-[목차](README.md) · [Attention 상세 학습서](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/README.md)
+[목차](README.md) · [Attention 상세 학습서](attention/README.md)
 
 현대 LLM의 혁신은 단순히 parameter 수를 늘리는 것이 아니다. 시퀀스 길이, 메모리, 연산, 학습 가능한 capacity, computational depth의 관계를 재설계한다.
 

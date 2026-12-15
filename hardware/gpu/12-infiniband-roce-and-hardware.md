@@ -1,6 +1,5 @@
 # 12. InfiniBand, RoCE와 GPU network 하드웨어
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/gpu-architecture/12-infiniband-roce-and-hardware.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-18  
 선행 문서: [RDMA와 GPUDirect RDMA](11-rdma-and-gpudirect-rdma.md)  

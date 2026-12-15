@@ -1,6 +1,5 @@
 # Core Forge — Root-to-System Learning Roadmap
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/core-forge/README.md) · 원전 및 수치 재검증 전.
 
 > 목적: 논문 속 수식을 외우는 수준을 넘어서, **수식이 어떤 정보를 표현·보존·제거·변환하는지 이해하고 그 의미를 Tensor → PyTorch → CUDA/GPU → LLM Serving → 분산 시스템까지 추적할 수 있는 엔지니어**가 되기 위한 길잡이 지도.
 
@@ -19,7 +18,7 @@
 - [수학 교재 인덱스](../mathematics/README.md) — 함수·미분, 활성화 함수와 도함수, 벡터·선형대수, 확률·정규화. SVG 그래프와 재현 코드 포함.
 - [VLM 원리와 기술 계보](../vlm/00-lineage.md) — 수학에서 시각 encoder와 멀티모달 LLM까지 연결하는 사례.
 
-- [LLM 기술 계보 및 원리 교재](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/README.md) — 확률적 언어 모델부터 Transformer, 학습, hybrid architecture 및 serving까지.
+- [LLM 기술 계보 및 원리 교재](../llm/README.md) — 확률적 언어 모델부터 Transformer, 학습, hybrid architecture 및 serving까지.
 
 <br>
 

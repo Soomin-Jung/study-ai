@@ -1,8 +1,7 @@
 # 03. 벡터·행렬·공간
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/core-forge/math/03-linear-algebra.md) · 원전 및 수치 재검증 전.
 
-[목차](README.md) · [GEMM과 QKV 실습](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/00a-matrix-gemm-to-qkv-from-zero.md)
+[목차](README.md) · [GEMM과 QKV 실습](../llm/attention/00a-matrix-gemm-to-qkv-from-zero.md)
 
 ![벡터 투영과 선형 변환](assets/geometry.svg)
 

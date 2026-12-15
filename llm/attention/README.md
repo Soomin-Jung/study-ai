@@ -1,9 +1,8 @@
 # Attention Architecture Study Guide
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/README.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-18  
-분류: `study/attention`  
+분류: `llm/attention`  
 범위: Transformer attention의 수학적 기반, Full/Softmax Attention, MQA/GQA/MLA, Local/Sparse/Compressed Attention, Linear/Recurrent Attention, DeltaNet/Gated DeltaNet/KDA, 주요 공개 LLM 적용 사례, 서빙 엔진 관점
 
 <br>
@@ -40,7 +39,7 @@
 | 0a | [행렬곱 완전 기초부터 Qwen3.8 Q/K/V까지](00a-matrix-gemm-to-qkv-from-zero.md) | GEMM α/β/C, FMA, Projection, **Q/K/V 생성·가중합·sqrt(d_k)·exp/Softmax**, CUDA Core/Tensor Core, Prefill/Decode 병목, LM Head/Logits, MHA/MQA/GQA 및 27B Cache |
 | 0c | [GPU HBM→L2→SM 메모리 구조와 Weight·KV Tile 초심자 교재](00c-gpu-memory-weight-kv-tiling-from-zero.md) | 170 MiB FFN Weight를 32 KiB Tile로 계산하는 과정, 실제 GEMM Shape, 172K KV 10.498 GiB의 작은 구간 조회와 Bandwidth 비용 |
 | 0b | [TP=1부터 TP=N까지: FFN·Attention 분할, KV Cache와 통신 Byte 계산](00b-tp-and-llm-inference-cost-from-first-principles.md) | **FMA→2MNK, FFN/GQA FLOPs, TP Feature·Head Sharding, KV 복제와 All-Reduce**, H200 Bound를 수학부터 연결 |
-| 발표 | [1회차 발표 마스터 플로우 — Hardware / Attention / KV Cache](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/presentation-session-01-hardware-attention-kv-cache.md) | **18슬라이드·74분**: GEMM→Tensor Core→FFN/QKV→KV→Prefill/Decode→TP→하드웨어 한계. Recurrent State는 후속 회차 |
+| 발표 | [1회차 발표 마스터 플로우 — Hardware / Attention / KV Cache](presentation-session-01-hardware-attention-kv-cache.md) | **18슬라이드·74분**: GEMM→Tensor Core→FFN/QKV→KV→Prefill/Decode→TP→하드웨어 한계. Recurrent State는 후속 회차 |
 | 1 | [01-full-attention.md](01-full-attention.md) | MHA/MQA/GQA와 KV cache는 무엇인가? |
 | 2 | [02-mla-low-rank-attention.md](02-mla-low-rank-attention.md) | MLA는 어떻게 token별 KV를 latent로 압축하는가? |
 | 3 | [03-linear-recurrent-attention.md](03-linear-recurrent-attention.md) | Linear Attention에서 DeltaNet/GDN/KDA까지 어떻게 이어지는가? |
@@ -51,7 +50,7 @@
 | 8 | [13-other-major-models.md](13-other-major-models.md) | Llama, Gemma, Mistral, MiniMax, gpt-oss는 어떤 선택을 했는가? |
 | 9 | [90-serving-engineer-view.md](90-serving-engineer-view.md) | 모델 attention이 실제 추론 인프라에 어떤 비용으로 나타나는가? |
 | 10 | [99-papers-and-glossary.md](99-papers-and-glossary.md) | 원 논문과 용어를 어디서 다시 확인하는가? |
-| 11 | [Qwen3.8 27B 기반 Attention 종합 마스터 노트](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/LLM-serving-hardware-attention-master-notes.md) | 밀집 모델의 Attention 수식과 KV 및 recurrent state, GPU 메모리와 통신 병목, 170K 운영 계산 |
+| 11 | [Qwen3.8 27B 기반 Attention 종합 마스터 노트](LLM-serving-hardware-attention-master-notes.md) | 밀집 모델의 Attention 수식과 KV 및 recurrent state, GPU 메모리와 통신 병목, 170K 운영 계산 |
 
 
 ---
@@ -232,22 +231,13 @@ Attention 이름이 많아지는 이유는 서로 다른 최적화 축이 섞여
 
 <br>
 
-## 8. 이 문서를 읽고 나서 답할 수 있어야 하는 질문
+## 원리와 최신 구현을 연결하는 교재
 
-- `num_attention_heads=96`, `num_key_value_heads=8`, `head_dim=128`이면 BF16 KV cache는 token/layer당 몇 byte인가?
-- GQA가 KV cache를 줄이는데도 왜 full attention의 $O(T^2)$ prefill 문제는 그대로인가?
-- MLA의 `kv_lora_rank=512`가 단순히 KV head를 512개 쓴다는 뜻이 아닌 이유는 무엇인가?
-- DeepSeek MLA의 decoupled RoPE와 matrix absorption은 어떤 문제를 해결하는가?
-- Linear attention에서 $\sum_i k_i v_i^\top$를 먼저 계산할 수 있는 이유는 무엇인가?
-- Delta Rule이 단순 additive update보다 associative recall에 유리한 이유는 무엇인가?
-- Gated DeltaNet의 scalar decay와 KDA의 channel-wise decay는 표현력 면에서 무엇이 다른가?
-- Qwen3.6의 `full_attention_interval=4`가 실제 64-layer stack에서 무엇을 의미하는가?
-- Kimi-K3의 69 KDA + 24 MLA를 3:1 패턴으로 표현할 때 마지막 MLA가 왜 별도로 하나 더 생기는가?
-- DSA와 DeepSeek-V4 CSA는 둘 다 indexer를 쓰는데 무엇이 압축되고 무엇이 sparse한가?
-- HCA는 sparse attention이 아닌데도 1M context에서 비용이 낮아지는 이유는 무엇인가?
-- FlashAttention이 $O(T^2)$ attention을 $O(T)$ attention으로 바꾸지 않는 이유는 무엇인가?
-- recurrent state를 사용하는 모델에서 prefix caching과 speculative rollback이 왜 더 복잡해지는가?
+- [점수에서 가중합까지](05-from-score-to-attention.md)
+- [Attention 상태와 물리 비용](06-state-and-cost.md)
+- [순환 상태와 선택적 조회](07-recurrence-and-sparsity.md)
+- [실행 경계와 2026년 backend 동향](08-runtime-and-backends.md)
+- [종합 마스터 노트](LLM-serving-hardware-attention-master-notes.md) — 2026년 11월 작성 사례와 수치 유도
+- [기술교류회 발표 설계](presentation-session-01-hardware-attention-kv-cache.md)
 
-이 질문에 수식과 serving 관점 모두로 답할 수 있다면, attention 메커니즘을 모델 이름이 아니라 구조로 이해한 상태에 가깝다.
-
-[LLM 홈](../README.md) · [수학](../../mathematics/README.md) · [Inference](../../inference/README.md)
+기존 모델별 사례는 작성 시점의 분석으로 읽고, 최신 checkpoint의 config와 실제 backend 선택을 확인한다.

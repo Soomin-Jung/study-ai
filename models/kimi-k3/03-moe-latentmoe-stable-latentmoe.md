@@ -1,6 +1,5 @@
 # 03. Sparse MoE → LatentMoE → Stable LatentMoE
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3/03-moe-latentmoe-stable-latentmoe.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-19  
 상위 문서: [Kimi K3 Study Guide](README.md)

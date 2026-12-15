@@ -1,6 +1,5 @@
 # 02. CUDA 실행 모델과 SM: thread가 실제 hardware에서 실행되는 법
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/gpu-architecture/02-cuda-execution-model-and-sm.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-18  
 선행 문서: [보드에서 SM까지](01-physical-anatomy-and-hierarchy.md)  

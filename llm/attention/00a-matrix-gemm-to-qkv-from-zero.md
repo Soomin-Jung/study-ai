@@ -1,11 +1,10 @@
 # 행렬곱을 처음 배우는 사람을 위한 GEMM → Self-Attention → MHA/MQA/GQA
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/00a-matrix-gemm-to-qkv-from-zero.md) · 원전 및 수치 재검증 전.
 
 > **학습 대상:** 행렬의 행·열을 구분하는 것부터 처음 배우는 LLM Serving Engineer  
 > **예제 모델:** [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) — **텍스트 언어 백본 기준**  
 > **작성/공식 설정 확인:** 2026-11-02  
-> **이 문서의 위치:** [Attention 학습 지도](README.md) → 이 기초 실습 → [Full Attention 심화](01-full-attention.md) → [서빙 종합 노트](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/LLM-serving-hardware-attention-master-notes.md)  
+> **이 문서의 위치:** [Attention 학습 지도](README.md) → 이 기초 실습 → [Full Attention 심화](01-full-attention.md) → [서빙 종합 노트](LLM-serving-hardware-attention-master-notes.md)  
 > **범위:** CUDA 커널 프로그래밍이 아닌 **숫자 하나가 어디에서 어떻게 계산되는지** 이해하는 것
 
 <br>
@@ -1779,13 +1778,13 @@ Full Attention 16개 층, KV head 4, head dimension 256, BF16일 때 1 token의 
 - 같은 산술 FLOPs여도 왜 작은 Decode Batch에서 Weight를 읽는 시간이 커지는가?
 - FlashAttention은 왜 $QK^\top$의 수학적 형태를 유지하면서 HBM IO를 줄일 수 있는가?
 
-위 질문은 [Full Attention](01-full-attention.md), [Linear/Recurrent Attention](03-linear-recurrent-attention.md), [LLM 서빙 종합 마스터 노트](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/LLM-serving-hardware-attention-master-notes.md)에 이어진다.
+위 질문은 [Full Attention](01-full-attention.md), [Linear/Recurrent Attention](03-linear-recurrent-attention.md), [LLM 서빙 종합 마스터 노트](LLM-serving-hardware-attention-master-notes.md)에 이어진다.
 
 ---
 
 # 참고자료 / 출처
 
-**기존 교재에서 계승한 내용:** `GEMM / Projection / Prefill·Decode / Attention / KV Cache / Qwen 회계`의 논리 구조는 이 저장소의 [LLM 서빙과 Attention 종합 마스터 노트](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/LLM-serving-hardware-attention-master-notes.md) 2, 4–7, 12–14장과 첨부된 2026-11-02 판본을 따른다. 행렬곱의 손계산·2-token Attention·설명용 numeric matrix는 **본 문서에서 학습을 위해 새로 구성한 예제**다.
+**기존 교재에서 계승한 내용:** `GEMM / Projection / Prefill·Decode / Attention / KV Cache / Qwen 회계`의 논리 구조는 이 저장소의 [LLM 서빙과 Attention 종합 마스터 노트](LLM-serving-hardware-attention-master-notes.md) 2, 4–7, 12–14장과 첨부된 2026-11-02 판본을 따른다. 행렬곱의 손계산·2-token Attention·설명용 numeric matrix는 **본 문서에서 학습을 위해 새로 구성한 예제**다.
 
 **공식/외부 검증 자료:**
 

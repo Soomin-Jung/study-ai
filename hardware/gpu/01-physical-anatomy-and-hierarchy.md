@@ -1,6 +1,5 @@
 # 01. 보드에서 SM까지: GPU는 실제로 어떻게 생겼는가
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/gpu-architecture/01-physical-anatomy-and-hierarchy.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-18  
 선행 문서: [GPU를 보는 다섯 개의 축](00-mental-model-and-terms.md)  

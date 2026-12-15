@@ -1,6 +1,5 @@
 # 09. Flash vs Pro — Runtime Profile
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/09-flash-vs-pro-runtime-profile.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-25
 

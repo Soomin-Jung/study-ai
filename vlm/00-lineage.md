@@ -1,6 +1,5 @@
 # VLM 기술 계보 — 논문이 현대 모델이 되는 과정
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/vlm/00-lineage.md) · 원전 및 수치 재검증 전.
 
 [본문](README.md) · [수학의 뿌리](../mathematics/README.md)
 

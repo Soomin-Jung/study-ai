@@ -12,4 +12,4 @@
 | [Kimi K3.1 / Blackwell](kimi-k3.1-blackwell/README.md) | 하드웨어, memory/cost, deployment |
 | [Qwen4 35B A3B](qwen4-35b-a3b/README.md) | architecture, LM head, inference cost |
 
-실제 운영 및 버전 migration 기록은 [temp](https://github.com/Soomin-Jung/temp)에 보존한다.
+실제 운영 및 버전 migration 기록은 운영 기록에 보존한다.

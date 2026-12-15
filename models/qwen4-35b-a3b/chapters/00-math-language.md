@@ -1,6 +1,5 @@
 # 00 · 수식 읽는 법 — 이 교재의 공통 언어
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/qwen4-35b-a3b/chapters/00-math-language.md) · 원전 및 수치 재검증 전.
 
 > **Qwen4 Inference Engineering · 제3판**  
 > [학습 지도](../README.md) · 다음: [01. 수학과 Transformer](01-foundations.md)

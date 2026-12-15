@@ -1,6 +1,5 @@
 # 05. MTP, DSpark & Speculative Decoding
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/05-mtp-dspark-and-speculative-decoding.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-25
 
@@ -289,7 +288,7 @@ checkpoint load
 
 상세 runtime 버전 분석은 기존 문서 참고:
 
-- [DSpark checkpoint와 vLLM 구현 차이](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/notes/2026-08-18-dspark-checkpoint-and-vllm-implementation.md)
+- DSpark checkpoint와 vLLM 구현 차이
 
 ---
 
@@ -375,4 +374,4 @@ dependency와 verification cost까지 함께 최적화하자"
 - DSpark paper: https://arxiv.org/abs/2607.05147
 - Flash-0731 model/config: https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731
 - Pro-0813 model/config: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813
-- Runtime 상세: [2026-08-18-dspark-checkpoint-and-vllm-implementation.md](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/notes/2026-08-18-dspark-checkpoint-and-vllm-implementation.md)
+- Runtime 상세: 2026-08-18-dspark-checkpoint-and-vllm-implementation.md

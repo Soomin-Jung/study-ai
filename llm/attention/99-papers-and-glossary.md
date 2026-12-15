@@ -1,6 +1,5 @@
 # 99. 논문 읽기 순서, 수식 Cheat Sheet, 용어집
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/99-papers-and-glossary.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)

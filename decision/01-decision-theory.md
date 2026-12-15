@@ -1,6 +1,5 @@
 # 01 — 확률적 추정과 최적 행동
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/decision-models/01-decision-theory.md) · 원전 및 수치 재검증 전.
 
 [목차](README.md) · [다음](02-neural-classification.md)
 

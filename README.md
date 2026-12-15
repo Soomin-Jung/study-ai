@@ -2,7 +2,7 @@
 
 수학적 원리부터 모델의 학습과 추론, 하드웨어, 분산 서빙, 서비스 아키텍처까지 연결하는 기술 지식 체계다. 공식이나 설정값을 외우는 대신 **문제 정의 → 대안 → 수식 유도 → 계산 → 구현 → 검증** 순서로 이해한다.
 
-[학습 지도](learning-paths/README.md) · [개념 인덱스](concepts/README.md) · [작성 규약](CONTRIBUTING.md) · [이관 기록](migration/README.md)
+[학습 지도](learning-paths/README.md) · [개념 인덱스](concepts/README.md) · [작성 규약](CONTRIBUTING.md)
 
 ~~~mermaid
 flowchart TD
@@ -44,7 +44,7 @@ flowchart TD
 
 ## 범위
 
-이 저장소는 공개 학술·기술 지식의 정본이다. 실제 운영 계약, 내부 환경, 장애 및 프로젝트 기록은 [temp](https://github.com/Soomin-Jung/temp)에 둔다. 교재의 완성도와 최신성은 별도로 관리하며, 검증하지 않은 모델 스펙과 버전별 사실은 확정하지 않는다.
+이 저장소는 공개 학술·기술 지식의 정본이다. 실제 운영 계약, 비공개 환경과 프로젝트 기록은 이 교재의 범위에 포함하지 않는다. 교재의 완성도와 최신성은 별도로 관리하며, 검증하지 않은 모델 스펙과 버전별 사실은 확정하지 않는다.
 
 <br>
 

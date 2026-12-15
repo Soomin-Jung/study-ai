@@ -1,6 +1,5 @@
 # Decision Models — 판단의 근원에서 AI Serving까지
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/decision-models/README.md) · 원전 및 수치 재검증 전.
 
 > 2026-12-16 KST | 확률을 추정하는 모델과 실제 행동을 결정하는 시스템을 구분한다.
 
@@ -22,7 +21,7 @@ LLM이 문장을 만들어야만 판단할 수 있는 것은 아니다. 그러�
 | 7 | [실험과 실습](07-labs.md) | 확률·비용·coverage 실험 및 모델 비교 |
 | 8 | [발전 방향과 연구 질문](08-frontier.md) | 실제 판단 시스템의 미래를 가설로 검증 |
 
-기초가 부족하면 [Core Forge](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/core-forge/README.md), [AI Mathematics](../mathematics/README.md), [Attention](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/README.md)으로 내려간다. GPU 최적화는 [Serving Optimization](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/README.md), 멀티모달 입력은 [VLM](../vlm/README.md)과 연결한다.
+기초가 부족하면 [Core Forge](../learning-paths/core-forge.md), [AI Mathematics](../mathematics/README.md), [Attention](../llm/attention/README.md)으로 내려간다. GPU 최적화는 [Serving Optimization](../deployment/optimization/README.md), 멀티모달 입력은 [VLM](../vlm/README.md)과 연결한다.
 
 ```mermaid
 flowchart TD

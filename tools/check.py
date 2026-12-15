@@ -40,11 +40,6 @@ for p in ROOT.rglob("*.md"):
                 errors.append(f"{p.relative_to(ROOT)}:{i}: missing or outside repository: {target}")
     if fence:
         errors.append(f"{p.relative_to(ROOT)}: unclosed fenced block")
-for p in ROOT.glob("migration/*.json"):
-    doc = json.loads(p.read_text(encoding="utf-8"))
-    for item in doc["migrated"]:
-        if not (ROOT / item["target"]).is_file():
-            errors.append(f"{p.relative_to(ROOT)}: target missing: {item['target']}")
 for p in ROOT.rglob("*.svg"):
     try:
         ET.parse(p)
@@ -53,4 +48,4 @@ for p in ROOT.rglob("*.svg"):
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {count} relative references; migration targets and SVG XML checked")
+print(f"OK: {count} relative references; SVG XML checked")

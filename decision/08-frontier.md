@@ -1,6 +1,5 @@
 # 08 — 향후 발전 방향과 반증 가능한 연구 질문
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/decision-models/08-frontier.md) · 원전 및 수치 재검증 전.
 
 [목차](README.md)
 

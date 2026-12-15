@@ -1,6 +1,5 @@
 # 01. 함수, 미분, 최적화
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/core-forge/math/01-functions-calculus.md) · 원전 및 수치 재검증 전.
 
 [목차](README.md) · [다음: 활성화 함수](02-activations.md)
 

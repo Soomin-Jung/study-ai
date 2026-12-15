@@ -1,6 +1,5 @@
 # VLM 실습: 수식에서 실제 모델까지
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/vlm/LABS.md) · 원전 및 수치 재검증 전.
 
 [학습서 본문](README.md) | [수치 실습 코드](labs.py)
 

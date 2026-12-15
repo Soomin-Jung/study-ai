@@ -1,6 +1,5 @@
 # 02. Hybrid Attention — SWA, CSA, HCA, DSA
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/02-hybrid-attention-csa-hca-dsa.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-25
 

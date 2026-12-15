@@ -1,6 +1,5 @@
 # 07 — 실습: 수치에서 시스템 검증으로
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/decision-models/07-labs.md) · 원전 및 수치 재검증 전.
 
 [목차](README.md) · [다음](08-frontier.md)
 

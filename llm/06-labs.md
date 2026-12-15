@@ -1,6 +1,5 @@
 # 06. 구현하고 반증하기
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/06-labs.md) · 원전 및 수치 재검증 전.
 
 [목차](README.md) · [CPU 실습 코드](labs.py)
 
@@ -57,7 +56,7 @@ head_dim,cache_dtype,cache_bytes_per_token,state_bytes_per_sequence,
 expert_count,active_experts,intermediate_dim,loop_count
 ~~~
 
-config가 동일하더라도 actual engine kernel, cache spec, parallelism에 따라 메모리/latency가 달라진다. [최신 사례](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/notes/2026-12-16-frontier.md)에서 의문을 선택하여 실제 소스와 profiler로 확인한다.
+config가 동일하더라도 actual engine kernel, cache spec, parallelism에 따라 메모리/latency가 달라진다. 최신 사례에서 의문을 선택하여 실제 소스와 profiler로 확인한다.
 
 <br>
 

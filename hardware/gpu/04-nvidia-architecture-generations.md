@@ -1,6 +1,5 @@
 # 04. NVIDIA GPU 세대와 주요 제품 비교
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/gpu-architecture/04-nvidia-architecture-generations.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-18  
 선행 문서: [메모리와 데이터 이동](03-memory-and-data-movement.md)  

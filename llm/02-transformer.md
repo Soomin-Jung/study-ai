@@ -1,8 +1,7 @@
 # 02. Transformer를 하나의 수학적 프로그램으로 읽기
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/02-transformer.md) · 원전 및 수치 재검증 전.
 
-[목차](README.md) · [Attention 상세 교재](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/README.md) · [활성화 함수](../mathematics/02-activations.md)
+[목차](README.md) · [Attention 상세 교재](attention/README.md) · [활성화 함수](../mathematics/02-activations.md)
 
 <br>
 

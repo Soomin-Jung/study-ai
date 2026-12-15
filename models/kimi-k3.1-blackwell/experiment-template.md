@@ -1,6 +1,5 @@
 # Experiment record
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3.1-blackwell/experiment-template.md) · 원전 및 수치 재검증 전.
 
 > [!NOTE]
 > 모든 실측은 이 양식을 복제한다. 공개 저장소에 내부 주소, 고객사 자료, prompt 원문, credential, 구매 원가 또는 비공개 서비스 수치를 기록하지 않는다.

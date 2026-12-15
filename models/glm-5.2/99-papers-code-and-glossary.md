@@ -1,6 +1,5 @@
 # 99. Papers, Code & Glossary
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/glm-5.2/99-papers-code-and-glossary.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-25
 
@@ -296,10 +295,10 @@ GLM-5.2와 Kimi K3는 같은 문제를 다른 방식으로 푼다.
 
 관련 Kimi 문서:
 
-- [Kimi K3 Study Guide](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3/README.md)
-- [Kimi Linear Bridge](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3/02-kimi-linear-bridge.md)
-- [Kimi MoE / LatentMoE](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3/03-moe-latentmoe-stable-latentmoe.md)
-- [Kimi Systems & Serving](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3/09-k3-systems-and-serving.md)
+- [Kimi K3 Study Guide](../kimi-k3/README.md)
+- [Kimi Linear Bridge](../kimi-k3/02-kimi-linear-bridge.md)
+- [Kimi MoE / LatentMoE](../kimi-k3/03-moe-latentmoe-stable-latentmoe.md)
+- [Kimi Systems & Serving](../kimi-k3/09-k3-systems-and-serving.md)
 
 특히 long-context comparison에서:
 
