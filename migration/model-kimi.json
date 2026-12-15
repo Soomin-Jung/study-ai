@@ -1,0 +1,55 @@
+{
+  "source": "Soomin-Jung/temp",
+  "source_commit": "a700045beb4162728e56a5bf89cfdbcf4eb4cf35",
+  "migrated": [
+    {
+      "source": "models/kimi-k3/00-lineage-and-study-map.md",
+      "target": "models/kimi-k3/00-lineage-and-study-map.md"
+    },
+    {
+      "source": "models/kimi-k3/01-kimi-k2-foundation.md",
+      "target": "models/kimi-k3/01-kimi-k2-foundation.md"
+    },
+    {
+      "source": "models/kimi-k3/02-kimi-linear-bridge.md",
+      "target": "models/kimi-k3/02-kimi-linear-bridge.md"
+    },
+    {
+      "source": "models/kimi-k3/03-moe-latentmoe-stable-latentmoe.md",
+      "target": "models/kimi-k3/03-moe-latentmoe-stable-latentmoe.md"
+    },
+    {
+      "source": "models/kimi-k3/04-attention-residuals-depth-mixing.md",
+      "target": "models/kimi-k3/04-attention-residuals-depth-mixing.md"
+    },
+    {
+      "source": "models/kimi-k3/05-native-multimodal-lineage.md",
+      "target": "models/kimi-k3/05-native-multimodal-lineage.md"
+    },
+    {
+      "source": "models/kimi-k3/06-optimization-scaling-and-pretraining.md",
+      "target": "models/kimi-k3/06-optimization-scaling-and-pretraining.md"
+    },
+    {
+      "source": "models/kimi-k3/07-posttraining-agentic-rl-and-speculative.md",
+      "target": "models/kimi-k3/07-posttraining-agentic-rl-and-speculative.md"
+    },
+    {
+      "source": "models/kimi-k3/08-k3-architecture-reconstruction.md",
+      "target": "models/kimi-k3/08-k3-architecture-reconstruction.md"
+    },
+    {
+      "source": "models/kimi-k3/09-k3-systems-and-serving.md",
+      "target": "models/kimi-k3/09-k3-systems-and-serving.md"
+    },
+    {
+      "source": "models/kimi-k3/99-papers-and-glossary.md",
+      "target": "models/kimi-k3/99-papers-and-glossary.md"
+    },
+    {
+      "source": "models/kimi-k3/README.md",
+      "target": "models/kimi-k3/README.md"
+    }
+  ],
+  "retained": []
+}
