@@ -6,6 +6,8 @@
 선행 문서: [Numerical Precision과 Tensor Core](05-numerical-precision-and-tensor-cores.md)  
 다음 문서: [LLM Serving 병목 진단](07-llm-serving-bottleneck-diagnosis.md)
 
+<br>
+
 ## 1. 메트릭은 여섯 층으로 나눈다
 
 ```mermaid
@@ -18,6 +20,8 @@ flowchart TD
 ```
 
 GPU 메트릭만으로 사용자가 느끼는 성능을 설명할 수 없다. 반대로 서비스 latency만으로 hardware 병목을 특정할 수도 없다. 같은 시간축에 여섯 층을 맞춰야 한다.
+
+<br>
 
 ## 2. 도구별 역할
 
@@ -32,6 +36,8 @@ GPU 메트릭만으로 사용자가 느끼는 성능을 설명할 수 없다. �
 | Application metrics | request, token, batch, cache, queue | 사용자 가치와 직접 연결 | hardware 원인은 별도 분석 필요 |
 
 권장 순서는 `서비스 지표 → DCGM/NVML → Nsight Systems → Nsight Compute`다. 처음부터 모든 kernel counter를 수집하는 것은 원인 탐색보다 noise를 늘릴 수 있다.
+
+<br>
 
 ## 3. nvidia-smi의 utilization
 
@@ -70,6 +76,8 @@ Framebuffer/device memory의 할당 용량이다.
 
 GPU framebuffer를 CPU 또는 peer PCIe device가 접근하도록 mapping한 aperture 사용량이다. application의 총 HBM allocation이나 전송량이 아니다.
 
+<br>
+
 ## 4. DCGM profiling metric의 정의
 
 실제 지원 field와 동시에 수집 가능한 group은 GPU에서 확인한다. Ampere 및 이전 세대의 일부 subgroup은 같은 hardware resource를 공유해 동시에 watch할 수 없다. Hopper 이후 GPM 기반 GPU는 나열된 profiling group을 함께 수집할 수 있지만, 정적 가정보다 `profile --list` 결과를 기준으로 삼는다.
@@ -95,6 +103,8 @@ dcgmi profile -l -i 0
 
 NVIDIA 문서상 SM Active 0.8 이상은 효율적 사용의 필요조건이 될 수 있지만 충분조건은 아니다. 0.5 미만은 낮은 활용 가능성을 시사하지만 작은 latency-sensitive workload에는 의도된 상태일 수 있다. 이 값을 universal alert threshold로 고정하지 않는다.
 
+<br>
+
 ## 5. 핵심 조합을 읽는 법
 
 | SM Active | Tensor Active | DRAM Active | 가능한 1차 가설 | 다음 확인 |
@@ -107,6 +117,8 @@ NVIDIA 문서상 SM Active 0.8 이상은 효율적 사용의 필요조건이 될
 | 높음 | 높음 | 높음 | compute와 memory가 모두 강한 tiled workload | Roofline에서 실제 제한 확인 |
 
 이 표는 결론이 아니라 profiling 방향이다. `DRAM Active가 높다 = memory-bound`도 충분하지 않다. compute도 동시에 포화됐거나 memory traffic은 자주 발생하지만 byte throughput이 낮을 수 있다.
+
+<br>
 
 ## 6. Occupancy와 scheduler metric
 
@@ -135,6 +147,8 @@ Warp stall reason은 issue가 제대로 되지 않을 때만 깊게 본다. stal
 - memory throttle / MIO throttle: memory instruction path 압력
 
 정확한 metric 이름과 정의는 GPU 세대와 Nsight 버전에서 확인한다.
+
+<br>
 
 ## 7. Memory metric
 
@@ -169,6 +183,8 @@ requested byte와 DRAM에서 실제 전송된 byte가 다르면 coalescing, cach
 - hit rate가 낮아도 streaming workload가 peak HBM bandwidth에 가까우면 정상일 수 있음
 - L2 hit가 높아도 L2 bandwidth 또는 serialization이 병목일 수 있음
 
+<br>
+
 ## 8. Power, clock, temperature
 
 | Metric | 의미 | 함께 볼 값 |
@@ -190,6 +206,8 @@ Energy\ per\ token=\frac{Power\ (J/s)}{output\ tokens/s}
 ```
 
 power가 낮다는 사실은 효율이 좋다는 뜻일 수도 있고 GPU에 일이 부족하다는 뜻일 수도 있다.
+
+<br>
 
 ## 9. PCIe, NVLink, NVSwitch health
 
@@ -218,6 +236,8 @@ power가 낮다는 사실은 효율이 좋다는 뜻일 수도 있고 GPU에 일
 - GPU fabric registration/completion state
 
 GPU 8개가 `nvidia-smi`에 보이는 것과 NVSwitch fabric에 모두 정상 등록된 것은 다른 상태다.
+
+<br>
 
 ## 10. ECC, row remap, XID
 
@@ -253,6 +273,8 @@ XID는 NVIDIA driver가 보고하는 GPU error event 번호다. 번호만 보고
 4. ECC, PCIe, NVLink, kernel log, application error와 상관 분석
 5. 반복성과 workload 재현 여부 기록
 
+<br>
+
 ## 11. Sampling과 Prometheus 해석
 
 ### 11.1 Sample interval
@@ -284,6 +306,8 @@ increase(DCGM_FI_DEV_PCIE_REPLAY_COUNTER[10m])
 - pod label이 바뀌면 time series가 갈라질 수 있다.
 - MIG/time-slicing은 process/container attribution 제약이 있다.
 - DCGM profiling counter와 Nsight가 동시에 hardware counter를 요구하면 충돌할 수 있다.
+
+<br>
 
 ## 12. 권장 production metric set
 
@@ -333,13 +357,7 @@ increase(DCGM_FI_DEV_PCIE_REPLAY_COUNTER[10m])
 - KV usage와 prefix/cache hit
 - NCCL/parallel rank별 step time
 
-## 13. 자가 점검
-
-1. `GPU Util=100%`의 정확한 분모는 무엇인가?
-2. `SM Active=90%, Occupancy=25%`가 논리적으로 가능한가?
-3. `DRAM Active=80%`는 H200에서 정확히 3.84 TB/s를 달성했다는 뜻인가?
-4. 누적 PCIe replay counter가 10이라는 사실과 10분 동안 10 증가했다는 사실 중 어느 쪽이 더 중요한가?
-5. DCGM scrape interval만 줄이면 hardware counter의 시간 해상도가 항상 높아지는가?
+<br>
 
 ## 14. 주요 원문
 

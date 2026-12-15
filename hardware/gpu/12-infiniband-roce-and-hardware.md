@@ -6,6 +6,8 @@
 선행 문서: [RDMA와 GPUDirect RDMA](11-rdma-and-gpudirect-rdma.md)  
 다음 문서: [NCCL·집단통신·관측 실습](13-nccl-collectives-observability-labs.md)
 
+<br>
+
 ## 1. InfiniBand는 `빠른 케이블`이 아니라 fabric architecture다
 
 InfiniBand(IB)는 link, packet, routing, transport, subnet management, QoS, verbs programming model을 함께 정의하는 interconnect architecture다. GPU cluster에서는 GPU가 IB packet을 직접 송수신하는 것이 아니라 HCA가 GPU memory를 DMA하고 IB fabric에 packet을 보낸다.
@@ -19,6 +21,8 @@ flowchart LR
 ```
 
 GPU↔HCA는 PCIe/GDRDMA 문제이고 HCA↔HCA는 InfiniBand fabric 문제다.
+
+<br>
 
 ## 2. InfiniBand fabric 구성요소
 
@@ -35,6 +39,8 @@ GPU↔HCA는 PCIe/GDRDMA 문제이고 HCA↔HCA는 InfiniBand fabric 문제다.
 
 한 IB subnet에는 active SM이 필요하다. redundancy를 위해 여러 SM을 둘 수 있지만 master 하나가 subnet을 관리하고 나머지는 standby 상태가 된다.
 
+<br>
+
 ## 3. port가 Active가 되기까지
 
 ```mermaid
@@ -46,6 +52,8 @@ flowchart TD
 ```
 
 케이블과 signal이 정상이어도 SM이 없으면 port가 `INIT`에 머물 수 있다. 반대로 port가 `ACTIVE`여도 route imbalance, congestion, error counter 때문에 application 성능이 나쁠 수 있다.
+
+<br>
 
 ## 4. InfiniBand의 식별자와 격리
 
@@ -61,6 +69,8 @@ flowchart TD
 
 P_Key는 VLAN과 비슷한 격리 목적이 있지만 wire architecture와 membership semantics가 다르다. 보안 설계에서는 P_Key만으로 모든 host/application 격리가 해결된다고 가정하지 않는다.
 
+<br>
+
 ## 5. SL, VL과 credit flow control
 
 InfiniBand packet은 0–15의 Service Level을 표시할 수 있고 switch는 ingress/egress 조건에 따라 SL을 output Virtual Lane으로 mapping한다.
@@ -72,11 +82,15 @@ InfiniBand packet은 0–15의 Service Level을 표시할 수 있고 switch는 i
 
 Receiver가 buffer credit을 광고하고 sender는 credit가 있을 때 전송한다. 이 link-level credit flow control이 일반적인 buffer overflow loss를 방지하지만 congestion 자체를 제거하지는 않는다. 여러 flow가 같은 egress를 요구하면 queueing과 `PortXmitWait`가 증가할 수 있다.
 
+<br>
+
 ## 6. MTU와 message segmentation
 
 IB path MTU는 port와 path record가 허용하는 값으로 결정되며 일반적으로 256 B에서 4096 B 범위의 discrete 값이다. application의 1 GiB tensor가 하나의 packet이 되는 것은 아니다. HCA가 transport message를 MTU 크기의 packet으로 나누고 수신 쪽에서 처리한다.
 
 작은 MTU는 header 비중과 packet rate를 높이고, 큰 MTU는 효율을 높일 수 있지만 path의 모든 hop이 지원해야 한다. `ibv_devinfo`의 active MTU와 subnet policy를 함께 본다.
+
+<br>
 
 ## 7. InfiniBand 세대와 port rate
 
@@ -95,6 +109,8 @@ IB path MTU는 port와 path record가 허용하는 값으로 결정되며 일반
 
 `NDR200`, port split, lane 수가 다른 구성도 있다. adapter card aggregate, port별 rate, cable lane breakout을 제품 OPN과 실제 `active_speed/active_width`로 확인한다.
 
+<br>
+
 ## 8. RoCE는 Ethernet 위의 RDMA transport다
 
 RoCE(RDMA over Converged Ethernet)는 Ethernet NIC와 switch fabric 위에 RDMA semantics를 제공한다.
@@ -105,6 +121,8 @@ RoCE(RDMA over Converged Ethernet)는 Ethernet NIC와 switch fabric 위에 RDMA 
 | RoCEv2 | UDP/IP | L3 routing과 ECMP 가능 |
 
 RoCEv2에서 application이 사용하는 GID는 NIC의 IP, VLAN, address family와 연결된다. NIC port가 `Ethernet` link layer로 보이면서도 verbs와 GDRDMA를 사용할 수 있다.
+
+<br>
 
 ## 9. InfiniBand와 RoCE를 비교한다
 
@@ -120,6 +138,8 @@ RoCEv2에서 application이 사용하는 GID는 NIC의 IP, VLAN, address family�
 | 흔한 GPU 제품 | Quantum + ConnectX | Spectrum-X + SuperNIC/ConnectX/BlueField |
 
 어느 쪽이 절대적으로 빠르다는 표가 아니다. topology, radix, oversubscription, congestion control, message pattern, software stack, 운영 역량을 함께 비교해야 한다.
+
+<br>
 
 ## 10. RoCE에서 loss와 congestion을 다루는 방법
 
@@ -144,6 +164,8 @@ switch가 queue congestion을 ECN으로 mark하고 receiver/NIC가 Congestion No
 - ECMP hash entropy와 flowlet/adaptive routing
 - pause, discard, ECN mark, CNP counter의 상관관계
 
+<br>
+
 ## 11. native verbs, IPoIB, TCP를 구분한다
 
 - native IB verbs: HCA QP와 IB transport를 직접 사용
@@ -151,6 +173,8 @@ switch가 queue congestion을 ECN으로 mark하고 receiver/NIC가 Congestion No
 - TCP socket over IPoIB: IP/TCP stack을 사용하는 socket traffic
 
 IB interface로 `ping`이 성공해도 native verbs, GDRDMA 또는 NCCL bandwidth가 정상임을 증명하지 않는다. `ib_write_bw` 같은 verbs test와 NCCL test를 별도로 수행한다.
+
+<br>
 
 ## 12. GPU fabric용 adapter 제품군
 
@@ -174,6 +198,8 @@ IB interface로 `ping`이 성공해도 native verbs, GDRDMA 또는 NCCL bandwidt
 
 마케팅 이름보다 `IB/Ethernet link layer`, supported rate, GDRDMA, PCIe lane budget, port topology를 확인한다.
 
+<br>
+
 ## 13. switch·fabric 제품군
 
 | 제품군 | network | 공개 구성 예 | 특징 |
@@ -183,6 +209,8 @@ IB interface로 `ping`이 성공해도 native verbs, GDRDMA 또는 NCCL bandwidt
 | Spectrum-X | Ethernet/RoCE | Spectrum switch + SuperNIC/DPU | RoCE congestion control, adaptive routing, telemetry를 통합한 AI Ethernet platform |
 
 switch port rate를 GPU당 bandwidth로 나누는 계산은 불충분하다. host당 NIC 수, rail, leaf uplink, spine stage, blocking ratio, collective traffic matrix가 실제 bisection bandwidth를 결정한다.
+
+<br>
 
 ## 14. cable, transceiver와 port split도 architecture 일부다
 
@@ -203,6 +231,8 @@ GPU cluster의 고속 link는 다음 물리 부품에 의존한다.
 5. firmware가 module을 지원하는가?
 
 `LinkUp`만으로 signal margin과 sustained error-free operation을 보장하지 않는다.
+
+<br>
 
 ## 15. Clos/fat-tree와 rail-optimized topology
 
@@ -232,6 +262,8 @@ flowchart TD
 
 NCCL rank와 NIC를 rail에 맞추지 않으면 중간 inter-rail path나 특정 switch에 traffic이 몰릴 수 있다. `NCCL_CROSS_NIC`와 HCA 선택은 topology를 이해한 뒤 실험한다.
 
+<br>
+
 ## 16. SHARP: switch 안에서 collective를 부분 계산한다
 
 Scalable Hierarchical Aggregation and Reduction Protocol(SHARP)은 reduction tree의 중간 aggregation을 IB network에 offload한다.
@@ -245,6 +277,8 @@ flowchart TD
 ```
 
 각 rank의 원본 전체가 root까지 반복 이동하는 대신 switch의 aggregation node에 도달할수록 traffic을 줄일 수 있다. 모든 datatype, operation, message size, communicator가 자동 offload되는 것은 아니며 SHARP manager, library/plugin, switch resource와 NCCL/MPI support가 필요하다.
+
+<br>
 
 ## 17. InfiniBand 점검 명령
 
@@ -287,6 +321,8 @@ ibdiagnet
 
 counter를 clear하는 option이나 port state를 바꾸는 도구는 이 자료의 읽기 전용 절차에 포함하지 않는다.
 
+<br>
+
 ## 18. 주요 IB counter 읽기
 
 | counter 범주 | 의미 | 해석 원칙 |
@@ -300,6 +336,8 @@ counter를 clear하는 option이나 port state를 바꾸는 도구는 이 자료
 | VL15Dropped | management lane drop | SM traffic·fabric 관리 이상 조사 |
 
 누적값이 0이 아니라는 사실만으로 현재 장애라고 단정하지 않는다. baseline 이후 증가율, workload 시간축, link peer 양쪽 값을 비교한다.
+
+<br>
 
 ## 19. RoCE 점검 축
 
@@ -322,6 +360,8 @@ ethtool -S <NETDEV>
 
 counter 이름은 driver와 switch OS별로 다르므로 vendor documentation의 정의와 unit를 확인한다.
 
+<br>
+
 ## 20. 하드웨어 선택 체크리스트
 
 | 질문 | 왜 필요한가 |
@@ -336,14 +376,7 @@ counter 이름은 driver와 switch OS별로 다르므로 vendor documentation의
 | cable reach·전력·냉각 예산은? | link reliability와 rack 배치 결정 |
 | 장애 domain과 dual-rail 요구는? | adapter·switch·cable redundancy 결정 |
 
-## 21. 자가 점검
-
-1. InfiniBand port가 물리적으로 LinkUp인데 Active가 아닐 수 있는 이유는 무엇인가?
-2. LID, GID, P_Key, SL, VL은 각각 어떤 범위의 식별·격리·QoS를 담당하는가?
-3. RoCEv2와 native InfiniBand는 같은 verbs를 쓸 수 있는데 무엇이 다른가?
-4. PFC를 무조건 켜는 것이 안전한 설계가 아닌 이유는 무엇인가?
-5. 144×800G switch가 GPU당 100 GB/s application bandwidth를 보장하지 않는 이유는 무엇인가?
-6. ConnectX와 BlueField의 선택 기준은 무엇인가?
+<br>
 
 ## 22. 주요 원문
 

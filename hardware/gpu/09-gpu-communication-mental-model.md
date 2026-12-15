@@ -6,6 +6,8 @@
 선행 문서: [메모리와 데이터 이동](03-memory-and-data-movement.md)  
 다음 문서: [PCIe·NVLink·NVSwitch](10-pcie-nvlink-nvswitch.md)
 
+<br>
+
 ## 1. 통신 기술 이름보다 먼저 경로를 그린다
 
 GPU 통신 문제는 여러 계층의 이름이 한 문장에 섞이면서 어려워진다. `NVLink`, `InfiniBand`, `RDMA`, `GPUDirect RDMA`, `NCCL`은 서로 대체 관계가 아니다.
@@ -28,6 +30,8 @@ flowchart TD
 ```
 
 장애를 볼 때는 아래에서 위로 확인하고, 성능을 설계할 때는 위에서 아래로 내려간다.
+
+<br>
 
 ## 2. 먼저 세 범위를 분리한다
 
@@ -57,6 +61,8 @@ flowchart LR
 
 이 그림의 GPU↔NIC 구간은 PCIe/C2C topology 문제이고, NIC↔NIC 구간은 network fabric 문제다. 한쪽만 빠르다고 전체 경로가 빠른 것은 아니다.
 
+<br>
+
 ## 3. CPU를 우회한다는 말의 정확한 뜻
 
 `CPU를 거치지 않는다`는 표현은 다음 셋을 분리해야 한다.
@@ -68,6 +74,8 @@ flowchart LR
 | CPU가 control plane에 관여 | 보통 여전히 관여 | allocation, registration, QP setup, kernel launch를 host가 준비할 수 있다. |
 
 따라서 GPUDirect RDMA도 일반적으로 host software가 memory registration과 connection setup을 수행한다. 다만 data plane의 payload가 GPU HBM↔NIC 사이에서 직접 움직인다. NCCL device API나 GPUNetIO 같은 GPU-initiated 방식은 control path 일부도 GPU 쪽으로 옮기지만, 별도 기능·버전·프로그래밍 모델이다.
+
+<br>
 
 ## 4. 다섯 가지 데이터 경로
 
@@ -99,6 +107,8 @@ flowchart TD
     D --> E
 ```
 
+<br>
+
 ## 5. endpoint, link, switch, protocol, API를 구분한다
 
 예를 들어 `ConnectX-7 InfiniBand로 NCCL all-reduce를 한다`는 문장을 풀면 다음과 같다.
@@ -115,6 +125,8 @@ flowchart TD
 | operation | all-reduce |
 
 어느 항목 하나가 빠지면 software fallback이나 staging이 생길 수 있다.
+
+<br>
 
 ## 6. 대역폭 숫자를 읽는 공통 규칙
 
@@ -164,6 +176,8 @@ T(S) \approx T_{fixed} + \frac{S}{B_{effective}}
 
 그래서 8 B ping-pong의 latency가 좋은 장치와 1 GiB collective의 throughput이 좋은 구성이 반드시 같지 않다.
 
+<br>
+
 ## 7. collective에서 byte 수는 tensor 크기와 같지 않다
 
 AllReduce는 rank별 input $S$ byte를 한 번 보내는 작업이 아니다. ring 방식의 이상적인 rank당 이동량은 대략 다음과 같다.
@@ -179,6 +193,8 @@ V_{rank} = 2S\frac{n-1}{n}
 
 정확한 식과 실습은 [NCCL·집단통신·관측 실습](13-nccl-collectives-observability-labs.md)에서 다룬다.
 
+<br>
+
 ## 8. LLM parallelism과 통신 패턴
 
 | 병렬화 | 자주 나타나는 통신 | 성능 민감점 |
@@ -191,6 +207,8 @@ V_{rank} = 2S\frac{n-1}{n}
 
 같은 총 byte라도 all-to-all은 모든 rank가 서로 다른 destination과 통신하므로 all-reduce와 switch·routing·queueing 요구가 다르다.
 
+<br>
+
 ## 9. Scale-up과 scale-out
 
 | 범위 | 의미 | 대표 기술 |
@@ -199,6 +217,8 @@ V_{rank} = 2S\frac{n-1}{n}
 | Scale-out | 여러 node/rack을 network로 연결한다 | InfiniBand, RoCE Ethernet, HCA, network switch |
 
 최근 rack-scale NVLink 시스템은 server 경계를 넘어 하나의 NVLink domain을 만들 수 있어 `intra-node = scale-up`이라는 등식이 더는 항상 맞지 않는다. 경계는 chassis가 아니라 실제 fabric과 memory-access semantics로 정한다.
+
+<br>
 
 ## 10. 문제를 계층별로 분리하는 질문
 
@@ -213,13 +233,7 @@ V_{rank} = 2S\frac{n-1}{n}
 9. 평균이 아니라 특정 rank·port·message size만 느린가?
 10. workload compute와 communication이 overlap되는가?
 
-## 11. 자가 점검
-
-1. RDMA와 DMA는 같은 말인가?
-2. GPUDirect RDMA가 CPU를 완전히 제거한다는 설명은 왜 부정확한가?
-3. 800 Gb/s를 100 GB/s로 바꾼 뒤 추가로 확인할 조건은 무엇인가?
-4. NVLink와 NCCL은 어느 계층의 기술인가?
-5. TP와 EP가 같은 fabric에서도 서로 다른 병목을 만드는 이유는 무엇인가?
+<br>
 
 ## 12. 주요 원문
 

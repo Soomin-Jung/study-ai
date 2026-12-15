@@ -6,6 +6,8 @@
 선행 문서: [보드에서 SM까지](01-physical-anatomy-and-hierarchy.md)  
 다음 문서: [메모리와 데이터 이동](03-memory-and-data-movement.md)
 
+<br>
+
 ## 1. CUDA가 제공하는 논리 구조
 
 CUDA programmer는 GPU의 GPC나 TPC에 직접 일을 배치하지 않는다. kernel launch를 다음 논리 계층으로 표현한다.
@@ -25,6 +27,8 @@ flowchart TD
 - Thread: 각 data element를 담당하는 논리 실행 주체
 
 `CTA(Cooperative Thread Array)`는 NVIDIA 문서와 profiler에서 thread block을 가리키는 이름으로 자주 보인다.
+
+<br>
 
 ## 2. 논리 구조가 물리 자원에 매핑되는 과정
 
@@ -46,6 +50,8 @@ flowchart TD
 ```
 
 한 block의 thread는 shared memory와 block barrier를 공유할 수 있다. 서로 다른 block은 일반 kernel에서 이 locality와 동시 실행을 가정할 수 없다. Hopper가 도입한 thread block cluster는 여러 block의 co-scheduling과 distributed shared memory를 명시적으로 제공하는 별도 기능이다.
+
+<br>
 
 ## 3. 가장 작은 kernel 예시
 
@@ -70,6 +76,8 @@ add<<<blocks, threads>>>(a, b, c, n);
 - `i`: 전체 array에서 이 thread가 담당할 element
 
 연속된 thread가 연속된 주소를 읽기 때문에 memory coalescing에 유리하다. 하지만 이 kernel은 element마다 읽기 2회, 쓰기 1회, 덧셈 1회뿐이어서 arithmetic intensity가 낮고 HBM bandwidth에 막히기 쉽다.
+
+<br>
 
 ## 4. SIMT와 warp
 
@@ -99,6 +107,8 @@ Volta 이후 Independent Thread Scheduling이 도입됐지만 warp divergence �
 
 짧은 branch는 compiler가 모든 instruction을 발행하되 lane별 predicate로 write나 operand evaluation을 막는 형태로 바꿀 수 있다. branch instruction을 없애도 실행 slot 비용 자체가 완전히 사라지는 것은 아니다.
 
+<br>
+
 ## 5. Warp scheduler와 latency hiding
 
 SM에는 여러 warp가 resident할 수 있다. 각 warp는 다음 상태 중 하나에 가깝다.
@@ -120,6 +130,8 @@ stateDiagram-v2
 ```
 
 GPU가 memory latency를 숨기려면 일부 warp가 기다릴 때 다른 eligible warp가 있어야 한다. `active warp가 많다`와 `eligible warp가 충분하다`는 같은 말이 아니다. 모든 active warp가 같은 HBM 응답이나 barrier를 기다리면 scheduler issue slot은 빈다.
+
+<br>
 
 ## 6. Occupancy
 
@@ -161,6 +173,8 @@ resident block 수는 다음 자원 중 가장 먼저 한계에 닿는 항목으
 
 따라서 occupancy는 목표가 아니라 `latency를 숨길 만큼의 실행 후보가 있는지`를 보는 수단이다.
 
+<br>
+
 ## 7. SM Active와 Occupancy의 차이
 
 | 상황 | SM Active | Occupancy | 의미 |
@@ -171,6 +185,8 @@ resident block 수는 다음 자원 중 가장 먼저 한계에 닿는 항목으
 | 큰 GEMM이 Tensor pipe를 잘 채움 | 높음 | 중간이어도 됨 | 낮은 occupancy만으로 문제라 단정 금지 |
 
 DCGM의 SM Active는 `적어도 한 warp가 active였던 시간`을 SM 전체에 평균한 값이다. 대기 중인 warp도 active로 계산될 수 있다.
+
+<br>
 
 ## 8. CUDA stream과 비동기 실행
 
@@ -191,6 +207,8 @@ Stream은 GPU 작업의 순서를 표현하는 command sequence다.
 
 Nsight Systems에서 CPU API, kernel, memcpy, NCCL timeline을 함께 봐야 하는 이유다.
 
+<br>
+
 ## 9. Kernel launch overhead와 CUDA Graphs
 
 작은 kernel이 많은 workload는 각 kernel의 연산 시간보다 CPU submission, driver scheduling, dependency 처리 시간이 중요해질 수 있다.
@@ -201,6 +219,8 @@ CUDA Graph는 반복되는 operation graph를 한 번 정의·instantiate한 뒤
 - 제약: 주소, shape, control flow가 안정적이어야 capture/replay가 쉽다.
 - LLM serving: decode처럼 비슷한 kernel sequence가 반복될 때 특히 중요
 - 주의: graph capture 성공 자체가 최적 성능을 보장하지 않으며 batch/shape별 graph 관리 비용이 있다.
+
+<br>
 
 ## 10. 일반 CUDA pipeline과 Tensor Core
 
@@ -226,6 +246,8 @@ Tensor Core를 쓰려면 일반적으로 다음이 필요하다.
 
 GPU가 Tensor Core를 갖고 있다는 사실과 현재 kernel의 `PIPE_TENSOR_ACTIVE`가 높다는 사실은 별개다.
 
+<br>
+
 ## 11. Compute Capability, PTX, cubin
 
 Compute Capability(CC)는 GPU가 지원하는 instruction과 hardware feature 집합을 나타낸다.
@@ -244,13 +266,7 @@ PTX는 driver가 해당 GPU용 machine code로 JIT compile할 수 있는 중간 
 - custom CUDA extension, Triton kernel, FlashAttention, DeepGEMM은 지원 SM target과 compiler/CUDA 조합을 확인해야 한다.
 - `GPU가 새롭다`와 `현재 wheel/image가 그 GPU를 지원한다`는 별개다.
 
-## 12. 자가 점검
-
-1. block과 warp 중 hardware scheduler의 기본 instruction 발행 단위는 무엇인가?
-2. active warp가 많아도 issue slot이 비는 상황은 무엇인가?
-3. occupancy를 100%로 만드는 것이 항상 최적화 목표인가?
-4. 서로 다른 stream을 쓰면 kernel과 memcpy가 무조건 겹치는가?
-5. `sm_90` cubin만 포함한 extension을 B200에서 바로 쓸 수 있다고 가정해도 되는가?
+<br>
 
 ## 13. 주요 원문
 
@@ -263,4 +279,3 @@ PTX는 driver가 해당 GPU용 machine code로 JIT compile할 수 있는 중간 
 - NVIDIA, [Nsight Compute Profiling Guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/)
 
 > 본질: GPU의 병렬성은 thread 수 자체가 아니라, **각 cycle에 의존성이 풀린 warp를 계속 골라 실행 파이프에 공급할 수 있는가**에 달려 있다.
-

@@ -5,6 +5,8 @@
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)
 
+<br>
+
 ## 1. 이 문서의 목적
 
 Attention 분야는 논문 이름과 약어가 빠르게 늘어난다. 이 문서는 앞의 상세 장을 다시 읽기 전에 필요한 개념을 빠르게 복구하기 위한 reference다.
@@ -20,6 +22,8 @@ Attention 분야는 논문 이름과 약어가 빠르게 늘어난다. 이 문�
 ---
 
 # 2. 권장 논문 읽기 순서
+
+<br>
 
 ## Level 1 — Transformer와 Full Attention
 
@@ -307,6 +311,8 @@ https://arxiv.org/abs/2402.19427
 
 # 9. 핵심 수식 Cheat Sheet
 
+<br>
+
 ## 9.1 Full Softmax Attention
 
 ```math
@@ -318,6 +324,8 @@ O=\mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_h}}+M\right)V
 > 모든 허용된 query-key pair의 score를 만든 뒤 softmax weight로 value를 섞는다.
 
 ---
+
+<br>
 
 ## 9.2 Conventional KV Cache
 
@@ -332,6 +340,8 @@ M_{KV}=2LTH_{kv}d_hb
 - $b$: bytes/element
 
 ---
+
+<br>
 
 ## 9.3 RoPE
 
@@ -350,6 +360,8 @@ q_t'=R_tq_t,\qquad k_i'=R_ik_i
 
 ---
 
+<br>
+
 ## 9.4 MLA KV Compression
 
 ```math
@@ -366,6 +378,8 @@ v_t=W_{UV}c_t^{KV}
 > full K/V를 cache하지 않고 K/V를 재구성할 수 있는 latent를 cache한다.
 
 ---
+
+<br>
 
 ## 9.5 MLA Matrix Absorption
 
@@ -385,6 +399,8 @@ q^\top W_{UK}c
 
 ---
 
+<br>
+
 ## 9.6 Additive Linear Attention State
 
 ```math
@@ -400,6 +416,8 @@ o_t=S_t^\top q_t
 > 과거 key-value 외적을 fixed matrix memory에 누적한다.
 
 ---
+
+<br>
 
 ## 9.7 Delta Rule
 
@@ -421,6 +439,8 @@ S_t=S_{t-1}+\beta_tk_te_t^\top
 
 ---
 
+<br>
+
 ## 9.8 Delta Rule — Erase + Write
 
 ```math
@@ -434,6 +454,8 @@ S_t
 > 현재 key와 겹치는 기존 association을 약화하고 새 association을 기록한다.
 
 ---
+
+<br>
 
 ## 9.9 Gated DeltaNet
 
@@ -451,6 +473,8 @@ S_t
 
 ---
 
+<br>
+
 ## 9.10 KDA
 
 ```math
@@ -465,6 +489,8 @@ S_t
 > forgetting을 state channel별로 세분화한다.
 
 ---
+
+<br>
 
 ## 9.11 Sliding Window
 
@@ -481,6 +507,8 @@ o_t=\mathrm{Attention}(q_t,K_{\mathcal N(t)},V_{\mathcal N(t)})
 > 최근 $W$개 token만 직접 조회한다.
 
 ---
+
+<br>
 
 ## 9.12 Sequence Compression
 
@@ -513,35 +541,49 @@ T_c\approx\frac{T}{m}
 
 # 11. 자주 혼동하는 쌍
 
+<br>
+
 ## FlashAttention vs Linear Attention
 
 - FlashAttention: exact softmax attention을 빠르게 계산
 - Linear Attention: attention formulation/state 자체를 바꿈
+
+<br>
 
 ## PagedAttention vs Sparse Attention
 
 - PagedAttention: KV physical memory management
 - Sparse Attention: query가 조회하는 logical token subset
 
+<br>
+
 ## GQA vs MLA
 
 - GQA: head sharing
 - MLA: low-rank latent compression
+
+<br>
 
 ## MLA vs KDA
 
 - MLA: token별 compressed memory 유지
 - KDA: token history를 fixed recurrent state에 압축
 
+<br>
+
 ## Sliding Window vs Recurrent State
 
 - SWA: 최근 token들을 개별 KV로 유지
 - recurrent: 전체 history가 state에 누적됨
 
+<br>
+
 ## DSA vs CSA
 
 - DSA: token-level MLA history에서 sparse selection
 - CSA: history를 먼저 sequence-compress하고 sparse selection
+
+<br>
 
 ## CSA vs HCA
 
@@ -643,12 +685,16 @@ T_c\approx\frac{T}{m}
 
 Attention architecture paper를 처음 읽으면 abstract의 `efficient`, `linear`, `sparse`라는 단어보다 다음을 먼저 찾는다.
 
+<br>
+
 ## Memory
 
 - token마다 무엇을 저장하는가?
 - state가 fixed-size인가?
 - feature rank가 압축되는가?
 - sequence가 압축되는가?
+
+<br>
 
 ## Lookup
 
@@ -657,6 +703,8 @@ Attention architecture paper를 처음 읽으면 abstract의 `efficient`, `linea
 - top-k인가?
 - recurrent state 하나를 보는가?
 
+<br>
+
 ## Position
 
 - RoPE인가?
@@ -664,11 +712,15 @@ Attention architecture paper를 처음 읽으면 abstract의 `efficient`, `linea
 - NoPE layer가 있는가?
 - recurrence 자체가 position-sensitive한가?
 
+<br>
+
 ## Complexity
 
 - prefill complexity는?
 - decode의 history-length dependency는?
 - indexer/compressor 비용은 식에 포함됐는가?
+
+<br>
 
 ## GPU
 
@@ -677,6 +729,8 @@ Attention architecture paper를 처음 읽으면 abstract의 `efficient`, `linea
 - Tensor Core GEMM으로 변환되는가?
 - precision/numerical range 제약은?
 
+<br>
+
 ## Quality
 
 - exact retrieval benchmark는?
@@ -684,6 +738,8 @@ Attention architecture paper를 처음 읽으면 abstract의 `efficient`, `linea
 - in-context learning은?
 - multi-hop reasoning은?
 - pure/full baseline 대비 어떤 품질 trade-off가 있는가?
+
+<br>
 
 ## Serving
 

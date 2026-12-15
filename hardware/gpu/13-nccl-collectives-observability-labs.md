@@ -6,6 +6,8 @@
 선행 문서: [InfiniBand·RoCE와 GPU network 하드웨어](12-infiniband-roce-and-hardware.md)  
 연계 문서: [GPU 구조와 병목을 확인하는 실습](08-hands-on-labs.md)
 
+<br>
+
 ## 1. NCCL은 topology-aware communication library다
 
 NCCL(NVIDIA Collective Communications Library)은 CUDA GPU 사이의 collective와 point-to-point communication primitive를 제공한다. NCCL은 network 자체도, distributed training framework 전체도 아니다.
@@ -20,6 +22,8 @@ flowchart TD
 
 하나의 NCCL kernel은 communication, reduction, synchronization 일부를 함께 처리할 수 있다. 그래서 GPU SM 자원, memory bandwidth, local link, network가 동시에 collective 성능에 관여한다.
 
+<br>
+
 ## 2. rank와 communicator
 
 - Rank: communicator 안에서 0부터 $n-1$까지 번호를 가진 participant
@@ -29,6 +33,8 @@ flowchart TD
 - Multi-thread: thread마다 rank를 관리할 수도 있으나 thread safety와 launch ordering 확인 필요
 
 `rank 0 = GPU 0`은 관례일 뿐 보장이 아니다. scheduler의 device visibility, process local rank, CUDA device selection, container mapping을 확인한다.
+
+<br>
 
 ## 3. collective semantics
 
@@ -45,6 +51,8 @@ flowchart TD
 
 operation 이름이 같아도 message layout, datatype, rank 수, in-place 여부가 다르면 traffic과 kernel이 달라진다.
 
+<br>
+
 ## 4. AllReduce를 두 단계로 본다
 
 AllReduce는 논리적으로 다음과 같이 분해할 수 있다.
@@ -60,6 +68,8 @@ V_{rank} = 2S\frac{n-1}{n}
 ```
 
 여기서 $S$는 rank 하나의 input tensor 크기다. 그래서 rank 수가 커질수록 사용자 tensor $S$보다 network에서 처리해야 할 byte가 많아진다.
+
+<br>
 
 ## 5. 대표 collective algorithm
 
@@ -103,6 +113,8 @@ NCCL과 network plugin은 두 계층을 조합할 수 있다. 둘 다 지원된�
 
 현행 NCCL은 Ring, Tree, NVLS 계열, CollNet 계열, PAT 계열 등 여러 algorithm을 노출할 수 있다. 모든 build·GPU·operation에서 전부 지원되는 것은 아니다. `NCCL_ALGO`를 고정하면 새 버전의 자동 tuning을 막을 수 있으므로 원인 격리 실험 외에는 기본 선택을 우선한다.
 
+<br>
+
 ## 6. NCCL protocol과 channel
 
 NCCL은 message size와 topology에 따라 Simple, LL, LL128 같은 protocol과 여러 communication channel을 선택할 수 있다.
@@ -112,6 +124,8 @@ NCCL은 message size와 topology에 따라 Simple, LL, LL128 같은 protocol과 
 - channel 증가: link를 더 잘 채울 수 있지만 GPU CTA/SM, buffer, CPU proxy 자원을 더 사용
 
 따라서 channel 수를 늘리면 항상 빨라지는 것이 아니다. communication이 compute와 overlap될 때 NCCL kernel이 너무 많은 SM을 점유하면 application kernel 성능이 낮아질 수 있다.
+
+<br>
 
 ## 7. transport 선택
 
@@ -123,6 +137,8 @@ NCCL은 message size와 topology에 따라 Simple, LL, LL128 같은 protocol과 
 | NET/Socket | TCP/IP socket | verbs 사용 불가/비활성 시 network fallback |
 
 `IB`라는 NCCL 이름은 native InfiniBand뿐 아니라 RoCE verbs path도 포함할 수 있다. NIC port의 link layer와 GID/network 설정을 확인한다.
+
+<br>
 
 ## 8. NCCL, MPI, UCX, NVSHMEM의 역할
 
@@ -136,6 +152,8 @@ NCCL은 message size와 topology에 따라 Simple, LL, LL128 같은 protocol과 
 
 `MPI로 실행했다`가 payload를 MPI가 운반했다는 뜻은 아니다. `nccl-tests`에서 MPI는 process를 배치하고 NCCL rank를 시작하는 데 쓰이며 tensor payload는 NCCL transport가 처리한다.
 
+<br>
+
 ## 9. 관측해야 할 네 시간축
 
 | 층 | 지표·증거 | 질문 |
@@ -146,6 +164,8 @@ NCCL은 message size와 topology에 따라 Simple, LL, LL128 같은 protocol과 
 | Network fabric | HCA port bytes, wait/retry/error, switch queue | node 간 link와 path가 병목인가? |
 
 서로 다른 scrape interval과 누적 counter를 같은 순간값처럼 비교하지 않는다. 시작·종료 시각을 고정하고 counter delta를 test duration으로 나눈다.
+
+<br>
 
 ## 10. `nccl-tests` 결과의 정확한 의미
 
@@ -189,6 +209,8 @@ t(S) \approx t_{fixed} + S/B
 
 하나의 1 GiB 결과만으로 latency-sensitive serving 통신을 평가하지 않는다.
 
+<br>
+
 ## 11. hardware 상한과 비교하는 방법
 
 먼저 예상 병목의 **같은 방향·같은 범위** 상한을 계산한다.
@@ -206,6 +228,8 @@ Efficiency = \frac{measured\ comparable\ bandwidth}{estimated\ payload\ ceiling}
 ```
 
 분모에 switch 전체 aggregate나 NVLink bidirectional marketing 수치를 넣지 않는다. multi-node hierarchical collective의 `busbw`는 NVLink와 network를 모두 포함하므로 어느 한 port 상한과만 비교하면 잘못된 결론이 날 수 있다.
+
+<br>
 
 ## 12. 실습 0 — 재현 조건 고정
 
@@ -230,6 +254,8 @@ rdma link show
 - container image와 device mapping
 - switch topology, rail, oversubscription
 - GPU/application clock과 power limit
+
+<br>
 
 ## 13. 실습 1 — 아래 계층부터 baseline을 만든다
 
@@ -259,6 +285,8 @@ nvidia-smi topo -p2p n
 
 같은 HCA, message size, direction에서 perftest의 GPU buffer option을 사용한다. host는 정상인데 GPU buffer만 느리면 PCIe/GDRDMA 계층으로 범위를 줄인다.
 
+<br>
+
 ## 14. 실습 2 — single-node NCCL
 
 CUDA device 수에 맞춰 `-g`를 설정한다.
@@ -279,6 +307,8 @@ GPU memory가 부족하면 maximum size를 줄인다. `nccl-tests`는 input/outp
 - 모든 rank의 correctness error가 0인지
 - out-of-place와 in-place 결과 차이
 - NVLS 사용 가능 system에서 off/on 비교
+
+<br>
 
 ## 15. 실습 3 — multi-node NCCL
 
@@ -302,6 +332,8 @@ MPI implementation과 scheduler마다 host 지정, environment 전달, CPU bindi
 | 한 rail vs 여러 rail | NIC aggregation과 rail alignment |
 
 node 수만 바꿀 때 total rank, rank당 message와 global data size 중 무엇을 고정했는지 명시한다. strong scaling과 weak scaling을 섞지 않는다.
+
+<br>
 
 ## 16. NCCL 진단 로그
 
@@ -328,6 +360,8 @@ NCCL_DEBUG_FILE=/tmp/nccl.%h.%p.log \
 
 `TRACE`는 출력량과 overhead가 크므로 짧은 최소 재현에서만 사용한다. 로그는 hostname, interface, topology를 포함할 수 있어 외부 공유 전 가린다.
 
+<br>
+
 ## 17. topology dump
 
 ```bash
@@ -343,6 +377,8 @@ dump에서 확인할 것:
 - NCCL이 감지한 virtual topology
 
 `NCCL_TOPO_FILE`로 임의 topology를 강제하는 것은 진단 마지막 단계다. 실제 hardware 감지를 숨길 수 있고 multi-node NVLink system에는 별도 제약이 있다.
+
+<br>
 
 ## 18. 진단용 환경 변수 지도
 
@@ -361,6 +397,8 @@ dump에서 확인할 것:
 
 NCCL 공식 문서는 debug/tuning 변수를 production에 영구 고정하면 새 version의 자동 선택을 막고 기능을 깨뜨릴 수 있다고 경고한다. 실험 후 모두 제거하고 기본값으로 재검증한다.
 
+<br>
+
 ## 19. HCA를 정확히 선택한다
 
 현행 `NCCL_IB_HCA`는 HCA, port, rail, plane을 지정할 수 있다. 단순 prefix match는 `mlx5_1`이 `mlx5_10`도 선택할 수 있으므로 exact prefix를 사용한다.
@@ -370,6 +408,8 @@ NCCL_IB_HCA='=mlx5_0:1,mlx5_1:1' <APPLICATION>
 ```
 
 이 예시 이름을 그대로 복사하지 말고 `ibv_devices`, `ibdev2netdev`, topology로 실제 port를 확인한다. HCA를 강제하기 전 기본 자동 선택 로그를 보존한다.
+
+<br>
 
 ## 20. counter를 test와 같은 구간에서 측정한다
 
@@ -403,6 +443,8 @@ traffic counter의 hardware unit가 byte인지 word 단위인지 도구 문서�
 
 NIC port가 idle인데 NCCL call이 길면 local path, synchronization, wrong interface 또는 socket fallback을 먼저 의심한다. NIC가 line rate인데 `algbw`가 낮으면 collective data volume, rail imbalance, slow rank를 본다.
 
+<br>
+
 ## 21. ablation은 한 변수씩 한다
 
 | 실험 | 변경 한 가지 | 결론 가능 범위 |
@@ -415,6 +457,8 @@ NIC port가 idle인데 NCCL call이 길면 local path, synchronization, wrong in
 | rank mapping | process↔GPU만 변경 | topology ordering 영향 |
 
 두 변수를 동시에 바꾸면 fallback 경로와 실제 원인을 구분하기 어렵다. 매 실험마다 NCCL log, topology, counter, command line을 함께 저장한다.
+
+<br>
 
 ## 22. 증상 기반 진단표
 
@@ -431,6 +475,8 @@ NIC port가 idle인데 NCCL call이 길면 local path, synchronization, wrong in
 | 두 번째 실행부터 빨라짐 | registration/QP/JIT warm-up | warm-up 분리, buffer reuse |
 | GPU Util 높고 token/s 낮음 | NCCL wait·memory traffic | Nsight timeline, NCCL duration |
 
+<br>
+
 ## 23. 최소 의사결정 흐름
 
 ```mermaid
@@ -443,6 +489,8 @@ flowchart TD
 ```
 
 이후 message size, operation, 특정 rank로 범위를 더 줄인다.
+
+<br>
 
 ## 24. LLM serving에 연결하는 법
 
@@ -469,6 +517,8 @@ flowchart TD
 - 평균 bandwidth보다 request-sized message의 latency와 tail을 측정
 - transport initialization을 요청 경로에서 매번 수행하지 않는지 확인
 
+<br>
+
 ## 25. profiler로 communication overlap을 본다
 
 Nsight Systems에서 다음을 같은 timeline에 둔다.
@@ -488,6 +538,8 @@ Nsight Systems에서 다음을 같은 timeline에 둔다.
 5. 많은 작은 collective가 launch gap을 만드는가?
 
 network가 빨라도 rank arrival skew가 크면 collective duration이 길다. 이 경우 fabric 증설보다 load balance와 compute scheduling이 먼저다.
+
+<br>
 
 ## 26. 실험 결과 템플릿
 
@@ -510,6 +562,8 @@ rank별 편차:
 결론과 다음 실험:
 ```
 
+<br>
+
 ## 27. 운영 안전
 
 - `nccl-tests`, perftest는 GPU memory와 network를 포화시킬 수 있으므로 운영 traffic과 격리한다.
@@ -518,6 +572,8 @@ rank별 편차:
 - debug log와 topology dump의 hostname, address, BDF, UUID를 외부 공유 전에 비식별화한다.
 - 실험용 NCCL 환경 변수는 shell·container spec·ConfigMap에서 제거하고 기본값으로 재시험한다.
 - 평균뿐 아니라 p50/p95/p99, rank별 최소/최대, 반복 간 분산을 남긴다.
+
+<br>
 
 ## 28. 학습 완료 기준
 
@@ -531,6 +587,8 @@ rank별 편차:
 6. host RDMA→GPU RDMA→single-node→multi-node로 이어지는 baseline
 7. 한 rank의 지연을 topology·counter·timeline으로 설명한 사례
 8. TP/EP/PP 중 하나의 서비스 지표와 collective 병목 연결
+
+<br>
 
 ## 29. 주요 원문
 

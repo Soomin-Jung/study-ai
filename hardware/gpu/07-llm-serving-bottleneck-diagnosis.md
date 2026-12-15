@@ -6,6 +6,8 @@
 선행 문서: [GPU 메트릭과 관측 도구](06-metrics-and-observability.md)  
 다음 문서: [실습과 검증 절차](08-hands-on-labs.md)
 
+<br>
+
 ## 1. 병목은 먼저 다섯 종류로 분류한다
 
 | 병목 | 막히는 자원 | 대표 신호 |
@@ -27,6 +29,8 @@ flowchart TD
     P --> C["TP/EP collective"]
     D --> C
 ```
+
+<br>
 
 ## 2. Hardware metric보다 먼저 볼 application metric
 
@@ -60,6 +64,8 @@ GPU가 바쁘다는 사실은 서비스가 잘된다는 뜻이 아니다. 다음
 
 GPU metric은 이 workload 조건을 고정한 뒤 해석한다.
 
+<br>
+
 ## 3. Prefill의 하드웨어 성격
 
 Prompt token 전체를 처리해 각 layer의 activation과 최종 KV를 만든다.
@@ -87,6 +93,8 @@ Prompt token 전체를 처리해 각 layer의 activation과 최종 KV를 만든�
 - long-context attention에서 KV read와 workspace가 커지면 memory pressure 증가
 
 Prefill은 항상 순수 compute-bound가 아니다. attention implementation, sequence length, sparsity, MoE communication에 따라 memory/communication-bound가 될 수 있다.
+
+<br>
 
 ## 4. Decode의 하드웨어 성격
 
@@ -118,6 +126,8 @@ Autoregressive decode는 sequence마다 보통 한 token씩 반복 생성한다.
 - high concurrency에서는 rejected token이 batch/compute를 경쟁
 - acceptance와 commit length를 hardware metric과 함께 봐야 함
 
+<br>
+
 ## 5. KV cache 병목
 
 KV cache에는 두 종류의 압력이 있다.
@@ -144,6 +154,8 @@ KV cache에는 두 종류의 압력이 있다.
 - external cache load는 network/storage/CPU/GPU copy 비용을 추가
 - hit rate만 보지 말고 hit token, lookup latency, load bandwidth, recompute fallback을 본다.
 - cache-aware routing은 hit 가능성과 queue/load 균형을 함께 최적화해야 한다.
+
+<br>
 
 ## 6. Tensor Parallel 병목
 
@@ -186,6 +198,8 @@ flowchart TD
 - TP 변경 전후 matrix shape와 batch
 - aggregate token/s와 p99 ITL 모두
 
+<br>
+
 ## 7. Expert Parallel과 MoE
 
 MoE는 token마다 일부 expert만 활성화해 compute를 줄이지만 expert weight storage와 routing communication을 만든다.
@@ -212,6 +226,8 @@ MoE는 token마다 일부 expert만 활성화해 compute를 줄이지만 expert 
 
 따라서 GPU별 running sequence 수만으로 MoE compute capacity를 추정하지 않는다.
 
+<br>
+
 ## 8. CPU와 launch 병목
 
 다음 패턴이면 GPU가 원인이 아닐 수 있다.
@@ -235,6 +251,8 @@ Nsight Systems와 CPU profiler로 다음을 본다.
 
 CUDA Graph capture가 decode 성능에 중요한 이유는 반복 kernel chain의 CPU submission 비용을 줄이기 때문이다.
 
+<br>
+
 ## 9. Power와 thermal 병목
 
 증상:
@@ -254,6 +272,8 @@ CUDA Graph capture가 decode 성능에 중요한 이유는 반복 kernel chain�
 
 전력 700 W에 붙어 있다고 반드시 나쁜 것은 아니다. 정상적인 compute-heavy workload일 수 있다. 중요한 것은 limit 때문에 clock/throughput이 기대보다 낮아졌는가다.
 
+<br>
+
 ## 10. 단계별 1차 metric pattern
 
 | Workload/phase | SM Active | Tensor Active | DRAM Active | Link traffic | 흔한 해석 |
@@ -265,6 +285,8 @@ CUDA Graph capture가 decode 성능에 중요한 이유는 반복 kernel chain�
 | EP all-to-all | rank별 불균형 | 낮~중 | 중 | 높음 | routing/imbalance |
 | CPU launch gap | 낮음 | 낮음 | 낮음 | 낮음 | host/scheduler |
 | power throttling | 높음 | workload별 | workload별 | workload별 | clock·power reason 확인 |
+
+<br>
 
 ## 11. 진단 decision tree
 
@@ -279,6 +301,8 @@ flowchart TD
 ```
 
 실제로는 먼저 Nsight Systems로 phase와 kernel을 나누고, 그 뒤 특정 kernel을 Nsight Compute로 조사한다.
+
+<br>
 
 ## 12. 자주 틀리는 진단
 
@@ -301,6 +325,8 @@ flowchart TD
 ### 12.5 TTFT가 늘었으니 prefill kernel이 느려졌다
 
 queueing, chunked-prefill scheduling, cache miss, request mix 변화일 수 있다. queue time과 actual prefill duration을 분리한다.
+
+<br>
 
 ## 13. 검증 실험 설계
 
@@ -335,13 +361,7 @@ queueing, chunked-prefill scheduling, cache miss, request mix 변화일 수 있�
 
 결과는 `평균 성능이 올랐다`가 아니라 어느 phase와 어떤 자원 상한이 이동했는지 설명해야 한다.
 
-## 14. 자가 점검
-
-1. KV cache capacity가 남는데도 decode가 느릴 수 있는 이유를 세 가지 말할 수 있는가?
-2. TP를 늘렸을 때 per-rank compute가 줄어도 전체가 느려질 수 있는 이유는 무엇인가?
-3. long input workload에서 `max_num_batched_tokens`를 줄이면 TTFT와 ITL이 반대 방향으로 움직일 수 있는 이유는 무엇인가?
-4. Expert Parallel의 straggler를 GPU 평균 utilization이 숨길 수 있는 이유는 무엇인가?
-5. GPU metric과 request metric의 timestamp를 맞추지 않으면 어떤 오진이 생기는가?
+<br>
 
 ## 15. 주요 원문
 

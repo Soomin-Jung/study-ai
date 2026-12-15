@@ -6,6 +6,8 @@
 선행 문서: [메모리와 데이터 이동](03-memory-and-data-movement.md)  
 다음 문서: [정밀도와 Tensor Core](05-numerical-precision-and-tensor-cores.md)
 
+<br>
+
 ## 1. 비교 전에 고정할 기준
 
 세대 비교는 적어도 다음 여섯 축으로 해야 한다.
@@ -25,6 +27,8 @@
 - HBM capacity와 bandwidth
 - scale-up communication 능력
 - 실제 kernel/software support
+
+<br>
 
 ## 2. 현대 NVIDIA architecture의 흐름
 
@@ -48,6 +52,8 @@ Ampere는 A100의 8.0과 GA10x 계열의 8.6이 있다. Blackwell도 B200/GB200�
 ```bash
 nvidia-smi --query-gpu=name,compute_cap --format=csv
 ```
+
+<br>
 
 ## 3. 세대별 구조 변화
 
@@ -162,6 +168,8 @@ Blackwell Ultra는 Blackwell의 programming model을 유지하면서 reasoning�
 
 이 값은 preliminary이며 출시 SKU와 system configuration에 따라 바뀔 수 있다. 운영 설계의 확정 baseline이 아니라 forward-looking capacity planning에만 사용한다.
 
+<br>
+
 ## 4. 대표 데이터센터 GPU 사양
 
 아래는 비교를 위한 대표 SKU/form factor다. 같은 제품의 PCIe, NVL, SXM 변형은 수치가 다를 수 있다.
@@ -178,6 +186,8 @@ Blackwell Ultra는 Blackwell의 programming model을 유지하면서 reasoning�
 
 모든 NVLink 수치는 NVIDIA의 GPU당 aggregate bidirectional 표기를 따른다. sparse performance 수치는 의도적으로 표에서 제외했다. 서로 다른 precision과 sparsity 조건의 PFLOPS를 한 열에 놓으면 오히려 판단을 흐리기 때문이다.
 
+<br>
+
 ## 5. Feature matrix
 
 | 기능 | A100 | L40S | H100/H200 | B200 | B300 |
@@ -193,6 +203,8 @@ Blackwell Ultra는 Blackwell의 programming model을 유지하면서 reasoning�
 | RT/media engine | compute SKU 중심 | 강함 | RT 없음, decode/JPEG SKU 기능 | compute SKU 중심 | compute SKU 중심 |
 
 `지원`은 hardware feature가 존재한다는 뜻이다. framework와 kernel이 실제 사용하는지는 별도 확인한다.
+
+<br>
 
 ## 6. LLM 관점에서 제품을 읽는 법
 
@@ -221,6 +233,8 @@ TP/EP에서 GPU당 NVLink bandwidth, NVSwitch topology, collective latency가 �
 
 MIG 지원 여부와 profile, memory/compute isolation, application compatibility를 본다. time-slicing은 MIG의 memory·fault isolation과 같지 않다.
 
+<br>
+
 ## 7. 세대가 바뀔 때 software 검증 목록
 
 - CUDA Toolkit과 driver minimum/compatibility
@@ -235,13 +249,7 @@ MIG 지원 여부와 profile, memory/compute isolation, application compatibilit
 
 새 GPU의 peak specification이 아무리 높아도 fallback kernel이나 PTX JIT만 사용하면 기대 성능이 나오지 않을 수 있다.
 
-## 8. 자가 점검
-
-1. H100에서 H200으로 바뀔 때 가장 큰 구조적 변화는 무엇인가?
-2. L40S의 FP8 수치가 높아도 H200 대체재로 단순 계산할 수 없는 이유는 무엇인가?
-3. B300용 native extension target은 B200의 `sm_100`과 같다고 가정해도 되는가?
-4. A100과 H100의 NVLink 600/900 GB/s는 단방향 수치인가?
-5. Rubin 수치를 현재 구매·운영 baseline으로 확정하면 안 되는 이유는 무엇인가?
+<br>
 
 ## 9. 주요 원문
 
@@ -259,4 +267,3 @@ MIG 지원 여부와 profile, memory/compute isolation, application compatibilit
 - NVIDIA, [Inside the Vera Rubin Platform](https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/)
 
 > 본질: GPU 세대의 진짜 차이는 peak FLOPS 한 줄이 아니라, **어떤 정밀도로 계산하고 데이터를 얼마나 가까이·빠르게 공급하며 여러 GPU를 어떤 비용으로 하나의 작업에 묶는가**에 있다.
-

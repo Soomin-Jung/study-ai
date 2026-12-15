@@ -6,6 +6,8 @@
 선행 문서: [CUDA 실행 모델과 SM](02-cuda-execution-model-and-sm.md)  
 다음 문서: [NVIDIA 세대와 주요 GPU 비교](04-nvidia-architecture-generations.md)
 
+<br>
+
 ## 1. GPU 문제의 절반은 계산이 아니라 이동이다
 
 GPU가 Tensor Core에서 매우 빠른 연산을 수행해도 operand가 제때 도착하지 않으면 pipeline은 빈다. 데이터 이동은 세 범위로 나눈다.
@@ -18,6 +20,8 @@ flowchart TD
 ```
 
 각 경로마다 capacity, bandwidth, latency, protocol, DMA 주체가 다르다.
+
+<br>
 
 ## 2. Host memory의 종류와 H2D 전송
 
@@ -49,6 +53,8 @@ Page-locked memory는 DMA 동안 물리 page가 고정된다.
 
 하나의 virtual address를 CPU와 GPU에서 사용할 수 있고 runtime/driver가 residency와 migration을 관리한다. programming은 편해지지만 page fault와 migration이 예측 불가능한 latency를 만들 수 있다. Grace Hopper/Blackwell의 coherent memory와 일반 x86+PCIe managed memory를 같은 성능 특성으로 보면 안 된다.
 
+<br>
+
 ## 3. UVA와 주소 공간
 
 Unified Virtual Addressing(UVA)은 지원되는 64-bit system에서 host와 여러 GPU memory를 하나의 virtual address space 체계로 표현할 수 있게 한다. 이는 다음을 뜻하지 않는다.
@@ -60,6 +66,8 @@ Unified Virtual Addressing(UVA)은 지원되는 64-bit system에서 host와 여�
 
 주소가 통합돼도 실제 page location과 transport path는 별도로 존재한다.
 
+<br>
+
 ## 4. DMA와 copy engine
 
 Direct Memory Access(DMA)는 CPU core가 byte를 하나씩 복사하지 않고 device가 bus transaction을 수행하는 방식이다.
@@ -70,6 +78,8 @@ Direct Memory Access(DMA)는 CPU core가 byte를 하나씩 복사하지 않고 d
 - asynchronous transfer가 compute와 실제로 겹치려면 독립 engine, pinned memory, stream dependency, resource 여유가 필요하다.
 
 `CPU를 거치지 않는다`는 표현은 data plane이 CPU DRAM bounce buffer를 거치지 않는다는 뜻으로 사용해야 한다. 명령 제출과 memory registration까지 CPU가 전혀 관여하지 않는다는 뜻은 아니다.
+
+<br>
 
 ## 5. PCIe bandwidth를 읽는 법
 
@@ -91,6 +101,8 @@ lspci -vv -s <GPU_BDF>
 
 idle power management 때문에 current generation이 낮게 보일 수 있다. 부하 중에도 max보다 낮으면 slot, BIOS, riser, PCIe switch, link training 문제를 조사한다.
 
+<br>
+
 ## 6. BAR와 BAR1
 
 PCI device는 Base Address Register(BAR)를 통해 host physical address space에 device resource window를 노출한다.
@@ -108,6 +120,8 @@ GPU에서 BAR1은 framebuffer, 즉 device memory의 일부를 CPU나 제3의 PCI
 flowchart LR
     N["NIC 또는 CPU"] --> P["PCIe fabric"] --> B["GPU BAR1 mapping"] --> H["GPU HBM"]
 ```
+
+<br>
 
 ## 7. GPU↔GPU: PCIe P2P와 NVLink
 
@@ -136,6 +150,8 @@ H100/H200의 `900 GB/s`는 송신과 수신을 합친 marketing aggregate다. �
 
 NVLink가 존재해도 `cudaDeviceCanAccessPeer`, peer access, NCCL topology와 actual link state를 확인해야 한다.
 
+<br>
+
 ## 8. NVSwitch와 Fabric Manager
 
 ### 8.1 NVSwitch
@@ -162,6 +178,8 @@ flowchart TD
 ```
 
 Fabric Manager service가 떠 있다는 사실만으로 fabric이 healthy하다고 단정하지 않는다. GPU fabric registration state, clique ID, NVLink state, SXid/CRC/replay counter를 함께 본다.
+
+<br>
 
 ## 9. GPU↔NIC: GPUDirect RDMA
 
@@ -199,6 +217,8 @@ flowchart LR
 
 따라서 `IB가 없으면 무조건 CPU를 거친다`도, `Ethernet이면 GDRDMA가 불가능하다`도 일반 명제로는 틀리다. RDMA-capable Ethernet/RoCE 구성인지, application transport가 무엇인지 확인해야 한다.
 
+<br>
+
 ## 10. NCCL이 보는 transport
 
 NCCL은 collective를 다음 transport 위에 배치할 수 있다.
@@ -233,6 +253,8 @@ lsmod | grep -E 'nvidia_peermem|nvidia'
 4. [InfiniBand·RoCE와 GPU network 하드웨어](12-infiniband-roce-and-hardware.md): HCA, switch, fabric control과 제품군
 5. [NCCL·집단통신·관측 실습](13-nccl-collectives-observability-labs.md): collective algorithm, 측정식과 장애 격리
 
+<br>
+
 ## 11. 경로별 비교
 
 | 경로 | Data plane | CPU DRAM bounce | 대표 용도 | 주요 확인점 |
@@ -244,13 +266,7 @@ lsmod | grep -E 'nvidia_peermem|nvidia'
 | Network staged | GPU→CPU DRAM→NIC | 있음 | socket 또는 non-GDR | CPU/NUMA/PCIe overhead |
 | GDRDMA | GPU→PCIe peer NIC→RDMA fabric | 없음 | multi-node NCCL | peermem/DMA-BUF, NIC, fabric |
 
-## 12. 자가 점검
-
-1. BAR1 used와 HBM used는 같은 값인가?
-2. H100의 NVLink 900 GB/s를 단방향 실효 bandwidth로 읽어도 되는가?
-3. NVSwitch가 있으면 Fabric Manager 없이도 항상 P2P가 정상인가?
-4. NCCL log에 HCA가 보이면 실제 GDRDMA payload 전송 성공까지 증명되는가?
-5. Ethernet 위에서 GDRDMA가 가능한 경우는 무엇인가?
+<br>
 
 ## 13. 주요 원문
 

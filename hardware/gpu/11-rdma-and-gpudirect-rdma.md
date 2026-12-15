@@ -6,6 +6,8 @@
 선행 문서: [PCIe·NVLink·NVSwitch](10-pcie-nvlink-nvswitch.md)  
 다음 문서: [InfiniBand·RoCE와 하드웨어](12-infiniband-roce-and-hardware.md)
 
+<br>
+
 ## 1. RDMA는 network 이름이 아니라 memory-access 모델이다
 
 Remote Direct Memory Access(RDMA)는 한 host의 memory와 다른 host의 memory 사이 data movement를 NIC hardware가 수행하도록 하는 기술군이다.
@@ -24,6 +26,8 @@ Remote Direct Memory Access(RDMA)는 한 host의 memory와 다른 host의 memory
 | Zero-copy | application staging copy를 줄임 | NIC 내부 buffer까지 물리적 copy가 0 |
 | One-sided | remote CPU의 operation별 개입 없이 remote memory 접근 | remote application의 동기화·프로토콜 불필요 |
 
+<br>
+
 ## 2. 일반 socket path와 RDMA path
 
 아래 그림은 개념을 단순화한 것이다. OS와 NIC의 실제 implementation에는 batching, offload, page cache, copy avoidance가 추가될 수 있다.
@@ -39,6 +43,8 @@ flowchart TD
 
 RDMA의 장점은 protocol processing을 모두 없애는 것이 아니라 NIC와 userspace queue가 많은 data-plane 작업을 맡아 CPU overhead와 copy를 줄이는 데 있다.
 
+<br>
+
 ## 3. RDMA가 동작하는 전체 순서
 
 ```mermaid
@@ -53,6 +59,8 @@ flowchart TD
 ```
 
 RDMA CM을 쓰면 address resolution과 connection setup 일부를 추상화할 수 있다. 실제 data transfer는 `libibverbs`와 provider driver가 queue를 통해 수행한다.
+
+<br>
 
 ## 4. verbs의 핵심 객체
 
@@ -78,6 +86,8 @@ flowchart TD
     W["WR·SGE"] --> Q
     M --> W
 ```
+
+<br>
 
 ## 5. memory registration과 key
 
@@ -108,6 +118,8 @@ page pinning, GPU page table mapping, NIC translation table 준비는 비쌀 수
 - allocator와 registration lifetime 정렬
 
 대신 application이 buffer를 free/reuse할 때 stale mapping을 사용하지 않도록 invalidation과 callback을 정확히 처리해야 한다.
+
+<br>
 
 ## 6. QP와 work queue
 
@@ -140,6 +152,8 @@ memory visibility와 application notification은 별도 handshake, Write with Im
 
 성능 목표에 따라 CQ polling 정책을 정한다.
 
+<br>
+
 ## 7. two-sided와 one-sided operation
 
 | operation | remote가 미리 해야 할 일 | data movement | 흔한 용도 |
@@ -158,6 +172,8 @@ sender가 Send WR을 게시하고 receiver도 buffer를 준비해 Receive WR을 
 
 remote application은 address와 key를 미리 공유한 뒤 각 operation마다 CPU로 data movement를 실행하지 않는다. 하지만 buffer lifetime, producer/consumer ordering, completion notification을 위한 higher-level protocol은 여전히 필요하다.
 
+<br>
+
 ## 8. QP transport type
 
 | 유형 | 연결 | 전달 보장 | 주요 특성 |
@@ -169,6 +185,8 @@ remote application은 address와 key를 미리 공유한 뒤 각 operation마다
 
 정확한 opcode, maximum SGE, inline size, atomic capability는 HCA와 provider capability를 조회해야 한다. `RDMA = RC`도, `verbs = InfiniBand만 지원`도 아니다.
 
+<br>
+
 ## 9. RDMA가 흐를 수 있는 network
 
 | transport | wire/fabric | routing 범위 | 특징 |
@@ -179,6 +197,8 @@ remote application은 address와 key를 미리 공유한 뒤 각 operation마다
 | iWARP | TCP/IP over Ethernet | IP routable | TCP를 hardware offload해 RDMA semantics 제공 |
 
 같은 `libibverbs` application이 여러 provider에서 동작할 수 있지만 wire protocol과 fabric 운영 방식은 달라진다.
+
+<br>
 
 ## 10. GPUDirect RDMA의 실제 경로
 
@@ -211,6 +231,8 @@ PCIe Read와 Write는 platform마다 효율과 ordering/visibility 요구가 다
 
 NCCL은 지원 환경에서 DMA-BUF를 감지하며 `NCCL_DMABUF_ENABLE`로 제어할 수 있다. 그렇지 않은 조합은 `nvidia-peermem`을 사용할 수 있다. 설치 지침을 섞지 말고 OS·driver·CUDA·NCCL·NIC stack의 validated matrix를 기준으로 하나의 정상 경로를 확인한다.
 
+<br>
+
 ## 11. GPU↔NIC topology가 중요한 이유
 
 NVIDIA GPUDirect RDMA 문서의 기본 제약은 GPU와 peer device가 호환되는 upstream PCIe root complex를 공유하는 것이다. 최신 platform은 C2C나 다른 경로를 지원할 수 있으므로 제품별 검증이 필요하다.
@@ -227,6 +249,8 @@ NCCL은 GDR 허용 거리를 문자열로 표현한다.
 
 legacy 숫자 값은 의미가 바뀔 수 있어 문자열 사용이 권장된다. 기본 자동 선택을 먼저 신뢰하고, 이 변수는 실험 또는 원인 격리에 제한해 사용한다. `PHB`에서 traffic이 CPU I/O path를 지난다는 말은 CPU DRAM bounce copy가 반드시 생긴다는 뜻과 다르다.
 
+<br>
+
 ## 12. GPUDirect RDMA가 성립하는 조건표
 
 | 계층 | 필요 조건 | 실패 시 흔한 결과 |
@@ -239,6 +263,8 @@ legacy 숫자 값은 의미가 바뀔 수 있어 문자열 사용이 권장된�
 | userspace | CUDA, verbs, NCCL/library 호환 | plugin load 실패, fallback |
 | container | GPU와 `/dev/infiniband`·library 노출 | host에서는 성공, pod에서는 실패 |
 | application | GPU buffer 등록과 GDR transport 선택 | RDMA는 되지만 host buffer 사용 |
+
+<br>
 
 ## 13. Kubernetes에서의 하드웨어 노출
 
@@ -261,6 +287,8 @@ flowchart TD
 
 HCA가 pod에 보인다는 것과 GDRDMA가 실제로 선택됐다는 것은 별도 검증 항목이다.
 
+<br>
+
 ## 14. BlueField DPU와 ConnectX HCA의 차이
 
 | 장치 | 핵심 구성 | RDMA에서의 역할 |
@@ -269,6 +297,8 @@ HCA가 pod에 보인다는 것과 GDRDMA가 실제로 선택됐다는 것은 별
 | BlueField DPU | ConnectX 계열 network 기능 + Arm cores + memory/accelerators | RDMA에 더해 infrastructure control/security/storage를 offload |
 
 BlueField가 있어야 GPUDirect RDMA가 가능한 것은 아니다. 지원 ConnectX HCA만으로도 GDRDMA를 구성할 수 있다. DPU는 host isolation, virtual networking, security/storage service를 NIC 쪽에서 실행해야 할 때 선택한다.
+
+<br>
 
 ## 15. GPU-initiated 통신은 별도 단계다
 
@@ -281,6 +311,8 @@ BlueField가 있어야 GPUDirect RDMA가 가능한 것은 아니다. 지원 Conn
 | DOCA GPUNetIO | GPU-centric packet/network queue 제어 | 지원 NIC·GPU·DOCA 구성 필요 |
 
 이는 `GDRDMA가 지원되면 자동 활성화`되는 기능이 아니다. code 변경, symmetric memory 또는 특수 queue, hardware/software compatibility가 필요하다.
+
+<br>
 
 ## 16. 읽기 전용 점검 순서
 
@@ -301,6 +333,8 @@ lsmod | grep -E 'nvidia_peermem|mlx5_ib|ib_core'
 3. GPU와 HCA의 topology distance는 무엇인가?
 4. DMA-BUF 또는 `nvidia_peermem` 중 어느 경로를 쓰는가?
 5. container에서도 같은 RDMA device와 CUDA/NCCL library가 보이는가?
+
+<br>
 
 ## 17. perftest로 host RDMA와 GPU RDMA를 분리한다
 
@@ -336,6 +370,8 @@ ib_write_bw -d <HCA_DEVICE> --use_cuda=<GPU_INDEX> <SERVER_ADDRESS>
 - GPU/HCA를 가까운 pair로 바꾸면 개선되는가?
 - retry/error counter가 테스트 중 증가하는가?
 
+<br>
+
 ## 18. 흔한 실패와 원인
 
 | 증상 | 우선 의심 | 다음 확인 |
@@ -348,13 +384,7 @@ ib_write_bw -d <HCA_DEVICE> --use_cuda=<GPU_INDEX> <SERVER_ADDRESS>
 | 큰 message에서 hang | CQ/QP error, fabric loss/retry | completion status, timeout, port counter |
 | 처음만 매우 느림 | registration·connection warm-up | MR cache, QP setup, warm-up 분리 |
 
-## 19. 자가 점검
-
-1. MR을 등록하는 이유와 `lkey`·`rkey` 차이는 무엇인가?
-2. RDMA Write 완료가 remote GPU kernel의 data 소비 완료를 뜻하지 않는 이유는 무엇인가?
-3. Send/Recv와 RDMA Read/Write는 어느 쪽이 two-sided인가?
-4. GDRDMA에서 NIC가 GPU memory를 읽는 방향과 쓰는 방향은 각각 언제인가?
-5. BlueField DPU가 GDRDMA의 필수 조건이 아닌 이유는 무엇인가?
+<br>
 
 ## 20. 주요 원문
 

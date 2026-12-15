@@ -5,6 +5,8 @@
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)
 
+<br>
+
 ## 1. 이 장의 목표
 
 모델 논문에서 attention은 정확도와 계산 복잡도로 설명되지만, 실제 vLLM 같은 serving engine에서는 다음 객체로 나타난다.
@@ -23,6 +25,8 @@
 
 # 2. 가장 먼저 Prefill과 Decode를 분리한다
 
+<br>
+
 ## 2.1 Prefill
 
 **Prefill(프리필, prompt token 전체를 모델에 넣어 hidden state와 cache/state를 만드는 단계)**은 많은 token을 동시에 처리한다.
@@ -35,6 +39,8 @@
 - KV/state write
 
 긴 context에서 TTFT(Time To First Token)를 지배한다.
+
+<br>
 
 ## 2.2 Decode
 
@@ -128,6 +134,8 @@ KV cache가 `200K request 20개분` 있다고 해서 실제로 20개가 동시�
 
 # 5. Attention Mechanism별 Request State
 
+<br>
+
 ## 5.1 MHA/GQA
 
 ```text
@@ -136,6 +144,8 @@ Request
 ```
 
 Token 수에 따라 증가한다.
+
+<br>
 
 ## 5.2 MLA
 
@@ -146,6 +156,8 @@ Request
 
 Token당 bytes는 작지만 token 수에 따라 증가한다.
 
+<br>
+
 ## 5.3 Sliding Window
 
 ```text
@@ -154,6 +166,8 @@ Request
 ```
 
 순수 local layer라면 bounded state가 가능하다.
+
+<br>
 
 ## 5.4 Recurrent GDN/KDA
 
@@ -165,6 +179,8 @@ Request
 
 Context length에 무관한 fixed state다.
 
+<br>
+
 ## 5.5 Hybrid Recurrent + Full/MLA
 
 ```text
@@ -175,6 +191,8 @@ Request
 ```
 
 Qwen3.6와 Kimi-K3가 이 범주다.
+
+<br>
 
 ## 5.6 Compressed Attention
 
@@ -244,9 +262,13 @@ Attention compression이 decode에서 큰 의미를 갖는 이유는 FLOPs보다
 
 # 8. FlashAttention과 PagedAttention을 혼동하지 않는다
 
+<br>
+
 ## 8.1 FlashAttention
 
 같은 exact softmax attention을 tile/online-softmax로 계산해 HBM I/O와 intermediate materialization을 줄이는 **compute algorithm/kernel**이다.
+
+<br>
 
 ## 8.2 PagedAttention
 
@@ -395,12 +417,16 @@ Request swap 시 모든 state pointer의 ownership이 정확해야 한다.
 
 GPU memory pressure 또는 scheduling policy로 request를 잠시 빼는 **Preemption(프리엠션, 실행 중단 후 재개)**에서 state를 어떻게 처리할지 결정해야 한다.
 
+<br>
+
 ## 14.1 Recompute
 
 KV/state를 버리고 나중에 prompt/prefix부터 다시 계산한다.
 
 - GPU memory 절약
 - resume TTFT/compute 증가
+
+<br>
 
 ## 14.2 Swap/Offload
 
@@ -632,12 +658,16 @@ Attention 구조는 이 trade-off를 바꾼다.
 
 Attention architecture를 배포할 때 최소한 다음을 함께 본다.
 
+<br>
+
 ## Latency
 
 - TTFT p50/p95/p99
 - ITL p50/p95/p99
 - TPOT
 - end-to-end latency
+
+<br>
 
 ## Scheduler
 
@@ -647,6 +677,8 @@ Attention architecture를 배포할 때 최소한 다음을 함께 본다.
 - batch tokens
 - batch sequences
 
+<br>
+
 ## Cache/State
 
 - KV usage
@@ -654,6 +686,8 @@ Attention architecture를 배포할 때 최소한 다음을 함께 본다.
 - local compute / cache-hit path ratio
 - recurrent state allocation
 - offload hit/miss
+
+<br>
 
 ## GPU
 
@@ -663,6 +697,8 @@ Attention architecture를 배포할 때 최소한 다음을 함께 본다.
 - GPU memory
 - NVLink/NVSwitch traffic
 - IB/RDMA traffic
+
+<br>
 
 ## MoE
 
@@ -709,6 +745,8 @@ ITL 차이
 
 # 25. Attention별 Deployment Checklist
 
+<br>
+
 ## Conventional GQA
 
 - [ ] query/KV head divisibility with TP
@@ -718,6 +756,8 @@ ITL 차이
 - [ ] prefix caching
 - [ ] max model length
 
+<br>
+
 ## MLA
 
 - [ ] latent-cache backend 사용 여부
@@ -725,6 +765,8 @@ ITL 차이
 - [ ] FlashMLA 또는 optimized MLA kernel
 - [ ] RoPE cache component dtype
 - [ ] TP sharding
+
+<br>
 
 ## GDN/KDA
 
@@ -736,6 +778,8 @@ ITL 차이
 - [ ] preemption/resume correctness
 - [ ] SD rollback correctness
 
+<br>
+
 ## Sparse Attention
 
 - [ ] indexer backend
@@ -743,6 +787,8 @@ ITL 차이
 - [ ] paged sparse gather
 - [ ] sparse attention kernel
 - [ ] indexer precision
+
+<br>
 
 ## Compressed Attention
 

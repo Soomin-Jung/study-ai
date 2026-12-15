@@ -6,6 +6,8 @@
 분류: `study/gpu-architecture`  
 대상: NVIDIA 데이터센터 GPU가 있는 Linux 노드
 
+<br>
+
 ## 1. 실습 원칙
 
 이 실습의 목적은 벤치마크 숫자를 수집하는 것이 아니라 다음 연결을 직접 확인하는 것이다.
@@ -19,6 +21,8 @@ flowchart TD
 ```
 
 먼저 읽기 전용 관측을 하고, 부하를 만드는 실험은 격리된 개발·정비 노드에서만 수행한다. `ncu`, 큰 NCCL buffer, GPU 진단 도구는 kernel을 반복 실행하거나 GPU 메모리와 링크를 점유할 수 있다. 운영 트래픽이 있는 노드에서는 실행하지 않는다.
+
+<br>
 
 ## 2. 실습 전 기록할 환경
 
@@ -42,6 +46,8 @@ uname -r
 - MIG 활성화 여부와 partition 구성
 
 `UUID`는 결과를 로컬에서 GPU별로 연결할 때 유용하지만 외부에 게시할 때는 가린다.
+
+<br>
 
 ## 3. Lab 0 — 제품명에서 실행 가능성까지 확인
 
@@ -73,6 +79,8 @@ CUDA Samples가 설치돼 있다면 `deviceQuery`를 실행한다.
 ### 완료 조건
 
 `GPU SKU → architecture → compute capability → 사용할 수 있는 정밀도·기능`을 한 줄로 설명할 수 있다.
+
+<br>
 
 ## 4. Lab 1 — PCIe·NUMA·GPU 연결 지도를 만든다
 
@@ -116,6 +124,8 @@ flowchart TD
 - GPU↔NIC가 같은 PCIe switch/root complex/NUMA에 있는지 설명한다.
 - BAR1이 HBM의 별도 복사본이 아니라 framebuffer 일부를 다른 장치 주소 공간에 매핑하는 창임을 설명한다.
 
+<br>
+
 ## 5. Lab 2 — utilization 용어를 실제로 분리한다
 
 ### 질문
@@ -153,6 +163,8 @@ DCGM 버전에 따라 명령 옵션과 지원 field가 다를 수 있으므로 `
 
 GPU Util이 100%인데 Tensor Core peak와 멀 수 있는 사례를 측정값으로 설명한다.
 
+<br>
+
 ## 6. Lab 3 — 메모리 대역폭과 P2P 경로를 확인한다
 
 CUDA Samples가 제공되면 다음 도구를 사용한다.
@@ -182,6 +194,8 @@ B_{effective} = \frac{bytes\ transferred}{elapsed\ time}
 
 양방향 결과는 도구가 두 방향의 합을 표시하는지 방향별 수치를 표시하는지 확인한 후 기록한다.
 
+<br>
+
 ## 7. Lab 4 — NVLink·NVSwitch·fabric 상태를 확인한다
 
 ### 관측
@@ -207,6 +221,8 @@ systemctl status nvidia-fabricmanager
 - link error 또는 replay가 증가하지 않는다.
 
 한 조건이 참이라고 나머지가 자동으로 참인 것은 아니다.
+
+<br>
 
 ## 8. Lab 5 — NCCL collective를 topology와 연결한다
 
@@ -235,6 +251,8 @@ GPU 수와 최대 buffer는 실험 노드에 맞게 줄인다.
 3. rank 하나만 느리면 평균이 아니라 rank별 CPU affinity, PCIe path, GPU clock, error를 비교한다.
 4. `algbw`와 `busbw`는 같은 값이 아니다. `busbw`는 collective별 데이터 이동량을 반영해 정규화한 지표다.
 
+<br>
+
 ## 9. Lab 6 — 서비스 지표와 GPU 지표를 같은 시간축에 놓는다
 
 ### 최소 대시보드
@@ -253,6 +271,8 @@ GPU 수와 최대 buffer는 실험 노드에 맞게 줄인다.
 ### 상관관계가 인과관계가 아닌 예
 
 `DRAM Active`와 ITL이 동시에 올랐어도 원인은 KV cache 읽기 증가가 아니라 batch/sequence mix 변화일 수 있다. input/output token distribution을 고정한 대조 실험이 필요하다.
+
+<br>
 
 ## 10. Lab 7 — Nsight로 기다림의 위치를 찾는다
 
@@ -294,6 +314,8 @@ dcgmi profile --resume
 
 느린 요청을 `CPU/launch`, `kernel compute`, `memory`, `collective`, `idle/queue` 시간으로 나누어 설명한다.
 
+<br>
+
 ## 11. Lab 8 — vLLM 병목 가설을 한 변수 실험으로 검증한다
 
 ### 실험 행렬 예시
@@ -324,6 +346,8 @@ GPU·link 결과:
 
 평균만 기록하지 말고 p50·p95·p99와 time series를 남긴다. 처리량이 증가했지만 p99 ITL이 악화됐다면 두 결과를 모두 보존한다.
 
+<br>
+
 ## 12. 장애 대응 시 최소 순서
 
 1. 서비스 영향과 시작 시각을 고정한다.
@@ -333,6 +357,8 @@ GPU·link 결과:
 5. 특정 GPU/rank/node에 국한되는지 범위를 줄인다.
 6. 재현 가능한 최소 workload를 만든다.
 7. 그 뒤에만 profiler 또는 부하 도구를 사용한다.
+
+<br>
 
 ## 13. 실습 결과의 합격 기준
 
@@ -344,6 +370,8 @@ GPU·link 결과:
 - host/device, P2P, collective 경로별 bandwidth·latency 결과
 - 한 요청을 queue·compute·memory·communication으로 분해한 timeline
 - 한 변수 실험으로 지지되거나 반증된 병목 가설 하나
+
+<br>
 
 ## 14. 주요 원문
 

@@ -6,6 +6,8 @@
 선행 지식: 없음  
 다음 문서: [보드에서 SM까지](01-physical-anatomy-and-hierarchy.md)
 
+<br>
+
 ## 1. GPU는 무엇을 위해 다르게 생겼는가
 
 CPU와 GPU는 모두 명령을 실행하지만 최적화 목표가 다르다.
@@ -27,6 +29,8 @@ flowchart TD
     W3["Warp C: Tensor 명령 준비"] --> Q
     Q --> E["해당 cycle에 실행 가능한 warp 발행"]
 ```
+
+<br>
 
 ## 2. NVIDIA 제품명을 읽는 다섯 층
 
@@ -56,6 +60,8 @@ L40S는 H100의 단순한 저가형이 아니다.
 ### 2.3 B200과 GB200 예시
 
 `B200`은 Blackwell GPU 제품이다. `GB200`은 보통 Grace CPU와 Blackwell GPU를 NVLink-C2C로 결합한 Grace Blackwell Superchip 또는 이를 사용한 platform을 가리킨다. 이름에 G가 붙었다고 단순히 상위 GPU SKU라고 읽으면 안 된다.
+
+<br>
 
 ## 3. GPU를 분석하는 다섯 질문
 
@@ -109,6 +115,8 @@ L40S는 H100의 단순한 저가형이 아니다.
 - PCIe/NVLink/network 전송
 - power/thermal clock 제한
 
+<br>
+
 ## 4. 하드웨어와 소프트웨어 stack
 
 ```mermaid
@@ -127,6 +135,8 @@ flowchart TD
 - kernel module과 IOMMU 설정은 device 접근과 DMA 경로에 관여한다.
 - NCCL은 topology를 읽고 collective transport와 algorithm을 선택한다.
 - Fabric Manager는 지원되는 NVSwitch system의 fabric을 초기화·관리한다.
+
+<br>
 
 ## 5. 반드시 분리해서 읽어야 할 성능 단위
 
@@ -150,6 +160,8 @@ flowchart TD
 
 관측 기간에 장치가 얼마나 활동했는지를 비율로 나타낸다. 어떤 분모와 어떤 활동을 정의했는지 확인하지 않으면 해석할 수 없다.
 
+<br>
+
 ## 6. Peak FLOPS가 답이 아닌 이유
 
 다음 두 GPU를 가정한다.
@@ -169,21 +181,7 @@ LLM에서도 단계별 성격이 다르다.
 | Tensor Parallel | layer마다 collective 발생 | NVLink/NVSwitch/PCIe, NCCL, synchronization |
 | Expert Parallel | token routing과 all-to-all | network/NVLink, expert balance, dispatch kernel |
 
-## 7. 자가 점검
-
-1. Hopper와 H200은 같은 종류의 이름인가?
-2. HBM 사용량이 95%면 memory bandwidth도 95% 사용 중인가?
-3. FP8을 지원하는 GPU에서 BF16 checkpoint를 실행하면 자동으로 FP8 Tensor Core path가 사용되는가?
-4. NVSwitch가 있는 서버라면 application이 아무 설정 없이 항상 모든 GPU memory를 하나처럼 사용할 수 있는가?
-5. GPU Util 100%만 보고 compute-bound라고 결론 내릴 수 있는가?
-
-### 답
-
-1. 아니다. Hopper는 architecture, H200은 product/SKU다.
-2. 아니다. 전자는 capacity allocation, 후자는 traffic activity/throughput 문제다.
-3. 아니다. dtype, kernel, quantization/scaling, library와 shape 조건이 맞아야 한다.
-4. 아니다. NVLink fabric은 빠른 peer path를 제공하지만 memory allocation과 parallel programming model은 application/framework가 다룬다.
-5. 아니다. SM, Tensor, DRAM, timeline, application throughput을 함께 봐야 한다.
+<br>
 
 ## 8. 주요 원문
 
@@ -196,4 +194,3 @@ LLM에서도 단계별 성격이 다르다.
 - NVIDIA, [Blackwell Architecture](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/)
 
 > 본질: GPU 제품명을 이해하려면 먼저 **세대의 설계, 실제 칩, 판매 SKU, 물리 연결, 완성 시스템을 서로 다른 층으로 분리**해야 한다.
-

@@ -6,6 +6,8 @@
 선행 문서: [NVIDIA 세대와 주요 GPU 비교](04-nvidia-architecture-generations.md)  
 다음 문서: [GPU 메트릭과 관측 도구](06-metrics-and-observability.md)
 
+<br>
+
 ## 1. 정밀도를 줄이면 무엇이 줄어드는가
 
 숫자 하나의 bit 수를 줄이면 다음 세 비용을 줄일 가능성이 있다.
@@ -19,6 +21,8 @@
 4. Accuracy와 scaling/quantization 관리 비용
 
 따라서 `FP8은 BF16보다 2배 작다`와 `모델이 2배 빨라진다`는 같은 명제가 아니다.
+
+<br>
 
 ## 2. Floating-point의 기본 구조
 
@@ -48,6 +52,8 @@ TF32는 model weight를 19-bit 파일로 저장하는 일반 dtype이라고 이�
 
 FP4/INT4의 이론적 0.5 byte는 packed raw value만 센 값이다. 실제 checkpoint와 runtime memory에는 scale, metadata, padding, group alignment가 추가된다.
 
+<br>
+
 ## 3. BF16과 FP16
 
 둘 다 16 bits지만 trade-off가 다르다.
@@ -56,6 +62,8 @@ FP4/INT4의 이론적 0.5 byte는 packed raw value만 센 값이다. 실제 chec
 - FP16: fraction 10 bits라 같은 범위 안의 세밀함은 더 좋지만 overflow/underflow에 취약
 
 training에서는 FP32 master weight 또는 accumulator, loss scaling, mixed precision recipe가 함께 사용될 수 있다. inference에서는 model quality와 kernel support가 허용하면 BF16/FP16 weight와 activation을 사용할 수 있다.
+
+<br>
 
 ## 4. FP8: 저장 형식만이 아니다
 
@@ -81,6 +89,8 @@ L40S의 4세대 Tensor Core도 FP8 Tensor 연산을 지원한다. 그러나 H100
 - checkpoint serialization format
 - activation/KV까지 FP8인지 weight-only인지
 
+<br>
+
 ## 5. Blackwell의 FP6와 NVFP4
 
 Blackwell 2세대 Transformer Engine은 micro-tensor scaling을 사용해 작은 block 단위로 scale을 적용하고 FP4 accuracy를 개선한다.
@@ -100,6 +110,8 @@ NVFP4의 장점:
 - hardware와 CUDA/library version 종속성
 
 FP4를 `소수점 4자리`로 이해하면 안 된다. 총 4 bits의 매우 제한된 code space와 scale을 결합하는 low-precision representation이다.
+
+<br>
 
 ## 6. Tensor Core가 하는 일
 
@@ -130,6 +142,8 @@ Tensor Core는 고정된 tile 형태의 hardware operation을 효율적으로 �
 
 따라서 theoretical PFLOPS는 충분히 큰, 잘 정렬된 GEMM에서 접근 가능한 상한이다.
 
+<br>
+
 ## 7. Structured Sparsity
 
 Ampere 이후 Tensor Core는 대표적으로 2:4 structured sparsity를 지원한다. 연속된 네 weight 중 두 개가 zero인 규칙을 만족하도록 pruning하고 metadata와 함께 압축한다.
@@ -147,6 +161,8 @@ hardware는 non-zero operand만 처리해 effective throughput을 높일 수 있
 - model을 2:4 pattern으로 만들고 accuracy를 회복하는 training/fine-tuning이 필요할 수 있다.
 - datasheet의 `dense | sparse` 두 수치를 구분해야 한다.
 - sparse peak 2배가 end-to-end 2배를 뜻하지 않는다.
+
+<br>
 
 ## 8. Dense·sparse·precision peak를 섞지 않는 법
 
@@ -166,6 +182,8 @@ FP8 Tensor: 2,000 TFLOPS | 4,000 TFLOPS*
 5. 실제 model이 해당 dtype/sparsity를 사용하는지 확인
 
 FP4 sparse peak와 BF16 dense peak를 나란히 놓고 `몇 배 빠르다`고 계산하면 운영 성능 예측으로 사용할 수 없다.
+
+<br>
 
 ## 9. LLM memory 계산
 
@@ -217,6 +235,8 @@ KV dtype을 BF16에서 FP8로 줄이면:
 - quantize/dequantize와 accuracy 비용 발생
 - 지원 kernel이 없으면 conversion overhead가 이득을 깎음
 
+<br>
+
 ## 10. 왜 quantization이 항상 빨라지지 않는가
 
 | 원인 | 설명 |
@@ -230,6 +250,8 @@ KV dtype을 BF16에서 FP8로 줄이면:
 | Accuracy constraint | 일부 layer를 higher precision으로 남겨 fusion/flow가 복잡해짐 |
 
 속도 평가는 model load 성공이나 peak FLOPS가 아니라 같은 workload의 TTFT, ITL, token/s, power/token으로 검증한다.
+
+<br>
 
 ## 11. 메트릭으로 Tensor path 확인하기
 
@@ -250,13 +272,7 @@ Kernel 수준:
 
 Tensor Active가 낮다는 사실만으로 문제는 아니다. sampling, reshape, memory copy, attention reduction처럼 Tensor Core를 쓰지 않는 phase도 있다. operator와 timeline에 맞춰 해석한다.
 
-## 12. 자가 점검
-
-1. BF16과 FP16은 같은 2 bytes인데 무엇이 다른가?
-2. TF32 weight 파일의 크기를 19 bits/parameter로 계산해도 되는가?
-3. MoE active parameter가 30B면 30B weight만 HBM에 있으면 되는가?
-4. datasheet의 sparse peak를 dense workload 예측에 바로 써도 되는가?
-5. KV cache FP8이 capacity는 늘렸지만 latency를 악화시킬 수 있는 경우는 무엇인가?
+<br>
 
 ## 13. 주요 원문
 
@@ -268,4 +284,3 @@ Tensor Active가 낮다는 사실만으로 문제는 아니다. sampling, reshap
 - NVIDIA, [CUDA Math API](https://docs.nvidia.com/cuda/cuda-math-api/)
 
 > 본질: 낮은 정밀도의 가치는 숫자를 작게 만드는 데 있지 않고, **허용 가능한 오차 안에서 계산·저장·이동해야 할 정보량을 함께 줄이는 데** 있다.
-

@@ -6,6 +6,8 @@
 선행 문서: [GPU를 보는 다섯 개의 축](00-mental-model-and-terms.md)  
 다음 문서: [CUDA 실행 모델과 SM](02-cuda-execution-model-and-sm.md)
 
+<br>
+
 ## 1. 서버에서 보이는 GPU는 칩 하나가 아니다
 
 GPU 제품은 여러 부품이 결합된 accelerator다.
@@ -32,6 +34,8 @@ flowchart TD
 | VRM/power delivery | 높은 전력을 안정적으로 공급 | TDP와 항상 실제 소비전력이 같다고 생각 |
 | thermal interface | air/liquid cooling system으로 열 전달 | 온도가 임계치 아래면 clock 제한이 없다고 단정 |
 
+<br>
+
 ## 2. PCIe card와 SXM module
 
 ### 2.1 PCIe add-in card
@@ -52,6 +56,8 @@ flowchart TD
 ### 2.3 이름이 같아도 form factor가 중요하다
 
 H100 SXM, H100 PCIe, H100 NVL은 memory, power, NVLink 구성과 성능 수치가 다르다. 따라서 `H100 몇 장`만으로 시스템 성능을 규정할 수 없다.
+
+<br>
 
 ## 3. HBM과 GDDR
 
@@ -74,6 +80,8 @@ GDDR은 board 위 개별 memory package를 비교적 좁고 빠른 interface로 
 
 L40S의 48 GB GDDR6 864 GB/s와 H200의 141 GB HBM3e 4.8 TB/s는 단순한 메모리 용량 차이만이 아니다. 매 token step에서 weight와 KV를 읽는 workload에는 이 bandwidth 차이가 직접적인 성능 상한이 될 수 있다.
 
+<br>
+
 ## 4. GPU die의 상위 계층
 
 NVIDIA GPU의 세부 구성은 세대와 SKU마다 다르지만 compute 중심으로 다음 계층을 사용할 수 있다.
@@ -94,6 +102,8 @@ flowchart TD
 - memory controller가 L2와 외부 HBM/GDDR channel을 연결한다.
 
 GPC/TPC 명칭은 graphics 유산도 포함한다. CUDA 개발자에게 직접 scheduling 단위로 가장 중요한 것은 SM, block, warp다.
+
+<br>
 
 ## 5. SM 안에는 무엇이 있는가
 
@@ -121,6 +131,8 @@ flowchart TD
 
 Blackwell Ultra 공개 구조에는 SM당 Tensor Memory(TMEM)가 추가로 설명된다. 이는 Tensor Core 중간 결과를 보관하고 재사용하기 위한 warp-synchronous on-chip storage다. 모든 세대의 register/shared memory와 동일한 것으로 보면 안 된다.
 
+<br>
+
 ## 6. CUDA core는 작은 CPU core가 아니다
 
 마케팅 표의 `CUDA cores 18,176개`를 CPU 18,176 core처럼 해석하면 안 된다.
@@ -130,6 +142,8 @@ Blackwell Ultra 공개 구조에는 SM당 Tensor Memory(TMEM)가 추가로 설�
 - Tensor Core 연산은 CUDA core 수와 다른 전용 datapath를 사용한다.
 - memory-bound kernel은 CUDA core가 늘어도 HBM traffic 상한에 막힌다.
 - 세대마다 `한 core`가 속한 SM 구조와 처리 방식이 다르므로 세대 간 core count 단순 비교는 위험하다.
+
+<br>
 
 ## 7. 메모리 계층
 
@@ -146,6 +160,8 @@ Blackwell Ultra 공개 구조에는 SM당 Tensor Memory(TMEM)가 추가로 설�
 | 원격 GPU memory | peer GPU | CUDA/NCCL/framework | peer별 | NVLink/PCIe/network 경로에 좌우 |
 
 중요한 예외가 `local memory`다. CUDA 용어에서 local memory는 thread 전용 주소 공간이지만 물리적으로 register 옆의 빠른 SRAM이라는 뜻이 아니다. register spill이나 큰 thread-local array는 device memory에 놓이고 cache를 거치므로 매우 비쌀 수 있다.
+
+<br>
 
 ## 8. 하나의 연산에서 데이터가 움직이는 흐름
 
@@ -164,6 +180,8 @@ flowchart LR
 
 이 흐름에서 성능을 높이는 핵심은 `HBM에서 가져온 byte를 연산 전에 얼마나 많이 재사용하는가`다. tiling, fusion, cache reuse가 arithmetic intensity를 높이는 이유다.
 
+<br>
+
 ## 9. SM 밖의 전용 엔진
 
 SKU에 따라 다음 장치가 있을 수 있다.
@@ -177,6 +195,8 @@ SKU에 따라 다음 장치가 있을 수 있다.
 
 H100 같은 compute 중심 GH100 제품과 L40S 같은 visual-compute 제품은 이 고정 기능 엔진 구성이 다르다. LLM text inference만 비교할 때 사용하지 않는 media/RT 자원을 CUDA core나 Tensor Core와 합산하면 안 된다.
 
+<br>
+
 ## 10. 구조를 직접 확인하는 최소 명령
 
 ```bash
@@ -189,13 +209,7 @@ lspci -nn | grep -i nvidia
 
 이 명령으로 보이지 않는 die 내부 unit 수는 제품 whitepaper와 compute capability 문서를 확인한다. `nvidia-smi` 이름만 보고 form factor와 NVLink topology를 추측하지 않는다.
 
-## 11. 자가 점검
-
-1. SXM과 NVSwitch는 같은 것인가?
-2. shared memory와 L2는 scope와 관리 방식이 어떻게 다른가?
-3. local memory라는 이름만 보고 register처럼 빠르다고 판단해도 되는가?
-4. CUDA core가 많으면 memory-bound kernel도 비례해 빨라지는가?
-5. HBM capacity와 HBM bandwidth가 LLM에 각각 어떤 영향을 주는가?
+<br>
 
 ## 12. 주요 원문
 
