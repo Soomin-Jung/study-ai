@@ -1,0 +1,41 @@
+name: independent-attention-review
+on:
+  push:
+    branches: ["audit/attention-refresh-20261216"]
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: Soomin-Jung/study-ai
+          ref: bc498ce31c68b2f9a452c99119577080e01cedb8
+          path: target
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Soomin-Jung/temp
+          ref: 539e77e8e39fc3c3ce90bcb08803976eaa75efa9
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 .github/independent-review.py study
+      - run: python3 target/tools/check.py
+      - run: python3 target/pooling/labs.py
+      - name: Publish candidate
+        run: |
+          git -C target add -A
+          TREE=$(git -C target write-tree)
+          git -C target config user.name "documentation-review[bot]"
+          git -C target config user.email "documentation-review[bot]@users.noreply.github.com"
+          COMMIT=$(git -C target commit-tree "$TREE" -p "bc498ce31c68b2f9a452c99119577080e01cedb8" -m "docs: complete attention collection and remove external repository references")
+          git fetch ./target "$COMMIT"
+          git update-ref refs/heads/review-result "$COMMIT"
+          git push origin refs/heads/review-result:refs/heads/audit/attention-refresh-result-20261216
+          echo "RESULT=$COMMIT"
