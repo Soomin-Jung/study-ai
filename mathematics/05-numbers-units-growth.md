@@ -2,6 +2,8 @@
 
 [수학 목차](README.md) · [함수·로그](00-functions-exponents-logarithms.md) · [GPU](../hardware/README.md)
 
+<br>
+
 ## 수량과 단위
 
 1000이라는 수가 token인지, byte인지, FLOP인지 알지 못하면 연산 결과를 해석할 수 없다. 단위가 같은 수량은 더할 수 있지만 bytes와 seconds를 더할 수 없다. 나눗셈은 서로 다른 단위의 관계를 정의한다.
@@ -18,11 +20,15 @@ F/P와 B/W는 모두 second다. 실행과 전송이 완벽히 겹치면 전체 �
 
 십진 단위 GB=10^9 bytes와 이진 GiB=2^30 bytes를 구분한다. 80GB는 약 74.5GiB다. 모델 parameter 수는 element 개수이고 weight bytes는 dtype에 따라 달라진다. FP8이라도 scale, alignment, 다른 dtype의 tensor가 더해질 수 있다.
 
+<br>
+
 ## 비율과 변화율
 
 a에서 b로 증가하면 상대 변화율은 (b-a)/a. 100→150은 50% 증가, 반대로 150→100은 33.3% 감소다. 기준점이 다르다. 20% 향상 후 20% 하락은 1.2×0.8=0.96이다.
 
 효율은 실제 / 이론 상한이다. throughput은 token/s, latency는 time/request다. throughput이 높아져도 개별 요청 latency가 증가할 수 있다.
+
+<br>
 
 ## 성장률과 복잡도
 
@@ -32,10 +38,12 @@ a에서 b로 증가하면 상대 변화율은 (b-a)/a. 100→150은 50% 증가, 
 
 Dense attention score의 행렬 크기가 T×T인 이유는 query와 key의 모든 쌍을 비교하기 때문이다. KV cache의 logical state 크기는 token마다 일정 크기의 상태를 추가하는 구조에서 T에 비례한다. FlashAttention은 score 행렬 전체를 HBM에 저장하지 않고 tile로 연산하므로 공간 복잡도와 연산량은 구분한다.
 
-## 검증
+<br>
+
+## 계산 예제
 
 1. 6 GiB를 50 GB/s로 이동할 때 하한: 6×2^30 / (50×10^9) ≈ 0.12885 s.
 2. 1000 token/s 시스템에 20% throughput 개선을 적용하면 1200 token/s. 동일 workload의 총 실행시간 개선은 1-1/1.2≈16.7%.
-3. 입력 길이를 4배 늘릴 때 dense attention pair 수와 KV 상태는 각각 어떤 비율로 증가하는가? causal 조건과 다른 layer의 비용을 별도로 설명한다.
+3. 입력 길이가 4배면 full dense attention의 pair 수는 약 16배(정확한 causal pair 수의 비는 길이에 따라 조금 다름), token당 일정 크기의 KV 상태는 4배가 된다.
 
 후속: [추론 엔진](../inference/engine-lifecycle.md), [분산 KV](../deployment/parallelism-and-kv.md).

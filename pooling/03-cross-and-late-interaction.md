@@ -17,6 +17,8 @@ flowchart TD
 
 정답/오답 pair에 binary cross entropy, positive/negative 쌍에는 pairwise logistic loss log(1+exp(-(s_pos-s_neg))), 여러 후보에는 listwise objective 등을 적용할 수 있다. 관련성 라벨과 순위 목적은 동일하지 않다.
 
+<br>
+
 ## Late interaction
 
 한 벡터에 모든 문서 정보를 압축하지 않고 query token 벡터 q_i와 문서 token 벡터 d_j를 유지한 채 검색 시 비교한다. ColBERT의 대표 MaxSim:

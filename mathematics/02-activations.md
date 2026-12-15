@@ -4,6 +4,8 @@
 
 [목차](README.md) · [미분](01-functions-calculus.md) · [확률/정규화](04-probability-normalization.md)
 
+<br>
+
 ## 1. 선형변환만으로 부족한 이유
 
 두 affine layer를 연결하면 $(xW_1+b_1)W_2+b_2=x(W_1W_2)+(b_1W_2+b_2)$다. 깊이를 늘려도 하나의 affine 변환으로 축약 가능하다. 중간에 비선형 함수가 있으면 입력에 따라 서로 다른 변환이 생긴다. 단, Transformer의 attention/normalization 자체도 비선형이므로 FFN activation이 모델 내 유일한 비선형 연산은 아니다.
@@ -11,6 +13,8 @@
 ![활성화 함수의 출력과 미분](assets/activations.svg)
 
 가로축은 pre-activation x, 위 패널은 f(x), 아래는 f'(x). ReLU는 0에서 미분 불가능하므로 그림의 도함수는 0을 제외한 양쪽 값이다.
+
+<br>
 
 ## 2. 대표 함수의 수학과 역사
 
@@ -34,6 +38,8 @@ Sigmoid와 tanh는 오래된 수학 함수로 특정 현대 논문의 최초 발
 - [Dauphin et al. 2016 preprint / 2017 ICML, GLU](https://arxiv.org/abs/1612.08083): 학습 가능한 gate와 linear path 결합.
 - [Shazeer 2020, GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202): Transformer FFN에 GLU 변형(GEGLU, SwiGLU 등)을 적용.
 
+<br>
+
 ## 3. Sigmoid, Tanh: 포화의 의미
 
 ~~~math
@@ -43,9 +49,13 @@ Sigmoid와 tanh는 오래된 수학 함수로 특정 현대 논문의 최초 발
 
 sigmoid 미분은 최대 1/4. 큰 절댓값의 입력에서는 0에 접근한다. 깊은 순차 경로에서 작은 기울기를 반복해서 곱하면 gradient가 줄어든다. 확률이나 gate에는 여전히 매우 유용하며, hidden layer의 activation으로 항상 나쁘다는 뜻은 아니다.
 
+<br>
+
 ## 4. ReLU: 단순함과 문제
 
 x>0이면 gradient=1, x<0이면 0. 0에서 PyTorch는 0을 사용하는 관례가 있다. 어떤 뉴런의 입력이 모든 데이터에서 음수로 유지되면 해당 경로의 gradient가 사라지는 dying ReLU 문제가 발생할 수 있다. Leaky ReLU는 음수에서 α의 기울기를 유지한다.
+
+<br>
 
 ## 5. GELU: Gaussian CDF를 활용한 weighting
 
@@ -63,6 +73,8 @@ g(x)\approx\frac{x}{2}\left(1+\tanh\left[\sqrt{\frac{2}{\pi}}(x+0.044715x^3)\rig
 
 이는 대표적인 tanh 근사식이며 exact CDF 구현과 동일하지 않다. ViT/Transformer의 많은 구현에서 사용하지만 모델별 config를 확인한다.
 
+<br>
+
 ## 6. SiLU/Swish: 자기 자신으로 통과량을 조절
 
 ~~~math
@@ -71,6 +83,8 @@ s'(x)=\sigma(x)+x\sigma(x)(1-\sigma(x))
 ~~~
 
 x=-1에서 σ≈.269, 출력≈−.269, derivative≈.072. x=0의 출력은 0, derivative=.5. 큰 음수에서는 0에 접근하고, 양수에서는 x에 접근한다. GELU와 SiLU는 negative 영역에서 일부 정보를 유지하고 곡선이 비단조일 수 있다. 이것이 모든 작업에서 ReLU보다 우수하다는 정리는 아니다.
+
+<br>
 
 ## 7. GLU → GEGLU / SwiGLU: 스칼라 함수가 아닌 구조
 
@@ -104,6 +118,8 @@ wg, wu, wd = torch.randn(8, 16), torch.randn(8, 16), torch.randn(16, 8)
 y = (F.silu(x @ wg) * (x @ wu)) @ wd
 assert y.shape == (4, 8)
 ~~~
+
+<br>
 
 ## 8. GPU 관점
 
