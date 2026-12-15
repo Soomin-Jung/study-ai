@@ -1,7 +1,21 @@
 # Hardware & computer systems
 
-[홈](../README.md) · [개념 인덱스](../concepts/README.md)
+[홈](../README.md) · [Inference](../inference/README.md) · [Deployment](../deployment/README.md)
 
-범위: CPU, GPU, cache hierarchy, HBM, PCIe, NVLink, InfiniBand, RDMA.
+하드웨어를 모델의 계산·데이터 이동을 실현하는 물리적 계층으로 이해한다. CPU의 L1/L2/L3 cache와 GPU의 register/shared memory/L1/L2/HBM은 같은 이름을 쓰더라도 구성과 정책이 다르다. GPU에 CPU와 같은 범용 L3 cache가 있다고 가정하지 않는다.
 
-상태: 분야 지도. 상세 교재는 개별 문서에서 검증 상태를 구분한다.
+~~~mermaid
+flowchart TD
+ A[Storage] --> B[Host DRAM]
+ B --> C[PCIe or coherent link]
+ C --> D[GPU HBM]
+ D --> E[GPU L2]
+ E --> F[SM L1 or shared memory]
+ F --> G[Registers and compute units]
+ D --> H[Peer GPU via NVLink or PCIe]
+ H --> I[Network via NIC and fabric]
+~~~
+
+FLOPs는 연산 횟수, FLOP/s는 연산 속도, bytes/s는 bandwidth다. arithmetic intensity=FLOPs/bytes. Roofline의 이상 성능 상한 min(peak compute, intensity×memory bandwidth). 어떤 bytes를 세는지 명확히 하고, precision·sparsity·clock·kernel 조건을 대조한다. GEMM에서 tile은 on-chip data reuse를 증가시켜 HBM traffic을 줄이려는 설계다. GPU 간 collective와 네트워크는 별도의 roofline/latency 제약을 만든다.
+
+하위 학습: GPU SM, warps, Tensor Cores, numeric formats, HBM/L2, PCIe/NVLink/NVSwitch, RDMA/GDR, InfiniBand/RoCE, NCCL collectives, topology, observability. CPU cache, NUMA, interrupt, I/O scheduling은 추가 심화 영역이다.

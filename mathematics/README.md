@@ -1,21 +1,15 @@
-# AI Mathematics — 원리로 내려가는 수학 교재
+# Mathematics — 수학적 원리
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/core-forge/math/README.md) · 원전 및 수치 재검증 전.
+[홈](../README.md) · [AI](../ai/README.md) · [개념 인덱스](../concepts/README.md)
 
-[Core Forge 로드맵](../learning-paths/core-forge.md) · [VLM 학습서](../vlm/README.md) · [Attention 학습서](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/README.md)
+공식을 사용하는 법보다 함수가 어떤 정보를 변화시키는지 먼저 이해한다.
 
-수학을 공식 모음이 아니라 정보의 변환을 설명하는 언어로 공부한다. 각 장은 직관 → 그래프 → 수식 → 작은 수치 예제 → 신경망 → 구현과 검증 순서로 구성한다.
-
-| 순서 | 장 | 연결되는 기술 |
+| 장 | 내용 | 연결 |
 |---|---|---|
-| 01 | [함수, 미분, 최적화](01-functions-calculus.md) | gradient, backprop, SGD |
-| 02 | [활성화 함수와 Gated FFN](02-activations.md) | ReLU, GELU, SiLU, SwiGLU |
-| 03 | [벡터와 선형대수](03-linear-algebra.md) | CLIP, QKV, LoRA, RoPE |
-| 04 | [확률, 정보이론, 정규화](04-probability-normalization.md) | softmax, CE, KL, RMSNorm |
-| 05 | [그래프 생성 코드](plot_math.py) | 공식의 시각화 및 재현 |
+| 00 | [함수·지수·로그](00-functions-exponents-logarithms.md) | logit, likelihood, loss |
+| 01 | [미분·최적화](01-functions-calculus.md) | 역전파, gradient |
+| 02 | [활성화 함수](02-activations.md) | ReLU, GELU, SiLU, SwiGLU |
+| 03 | [벡터·행렬·공간](03-linear-algebra.md) | QKV, cosine, LoRA |
+| 04 | [확률·정보이론·정규화](04-probability-normalization.md) | softmax, CE, KL, RMSNorm |
 
-기존 [행렬곱/GEMM/QKV 실습](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/00a-matrix-gemm-to-qkv-from-zero.md)과 [Attention 기초](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/00-foundations.md)는 반복 작성하지 않고 연결한다. 이 교재는 그 이전의 수학적 의미와 직관을 보완한다.
-
-그래프는 이론 함수의 수치 샘플을 그린 것이며 실제 학습 모델에서 추출한 activation 분포가 아니다. 그림에는 고정 축 범위와 단위 없는 좌표를 표시한다. Python matplotlib를 사용해 직접 재생성할 수 있다.
-
-향후 확장 가능한 독립 주제: Fourier/샘플링, 최적화/AdamW/Muon, 수치 정밀도, 행렬 분해, 정보 압축. 현재는 네 개 기초 장이 실제 작성 범위다.
+[기존 그래프 생성 코드](plot_math.py) · [Core Forge 학습 지도](../learning-paths/core-forge.md). 추가 주제는 선형대수 기초부터 SVD, 확률 분포와 조건부 확률, 수치해석, 최적화, Fourier, 정보이론으로 확장한다. 기존 이관 문서는 원전 재검증 전이다.

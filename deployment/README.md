@@ -1,7 +1,24 @@
 # Deployment & optimization
 
-[홈](../README.md) · [개념 인덱스](../concepts/README.md)
+[홈](../README.md) · [Inference](../inference/README.md) · [Hardware](../hardware/README.md) · [Architecture](../architecture/README.md)
 
-범위: TP, PP, DP, EP, EPLB, DCP, PDD, KV transfer, offloading.
+최적화의 목적은 단순 GPU utilization 최대화가 아니라 정해진 SLO, 비용, capacity, 안정성 아래 goodput을 높이는 것이다.
 
-상태: 분야 지도. 상세 교재는 개별 문서에서 검증 상태를 구분한다.
+| 기법 | 분할/변환 대상 | 대표 trade-off |
+|---|---|---|
+| TP | layer tensor 연산·weight | collective와 topology |
+| PP | layer 구간 | pipeline bubble, activation transfer |
+| DP | replica 또는 batch | weight 복제, routing |
+| EP | MoE experts | token dispatch, all-to-all, imbalance |
+| EPLB | expert load distribution | placement·replication 비용 |
+| DCP | decode의 context/KV 축 | context communication, 구현 조건 |
+| PDD | prefill/decode 실행 자원 | KV transfer·queue·resource ratio |
+| Offloading | GPU 밖의 weight/KV/state | bandwidth·latency·reuse |
+| Quantization | 수치 표현 | 오차·kernel 지원·bandwidth |
+| Speculative decoding | draft와 target verification | acceptance·추가 계산·메모리 |
+
+PDD는 prefill의 compute-heavy 작업과 decode의 bandwidth-sensitive 작업을 독립 튜닝할 수 있지만 두 단계의 병목이 다르다는 가설이 전제다. prompt 길이 T에서 KV bytes B_KV를 이동한다면 전달 시간의 이상 하한은 B_KV / effective bandwidth. 실제는 registration, scheduling, contention, topology 및 metadata 비용이 추가된다. NIXL은 데이터 전송 추상화/라이브러리이고 특정 엔진의 connector와 동일 개념이 아니다.
+
+실험은 workload 분포, model revision, dtype, GPU topology, token budget, concurrency를 고정하고 바꾼 변수만 기록한다. TTFT·ITL·E2E·SLO goodput·통신·HBM·전력과 오류를 측정한다.
+
+[이관 예정인 범용 최적화 교재의 원본](https://github.com/Soomin-Jung/temp/tree/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization).
