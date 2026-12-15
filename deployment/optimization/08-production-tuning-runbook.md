@@ -2,6 +2,8 @@
 
 > 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/08-production-tuning-runbook.md) · 원전 및 수치 재검증 전.
 
+<br>
+
 ## 1. 목표
 
 이 Runbook의 목표는 최고 benchmark 숫자를 찾는 것이 아니다.
@@ -17,6 +19,8 @@
 - fabric headroom
 - 반복 가능한 configuration
 - regression을 설명할 수 있는 observability
+
+<br>
 
 ## 2. Stage 0 — Architecture inventory
 
@@ -68,6 +72,8 @@ Speculative:
 | EP traffic | active tokens dependent |
 | P/D transfer | cache representation dependent |
 
+<br>
+
 ## 3. Stage 1 — Hardware topology inventory
 
 확인:
@@ -84,6 +90,8 @@ Speculative:
 - NUMA relation
 
 같은 GPU SKU라도 topology가 다르면 좋은 parallelism이 달라진다.
+
+<br>
 
 ## 4. Stage 2 — Microbenchmark baseline
 
@@ -111,6 +119,8 @@ Multi node라면:
 
 목적은 framework를 hardware peak와 직접 비교하려는 것이 아니라 같은 topology의 현실적인 empirical ceiling을 확보하는 것이다.
 
+<br>
+
 ## 5. Stage 3 — Minimal correctness serving
 
 최적화를 모두 끄거나 보수적으로 시작한다.
@@ -135,6 +145,8 @@ Multi node라면:
 
 성능 튜닝 전에 correctness gate를 통과한다.
 
+<br>
+
 ## 6. Stage 4 — Startup memory accounting
 
 매 configuration에서 startup log를 저장한다.
@@ -152,6 +164,8 @@ Multi node라면:
 - attention backend
 
 이 정보가 없으면 성능이 오른 대신 capacity가 줄어든 것을 놓치기 쉽다.
+
+<br>
 
 ## 7. Stage 5 — Workload baseline
 
@@ -179,6 +193,8 @@ Load:
 
 Workload를 한 숫자로 축약하지 않는다.
 
+<br>
+
 ## 8. Stage 6 — Prefill main effects
 
 고정 topology에서 먼저 세 축을 본다.
@@ -205,6 +221,8 @@ C. CUDA Graph
 - SM/Tensor/DRAM
 - KV/state capacity
 
+<br>
+
 ## 9. Stage 7 — Prefill interactions
 
 순서 예:
@@ -215,6 +233,8 @@ C. CUDA Graph
 4. survivor ABC
 
 목표는 모든 조합 완주가 아니라 main effect로 제거되지 않은 후보 간 상호작용을 찾는 것이다.
+
+<br>
 
 ## 10. Stage 8 — Decode sequence ceiling
 
@@ -231,6 +251,8 @@ short-context high-concurrency workload로 saturation을 본다.
 512와 1024가 동일하면 이후 512를 고정한다.
 
 hybrid recurrent model + full Decode graph에서는 recurrent-state block constraint도 함께 본다.
+
+<br>
 
 ## 11. Stage 9 — Decode main effects
 
@@ -269,6 +291,8 @@ C. CUDA Graph
 - HBM
 - NVLink
 
+<br>
+
 ## 12. Stage 10 — Decode interactions
 
 우선순위:
@@ -278,6 +302,8 @@ C. CUDA Graph
 3. MBT x CUDA Graph
 
 MTP K는 token envelope와 graph shape를 동시에 바꾸므로 graph와 독립적인 knob가 아니다.
+
+<br>
 
 ## 13. Stage 11 — CUDA Graph capture sizing
 
@@ -304,6 +330,8 @@ main configuration winner를 먼저 고른다.
 
 capture list 자체를 먼저 튜닝하지 않는다.
 
+<br>
+
 ## 14. Stage 12 — Context capacity surface
 
 winner 후보를 context bucket 전체에서 다시 본다.
@@ -318,6 +346,8 @@ winner 후보를 context bucket 전체에서 다시 본다.
 - MTP state overhead 비율?
 
 short-context winner가 long-context winner인지 확인한다.
+
+<br>
 
 ## 15. Stage 13 — Parallelism sweep
 
@@ -334,6 +364,8 @@ TP/PP/EP를 처음부터 모든 값으로 돌리지 않는다.
 > TP1을 보는 이유는 Decode collective latency를 제거하기 위해서다.
 
 각 parallelism candidate는 가설이 있어야 한다.
+
+<br>
 
 ## 16. Stage 14 — Fabric isolation
 
@@ -354,6 +386,8 @@ TP와 P/D transport를 분리한다.
 - errors
 - framework throughput
 
+<br>
+
 ## 17. Stage 15 — P:D ratio
 
 P와 D가 각각 튜닝된 뒤 GPU ratio를 맞춘다.
@@ -373,6 +407,8 @@ Decode queue만 증가하면 D capacity를 늘린다.
 
 둘 다 안정이면 ratio가 workload arrival mix와 대체로 맞는 것이다.
 
+<br>
+
 ## 18. Stage 16 — Open-loop saturation
 
 fixed concurrency winner를 실제 arrival-rate curve로 검증한다.
@@ -390,6 +426,8 @@ RPS를 올리면서:
 
 production capacity는 throughput plateau 직전이 아니라 필요한 headroom을 둔 지점으로 잡는다.
 
+<br>
+
 ## 19. Stage 17 — Long soak
 
 짧은 benchmark로 안 보이는 것:
@@ -404,6 +442,8 @@ production capacity는 throughput plateau 직전이 아니라 필요한 headroom
 
 때문에 long soak가 필요하다.
 
+<br>
+
 ## 20. Stage 18 — Failure and recovery
 
 성능 winner도 recovery가 깨지면 production winner가 아니다.
@@ -417,6 +457,8 @@ production capacity는 throughput plateau 직전이 아니라 필요한 headroom
 - stale request fencing
 - cache invalidation
 - traffic drain
+
+<br>
 
 ## 21. Stage 19 — Final scorecard
 
@@ -436,6 +478,8 @@ production capacity는 throughput plateau 직전이 아니라 필요한 headroom
 | Fabric | NVLink/PCIe/NCCL |
 | Reliability | error counters |
 | Recovery | failure test |
+
+<br>
 
 ## 22. Production winner의 정의
 
@@ -459,6 +503,8 @@ winner는 실제 workload distribution에서:
 
 조합이다.
 
+<br>
+
 ## 23. Regression 대응
 
 새 vLLM/GPU/model revision에서 성능이 바뀌면 전체 튜닝을 처음부터 다시 하지 않는다.
@@ -474,6 +520,8 @@ winner는 실제 workload distribution에서:
 7. communication path
 
 그 뒤 어느 layer의 cost equation이 바뀌었는지 좁힌다.
+
+<br>
 
 ## 24. 배포 전 체크리스트
 
@@ -522,6 +570,8 @@ winner는 실제 workload distribution에서:
 - recycle
 - long soak
 - failure injection
+
+<br>
 
 ## 25. 본질
 

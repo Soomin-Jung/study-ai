@@ -7,6 +7,8 @@
 기준: NVIDIA CUDA GPU, 데이터센터 추론·학습·운영  
 공식 자료 확인일: 2026-08-18
 
+<br>
+
 ## 1. 이 학습 모듈의 목표
 
 이 자료는 GPU 제품 스펙을 외우기 위한 문서가 아니다. 다음 질문에 스스로 답할 수 있는 구조적 이해를 만드는 것이 목표다.
@@ -33,6 +35,8 @@ flowchart TD
     M --> L["판단: compute·memory·communication·launch 병목"]
 ```
 
+<br>
+
 ## 2. 권장 학습 순서
 
 | 단계 | 문서 | 읽은 뒤 답할 수 있어야 하는 질문 |
@@ -54,6 +58,8 @@ flowchart TD
 | 부록 | [용어집](99-glossary-and-references.md) | 주요 원문 용어, 한국어 의미, 발음을 빠르게 찾을 수 있는가? |
 
 GPU 자체 구조를 먼저 익힐 때는 0→8 순서로 읽는다. multi-GPU와 cluster 통신까지 이해하려면 이어서 9→13을 읽는다. 통신 장애를 조사할 때는 13의 현상에서 시작해 12→11→10 순서로 아래 계층을 격리한다.
+
+<br>
 
 ## 3. 이 문서 전체를 관통하는 네 가지 구분
 
@@ -84,6 +90,8 @@ GPU가 FP8, NVLink, MIG를 지원해도 다음 조건이 맞지 않으면 효과
 
 제품표의 peak FLOPS는 특정 정밀도, operand shape, clock, 때로는 structured sparsity를 전제로 한다. LLM 서비스의 token/s는 kernel 조합, batch, sequence length, cache hit, 통신, 스케줄링, CPU launch, 전력·열 상태가 함께 결정한다.
 
+<br>
+
 ## 4. 성능을 보는 가장 작은 식
 
 한 kernel의 성능 상한은 단순화하면 다음 둘 중 작은 쪽이다.
@@ -103,6 +111,8 @@ I \times B_{memory}
 
 이것이 Roofline model의 핵심이다. 연산기를 더 빠르게 만들어도 매번 HBM에서 데이터를 가져와야 하는 workload는 메모리 지붕에 막힌다. 반대로 데이터 재사용이 충분한 큰 GEMM은 Tensor Core 계산 지붕에 가까워질 수 있다.
 
+<br>
+
 ## 5. 자료의 범위와 경계
 
 - 데이터센터 AI/HPC GPU를 중심으로 하며 graphics pipeline은 구조 이해에 필요한 정도만 다룬다.
@@ -110,6 +120,8 @@ I \times B_{memory}
 - Blackwell Ultra와 Vera Rubin 정보는 2026-08-18 공개 자료 기준이다. Rubin 수치는 preliminary이며 변경될 수 있다.
 - 제품 스펙은 대표 form factor 기준이다. 같은 이름이라도 SXM, PCIe, NVL, OEM power setting에 따라 달라진다.
 - 내부 인프라의 호스트명, 주소, 자산 수량, 조직명은 기록하지 않는다.
+
+<br>
 
 ## 6. 공식 자료 읽는 순서
 

@@ -2,6 +2,8 @@
 
 > 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/05-parallelism-and-fabric.md) · 원전 및 수치 재검증 전.
 
+<br>
+
 ## 1. Parallelism은 compute를 나누는 동시에 communication을 만든다
 
 GPU를 더 붙이는 순간 두 효과가 동시에 생긴다.
@@ -15,6 +17,8 @@ communication 증가
 따라서 scale-up의 핵심 질문은 다음이다.
 
 > 나눈 compute/memory 이득이 새 communication tax보다 큰가?
+
+<br>
 
 ## 2. Tensor Parallelism
 
@@ -47,6 +51,8 @@ all-gather
 reduce-scatter
 매 layer synchronization
 ~~~
+
+<br>
 
 ## 3. TP는 왜 Decode에서 더 민감한가
 
@@ -85,6 +91,8 @@ TP4 Decode
   collective tax가 더 커져 throughput 정체
 ~~~
 
+<br>
+
 ## 4. TP와 memory capacity
 
 TP가 잘 shard되면:
@@ -107,6 +115,8 @@ workspace
 
 따라서 실제 memory scaling은 항상 model config와 backend를 확인한다.
 
+<br>
+
 ## 5. Head divisibility를 본다
 
 예:
@@ -125,6 +135,8 @@ TP = 8
 TP 숫자가 parameter count에는 좋아 보여도 KV head geometry에는 나쁠 수 있다.
 
 GDN/KDA state group도 같은 관점으로 본다.
+
+<br>
 
 ## 6. Pipeline Parallelism
 
@@ -150,6 +162,8 @@ Decode small batch에서는 pipeline bubble이 특히 비싸다.
 
 또 MTP/SD가 PP와 제한적으로 호환되는 framework/version이 있을 수 있다.
 
+<br>
+
 ## 7. Data Parallelism
 
 DP는 모델 replica를 늘린다.
@@ -173,6 +187,8 @@ request B -> replica 1
 
 long-context model에서는 replica마다 큰 weight를 반복 로드하는 비용과 KV pool fragmentation 때문에 TP와 trade-off가 있다.
 
+<br>
+
 ## 8. Expert Parallelism
 
 MoE에서는 expert를 GPU에 분산한다.
@@ -195,6 +211,8 @@ all-to-all duration
 fabric bytes
 expert GEMM utilization
 ~~~
+
+<br>
 
 ## 9. Context Parallelism
 
@@ -224,6 +242,8 @@ top-k result exchange
 
 attention architecture가 CP communication graph를 직접 바꾼다.
 
+<br>
+
 ## 10. NVLink와 PCIe를 구분한다
 
 NVLink:
@@ -239,6 +259,8 @@ PCIe:
 
 TP가 NVLink를 타는지 PCIe fallback을 타는지는 topology와 runtime을 확인해야 한다.
 
+<br>
+
 ## 11. NVSwitch
 
 8-GPU HGX 계열에서는 NVSwitch가 GPU들을 고대역폭 switching fabric으로 연결한다.
@@ -252,6 +274,8 @@ NVLink link 존재
 ~~~
 
 실제 path는 topology, switch generation, concurrent traffic, routing의 영향을 받는다.
+
+<br>
 
 ## 12. Theoretical peak와 empirical ceiling
 
@@ -285,6 +309,8 @@ empirical same-topology GB/s
 
 를 본다.
 
+<br>
+
 ## 13. TP traffic과 P/D traffic을 분리한다
 
 P/D + TP2 구조:
@@ -312,6 +338,8 @@ N3 P->D transfer-focused
 N4 real combined workload
 ~~~
 
+<br>
+
 ## 14. Transfer-focused workload
 
 P/D transport를 보고 싶으면 long input / short output이 좋다.
@@ -334,6 +362,8 @@ tiny Decode
 ~~~
 
 로 transport signal을 분리하기 쉽다.
+
+<br>
 
 ## 15. NVLink objective evidence
 
@@ -358,6 +388,8 @@ Recovery errors
 3. PCIe가 대신 지배하지 않는가?
 4. 높은 traffic에서 오류가 증가하지 않는가?
 ~~~
+
+<br>
 
 ## 16. NVLink traffic이 높다고 항상 좋은가
 
@@ -394,6 +426,8 @@ collective duration 증가
 throughput 정체
 ~~~
 
+<br>
+
 ## 17. HBM과 NVLink의 상대 속도를 직관으로 잡는다
 
 H200-class 예:
@@ -408,6 +442,8 @@ GPU 내부 memory traffic보다 GPU 간 traffic의 peak 자체가 낮다.
 분산하면 local work를 줄이는 대신 remote synchronization/data movement를 추가한다.
 
 Blackwell 세대에서도 HBM과 NVLink가 모두 빨라지지만 이 교환 관계는 사라지지 않는다.
+
+<br>
 
 ## 18. Scale-up과 Scale-out
 
@@ -432,6 +468,8 @@ RDMA/GDRDMA
 멀티노드 TP/EP/CP는 NIC topology까지 보게 된다.
 
 PP는 activation traffic이 stage boundary에 집중되므로 workload에 따라 scale-out에 더 적합할 수 있다.
+
+<br>
 
 ## 19. GPUDirect RDMA
 
@@ -466,6 +504,8 @@ RDMA counters
 NCCL logs
 bandwidth benchmark
 ~~~
+
+<br>
 
 ## 20. Parallelism 선택 질문
 
@@ -503,6 +543,8 @@ all-to-all fabric이 충분한가?
 token imbalance가 심하지 않은가?
 ~~~
 
+<br>
+
 ## 21. Fabric 병목 패턴
 
 ~~~text
@@ -523,6 +565,8 @@ SM/Tensor 높음
 ~~~
 
 이면 compute가 더 중요한 병목일 수 있다.
+
+<br>
 
 ## 22. 주요 원문
 

@@ -2,6 +2,8 @@
 
 > 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/03-cuda-graphs-and-compilation.md) · 원전 및 수치 재검증 전.
 
+<br>
+
 ## 1. CUDA Graph가 해결하는 문제
 
 CUDA Graph는 GPU 계산량 자체를 줄이는 기술이 아니다.
@@ -45,6 +47,8 @@ graph launch
 
 NVIDIA CUDA Programming Guide도 graph의 핵심 효과를 반복 workflow의 CPU launch cost를 줄이는 것으로 설명한다.
 
+<br>
+
 ## 2. 언제 효과가 큰가
 
 CUDA Graph 효과가 커지는 조건:
@@ -68,6 +72,8 @@ large communication-bound TP
 ~~~
 
 즉 graph가 이미 작은 비중인 경우에는 capture size를 아무리 세밀하게 잡아도 큰 gain이 없다.
+
+<br>
 
 ## 3. Capture가 어려운 이유
 
@@ -99,6 +105,8 @@ Serving engine은 이 dynamic state를 indirection buffer, static workspace, dis
 
 의 문제다.
 
+<br>
+
 ## 4. vLLM V1의 CUDA Graph mode
 
 현재 주요 mode:
@@ -115,6 +123,8 @@ FULL_AND_PIECEWISE
 
 - NONE / PIECEWISE / FULL은 concrete runtime mode다.
 - FULL_DECODE_ONLY와 FULL_AND_PIECEWISE는 workload 종류에 따라 runtime mode를 바꾸는 dual mode다.
+
+<br>
 
 ## 5. NONE
 
@@ -142,6 +152,8 @@ performance control
 graph-related regression isolation
 ~~~
 
+<br>
+
 ## 6. PIECEWISE
 
 모델 전체를 하나의 graph로 capture하지 않는다.
@@ -168,6 +180,8 @@ compiled partition B -> graph
 
 Prefill 전용 engine에서는 보통 NONE과 PIECEWISE가 먼저 비교할 가치가 있다.
 
+<br>
+
 ## 7. FULL
 
 전체 forward를 full CUDA Graph로 capture한다.
@@ -190,6 +204,8 @@ model forward 전체
 - attention backend가 uniform decode만 지원하는 경우 requested FULL이 다른 mode로 downgrade될 수 있다.
 
 따라서 설정 파일의 requested mode보다 startup의 resolved mode가 더 중요하다.
+
+<br>
 
 ## 8. FULL_DECODE_ONLY
 
@@ -221,6 +237,8 @@ PIECEWISE pool memory 절약
 을 노릴 수 있다.
 
 vLLM 공식 CUDA Graph 문서도 이 mode를 P/D Decode instance에 적합한 사용 예로 설명한다.
+
+<br>
 
 ## 9. FULL_AND_PIECEWISE
 
@@ -258,6 +276,8 @@ Decode-only
 
 가 더 경제적일 수 있다.
 
+<br>
+
 ## 10. Attention backend capability가 최종 mode를 결정한다
 
 모델 architecture 이름만으로 full graph 가능 여부를 결정할 수 없다.
@@ -283,6 +303,8 @@ resolved cudagraph mode
 attention backend
 capture size list
 ~~~
+
+<br>
 
 ## 11. Capture size의 진짜 의미
 
@@ -313,6 +335,8 @@ num_tokens ~= 128
 가 된다.
 
 즉 동일 concurrency라도 MTP K가 바뀌면 graph shape가 바뀐다.
+
+<br>
 
 ## 12. 왜 capture size를 촘촘히 잡나
 
@@ -355,6 +379,8 @@ KV/state pool 감소 가능
 
 이라는 반대 비용이 생긴다.
 
+<br>
+
 ## 13. Capture density의 최적화 목표
 
 capture bucket은 가장 촘촘한 것이 최적이 아니다.
@@ -374,6 +400,8 @@ runtime active seq distribution
 ~~~
 
 이면 16~40 부근을 촘촘히 하고 큰 size는 드문 bucket만 두는 방식이 합리적이다.
+
+<br>
 
 ## 14. max_cudagraph_capture_size
 
@@ -401,6 +429,8 @@ but
 -> diminishing latency gain
 ~~~
 
+<br>
+
 ## 15. MTP와 capture size
 
 MTP K에서는 query length가 1+K이므로 capture size alignment가 달라진다.
@@ -426,6 +456,8 @@ required token-shape coverage
 
 그래서 MTP K를 바꾸면서 capture size를 고정하면 graph hit pattern도 바뀐다.
 
+<br>
+
 ## 16. max-num-seqs와 graph는 연결돼 있다
 
 max-num-seqs는 단순 scheduler ceiling이 아니다.
@@ -445,6 +477,8 @@ available recurrent-state blocks
 사이에 compatibility constraint가 생길 수 있다.
 
 따라서 graph를 켰더니 initialization이 실패했다면 GPU graph 기능보다 cache geometry를 먼저 확인해야 할 수 있다.
+
+<br>
 
 ## 17. Graph memory는 KV capacity와 경쟁한다
 
@@ -481,6 +515,8 @@ maximum concurrency
 
 를 함께 본다.
 
+<br>
+
 ## 18. Prefill과 Decode의 권장 비교
 
 ### Prefill
@@ -515,6 +551,8 @@ FULL_AND_PIECEWISE
 
 MTP와 hybrid backend에서 FULL_DECODE_ONLY 대비 차이를 본다.
 
+<br>
+
 ## 19. Graph가 효과 없는 패턴
 
 ~~~text
@@ -529,6 +567,8 @@ CPU 낮음
 이면 launch-bound가 아니었다.
 
 Graph tuning을 중단하고 HBM/KV/TP를 본다.
+
+<br>
 
 ## 20. Graph가 효과 큰 패턴
 
@@ -547,6 +587,8 @@ TPOT 감소
 
 이면 graph가 정확한 bottleneck을 제거한 것이다.
 
+<br>
+
 ## 21. 운영에서 반드시 기록할 것
 
 ~~~text
@@ -564,6 +606,8 @@ MTP K
 ~~~
 
 capture configuration만 기록하고 runtime batch distribution을 기록하지 않으면 왜 효과가 있었는지 설명할 수 없다.
+
+<br>
 
 ## 22. 주요 원문
 

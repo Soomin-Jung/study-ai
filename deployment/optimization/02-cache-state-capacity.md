@@ -2,6 +2,8 @@
 
 > 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/02-cache-state-capacity.md) · 원전 및 수치 재검증 전.
 
+<br>
+
 ## 1. KV cache라는 말을 세분화한다
 
 모든 LLM이 같은 종류의 cache를 갖는 것은 아니다.
@@ -17,6 +19,8 @@ Speculative state
 ~~~
 
 각 구조는 context length에 대한 memory scaling이 다르다.
+
+<br>
 
 ## 2. Full Attention
 
@@ -44,6 +48,8 @@ M_{KV}
 
 따라서 context 2배는 KV memory 2배다.
 
+<br>
+
 ## 3. GQA
 
 GQA는 여러 Q head가 더 적은 수의 KV head를 공유한다.
@@ -57,6 +63,8 @@ Hkv 감소
 
 GQA의 serving 이점은 parameter count보다 cache bytes와 bandwidth에서 더 직접적으로 드러난다.
 
+<br>
+
 ## 4. MLA
 
 MLA는 token별 cache representation을 latent로 줄인다.
@@ -68,6 +76,8 @@ context-linear scaling은 남음
 ~~~
 
 즉 long-context capacity는 좋아지지만 recurrent attention처럼 context-independent state가 되는 것은 아니다.
+
+<br>
 
 ## 5. Recurrent / Mamba / GDN / KDA
 
@@ -91,6 +101,8 @@ O(state size)
 
 matrix recurrent state는 head 수와 state dimension에 따라 request당 수십~수백 MiB가 될 수 있다.
 
+<br>
+
 ## 6. Conv state도 별도다
 
 Mamba/GDN 계열은 recurrent matrix 외에 short convolution state를 가질 수 있다.
@@ -102,6 +114,8 @@ Request
 ~~~
 
 Speculative decoding에서는 candidate token들을 처리하기 위해 추가 conv/state slot이 필요할 수 있다.
+
+<br>
 
 ## 7. Hybrid model
 
@@ -128,6 +142,8 @@ long context
 ~~~
 
 이것이 context에 따라 최적 MTP K와 maximum concurrency가 바뀔 수 있는 이유다.
+
+<br>
 
 ## 8. Hybrid cache page alignment
 
@@ -159,6 +175,8 @@ page padding
 number of blocks
 ~~~
 
+<br>
+
 ## 9. 왜 state page와 token block이 헷갈리는가
 
 recurrent state는 한 block이 여러 token 구간의 마지막 state snapshot을 대표할 수 있다.
@@ -178,6 +196,8 @@ CUDA Graph capture size
 이다.
 
 세 숫자가 우연히 비슷해도 의미는 완전히 다르다.
+
+<br>
 
 ## 10. Fragmentation을 두 종류로 본다
 
@@ -201,6 +221,8 @@ state page < attention page
 ~~~
 
 두 waste의 원인이 다르므로 block-size 실험도 목적을 명확히 해야 한다.
+
+<br>
 
 ## 11. Speculative decoding과 state memory
 
@@ -243,6 +265,8 @@ MTP K 증가
 
 이다.
 
+<br>
+
 ## 12. Context-length capacity curve가 핵심 산출물이다
 
 운영에서는 총 KV GB 하나보다 다음 curve가 중요하다.
@@ -275,6 +299,8 @@ workspace
 MTP K
 ~~~
 
+<br>
+
 ## 13. TP가 cache에 미치는 영향
 
 Full Attention KV head가 TP rank에 잘 shard되면:
@@ -298,6 +324,8 @@ alignment/padding
 을 확인한다.
 
 즉 TP는 parameter size만 보고 정하는 값이 아니다.
+
+<br>
 
 ## 14. KV dtype과 state dtype을 분리한다
 
@@ -324,6 +352,8 @@ recurrent SSM state = FP32
 처럼 서로 다른 precision을 동시에 사용할 수 있다.
 
 따라서 KV FP8을 켰다고 전체 request cache가 절반이 되는 것은 아니다.
+
+<br>
 
 ## 15. CUDA Graph memory도 같은 HBM을 먹는다
 
@@ -355,6 +385,8 @@ graph pool 증가
 ~~~
 
 이다.
+
+<br>
 
 ## 16. P/D에서도 cache는 사라지지 않는다
 
@@ -388,6 +420,8 @@ P write
 
 따라서 transfer time과 bytes도 capacity study에 포함해야 한다.
 
+<br>
+
 ## 17. Prefix caching은 architecture마다 의미가 다르다
 
 Full Attention:
@@ -414,6 +448,8 @@ recurrent state snapshot
 
 recurrent state snapshot을 너무 촘촘히 저장하면 fixed-state advantage를 잃을 수 있다.
 
+<br>
+
 ## 18. Preemption의 비용도 architecture마다 다르다
 
 Full Attention:
@@ -439,6 +475,8 @@ Hybrid:
 ~~~
 
 따라서 동일 preemption count라도 실제 penalty는 모델마다 다르다.
+
+<br>
 
 ## 19. Capacity 관측 방법
 
@@ -473,6 +511,8 @@ concurrency distribution
 
 세 층을 함께 기록한다.
 
+<br>
+
 ## 20. 좋은 headroom이란
 
 KV utilization이 낮을수록 좋은 것은 아니다.
@@ -492,6 +532,8 @@ waiting 증가
 이면 burst headroom이 없다.
 
 운영 winner는 평균 utilization 최고가 아니라 workload tail을 버틸 수 있는 configuration이다.
+
+<br>
 
 ## 21. 본질
 

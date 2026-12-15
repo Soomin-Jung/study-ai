@@ -6,6 +6,8 @@
 분류: `study/gpu-architecture`  
 표기: 영문 원어 · 통용 발음 · 이 자료에서의 의미
 
+<br>
+
 ## A. 제품과 구조
 
 | 용어 | 읽기 | 의미 |
@@ -25,6 +27,8 @@
 | RT Core | 알티 코어 | ray traversal/intersection을 가속하는 graphics 전용 블록. |
 | Copy Engine | 카피 엔진 | 연산 kernel과 독립적으로 DMA copy를 진행할 수 있는 엔진. |
 | Compute Capability | 컴퓨트 캐퍼빌리티 | CUDA 기능과 binary 호환성을 나타내는 `major.minor` 버전. 제품 서열 점수가 아니다. |
+
+<br>
 
 ## B. CUDA 실행
 
@@ -52,6 +56,8 @@
 | PTX | 피티엑스 | NVIDIA의 virtual ISA. driver가 target GPU용 machine code로 JIT할 수 있다. |
 | cubin | 큐빈 | 특정 GPU target용으로 생성된 CUDA binary code object. |
 
+<br>
+
 ## C. 메모리와 데이터 이동
 
 | 용어 | 읽기 | 의미 |
@@ -78,6 +84,8 @@
 | RoCE | 로시 | RDMA over Converged Ethernet. Ethernet 위에 RDMA transport를 제공한다. |
 | InfiniBand | 인피니밴드 | RDMA를 기본으로 제공하는 HPC/AI cluster interconnect 기술. |
 | NUMA | 누마 | CPU socket별로 memory 접근 latency/bandwidth가 달라지는 non-uniform memory architecture. |
+
+<br>
 
 ## D. RDMA, fabric과 집단통신
 
@@ -134,6 +142,8 @@
 | `algbw` | 알고리즘 밴드위스 | NCCL tests의 사용자 관점 bandwidth로, 기본식은 operation size를 시간으로 나눈 값. |
 | `busbw` | 버스 밴드위스 | collective별 실제 data movement 계수를 `algbw`에 적용한 정규화 bandwidth. |
 
+<br>
+
 ## E. 정밀도와 연산
 
 | 용어 | 읽기 | 의미 |
@@ -154,6 +164,8 @@
 | Transformer Engine | 트랜스포머 엔진 | tensor 통계와 scaling을 관리해 FP8/저정밀 Transformer 연산을 지원하는 hardware·software 조합. |
 | Arithmetic intensity | 어리스메틱 인텐시티 | memory에서 이동한 byte당 수행한 연산 수. Roofline에서 compute/memory bound를 가르는 축. |
 | Roofline model | 루프라인 모델 | peak compute와 memory bandwidth로 attainable performance 상한을 해석하는 모델. |
+
+<br>
 
 ## F. 관측과 운영
 
@@ -182,6 +194,8 @@
 | Nsight Compute | 엔사이트 컴퓨트 | 선택한 CUDA kernel의 instruction, warp stall, cache, memory, pipe를 분석하는 profiler. |
 | Counter multiplexing | 카운터 멀티플렉싱 | 동시에 셀 수 없는 hardware counter를 시간 분할 또는 여러 pass로 수집하는 방식. |
 
+<br>
+
 ## G. LLM Serving
 
 | 용어 | 읽기 | 의미 |
@@ -203,6 +217,8 @@
 | E2E latency | 엔드투엔드 레이턴시 | 요청 도착부터 전체 응답 완료까지의 시간. |
 | Speculative decoding | 스페큘러티브 디코딩 | draft가 여러 후보 token을 제안하고 target model이 검증해 target 호출당 완료 token 수를 늘리는 방식. |
 
+<br>
+
 ## H. 자주 혼동하는 짝
 
 | A | B | 핵심 차이 |
@@ -223,6 +239,8 @@
 | HCA port Active | Fabric performance healthy | link와 SM 구성이 됐다는 상태와 congestion/error 없는 성능은 별개다. |
 | TTFT | Prefill duration | TTFT에는 queue, scheduling, transfer 등 prefill 외 시간이 포함된다. |
 | ITL | kernel duration | ITL에는 scheduling, collective, queue, CPU overhead도 포함될 수 있다. |
+
+<br>
 
 ## I. 공식 기준 문서
 

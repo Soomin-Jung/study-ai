@@ -2,6 +2,8 @@
 
 > 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/00-mental-model.md) · 원전 및 수치 재검증 전.
 
+<br>
+
 ## 1. 하나의 request를 pipeline으로 본다
 
 ~~~text
@@ -41,6 +43,8 @@ TTFT 증가
 ~~~
 
 따라서 TTFT 악화가 반드시 Prefill kernel 문제라는 뜻은 아니다.
+
+<br>
 
 ## 2. 여섯 개 자원
 
@@ -109,6 +113,8 @@ priority
 
 GPU가 여유 있어도 scheduler budget이 작으면 일을 공급하지 못한다.
 
+<br>
+
 ## 3. Prefill과 Decode의 roofline은 다르다
 
 ### Prefill
@@ -162,6 +168,8 @@ generation tok/s
 accepted draft length
 ~~~
 
+<br>
+
 ## 4. 최적화는 병목 이동이다
 
 ~~~text
@@ -193,6 +201,8 @@ communication-bound
 
 좋은 운영자는 한 knob의 효과보다 다음 병목이 어디로 이동했는지를 본다.
 
+<br>
+
 ## 5. Little's Law와 KV pressure
 
 대략:
@@ -206,6 +216,8 @@ Decode가 느려져 W가 커지면 같은 RPS에서도 running request 수가 �
 그 결과 KV pressure도 커진다.
 
 즉 TPOT 악화는 latency뿐 아니라 memory capacity 문제를 증폭할 수 있다.
+
+<br>
 
 ## 6. Batch의 두 얼굴
 
@@ -228,6 +240,8 @@ collective payload 증가
 ~~~
 
 throughput-optimal batch와 latency-optimal batch는 다를 수 있다.
+
+<br>
 
 ## 7. Workload shape가 먼저다
 
@@ -257,6 +271,8 @@ scheduler, continuous batching, HBM bandwidth가 중요하다.
 
 prefix reuse, state transfer, routing, cache persistence가 같이 중요해진다.
 
+<br>
+
 ## 8. Architecture가 cost equation을 바꾼다
 
 ~~~text
@@ -277,6 +293,8 @@ MoE
   expert GEMM + all-to-all 추가
 ~~~
 
+<br>
+
 ## 9. Hardware generation도 cost equation을 바꾼다
 
 H200-class Hopper는 약 4.8 TB/s HBM bandwidth와 GPU당 900 GB/s NVLink 4를 제공한다.
@@ -284,6 +302,8 @@ H200-class Hopper는 약 4.8 TB/s HBM bandwidth와 GPU당 900 GB/s NVLink 4를 �
 Blackwell Ultra-class는 최대 8 TB/s HBM과 GPU당 1.8 TB/s NVLink 5 세대로 올라간다.
 
 하드웨어가 바뀌면 좋은 TP/precision/batch도 바뀔 수 있다.
+
+<br>
 
 ## 10. 운영자가 항상 던질 질문
 

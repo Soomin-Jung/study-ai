@@ -2,6 +2,8 @@
 
 > 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/07-observability-and-experiment-design.md) · 원전 및 수치 재검증 전.
 
+<br>
+
 ## 1. 대시보드의 목적
 
 대시보드는 예쁜 그래프 모음이 아니다.
@@ -14,6 +16,8 @@
 - 병목이 어디로 이동했는가?
 
 metric layer는 Request/Queue, Scheduler, Prefill, Decode, KV/State, CUDA Runtime, GPU Compute, HBM, Fabric, Health로 분리한다.
+
+<br>
 
 ## 2. Request layer
 
@@ -28,6 +32,8 @@ metric layer는 Request/Queue, Scheduler, Prefill, Decode, KV/State, CUDA Runtim
 - output token distribution
 
 이 계층은 workload shape와 admission 상태를 보여준다.
+
+<br>
 
 ## 3. Prefill layer
 
@@ -47,6 +53,8 @@ metric layer는 Request/Queue, Scheduler, Prefill, Decode, KV/State, CUDA Runtim
 | prompt tok/s 낮음 + Tensor Active 높음 | compute/kernel |
 | TTFT 높음 + Prefill latency 정상 + queue 높음 | capacity/admission |
 | TTFT tail만 악화 | fairness/long-prompt interference |
+
+<br>
 
 ## 4. Decode layer
 
@@ -70,6 +78,8 @@ metric layer는 Request/Queue, Scheduler, Prefill, Decode, KV/State, CUDA Runtim
 | MTP K 증가 + acceptance 낮음 | speculative waste |
 | output tok/s 정체 + running 증가 | decode saturation |
 
+<br>
+
 ## 5. KV / State layer
 
 필수:
@@ -87,6 +97,8 @@ startup metadata로 추가:
 - graph memory
 - KV pool bytes
 - model weight bytes
+
+<br>
 
 ## 6. GPU metric을 capacity와 activity로 분리한다
 
@@ -107,6 +119,8 @@ Activity metric:
 
 memory used 90%와 memory bandwidth utilization 90%는 전혀 다른 의미다.
 
+<br>
+
 ## 7. GPU Util만 보면 안 되는 이유
 
 GPU Util은 일정 sampling window에서 GPU가 busy였다는 넓은 신호다.
@@ -120,6 +134,8 @@ GPU Util은 일정 sampling window에서 GPU가 busy였다는 넓은 신호다.
 - 짧은 kernel 반복
 
 최소 조합은 GPU Util + SM Active + Tensor Active + DRAM Active다.
+
+<br>
 
 ## 8. Roofline식으로 metric을 읽는다
 
@@ -150,6 +166,8 @@ Fabric-bound 후보:
 - rank step skew 존재
 - collective duration 높음
 
+<br>
+
 ## 9. NVLink metric을 세 질문으로 분리한다
 
 Topology 질문 — 쓸 수 있는가?
@@ -171,6 +189,8 @@ Reliability 질문 — 정상적으로 썼는가?
 
 세 질문을 한 metric으로 대체하지 않는다.
 
+<br>
+
 ## 10. NVLink traffic attribution
 
 TP2 P/D 환경에서는 P TP collective, D TP collective, P-to-D KV transfer가 같은 fabric에 섞일 수 있다.
@@ -185,6 +205,8 @@ TP2 P/D 환경에서는 P TP collective, D TP collective, P-to-D KV transfer가 
 
 이렇게 얻은 baseline을 시간축으로 겹친다.
 
+<br>
+
 ## 11. PCIe와 NVLink를 같이 본다
 
 P/D transfer에서 NVLink path를 기대한다면 NVLink TX/RX spike와 낮은 PCIe activity의 조합은 좋은 evidence다.
@@ -192,6 +214,8 @@ P/D transfer에서 NVLink path를 기대한다면 NVLink TX/RX spike와 낮은 P
 반대로 NVLink가 거의 없고 PCIe가 급증하면 fallback 또는 다른 data path를 의심한다.
 
 단, DCGM은 device-level telemetry이므로 process attribution은 아니다. controlled isolated run이 필요하다.
+
+<br>
 
 ## 12. Rate metric의 window
 
@@ -204,6 +228,8 @@ P/D transfer에서 NVLink path를 기대한다면 NVLink TX/RX spike와 낮은 P
 
 고정 24시간 window를 모든 panel에 쓰면 5분 benchmark에서 의미가 깨진다.
 
+<br>
+
 ## 13. p50/p90/p95를 같이 보는 이유
 
 p50은 typical request를 보여준다.
@@ -211,6 +237,8 @@ p50은 typical request를 보여준다.
 p90/p95는 queue interference, long prompt, batch collision, cache pressure를 더 잘 드러낸다.
 
 p50은 좋아지고 p95가 나빠지면 평균 kernel 성능은 개선됐지만 scheduling fairness가 악화됐을 수 있다.
+
+<br>
 
 ## 14. Benchmark noise floor
 
@@ -228,6 +256,8 @@ anchor configuration을 최소 여러 번 반복한다.
 
 candidate gain이 noise floor를 넘는지 본다.
 
+<br>
+
 ## 15. One-factor test의 역할
 
 A only, B only, C only는 최종 winner를 찾기보다 factor의 주효과를 이해하는 단계다.
@@ -239,6 +269,8 @@ A only, B only, C only는 최종 winner를 찾기보다 factor의 주효과를 �
 - C = CUDA Graph
 
 A가 prompt throughput을 바꾸고, B가 Decode commit rate를 바꾸고, C가 launch overhead를 바꾼다는 것을 먼저 분리한다.
+
+<br>
 
 ## 16. Pairwise interaction
 
@@ -256,6 +288,8 @@ TP x Context 질문:
 
 interaction을 보지 않으면 single-factor winner를 합쳤을 때 성능이 깨질 수 있다.
 
+<br>
+
 ## 17. Full factorial을 무조건 돌리지 않는다
 
 4 MBT x 4 MTP x 5 Graph x 3 TP x 6 Context를 처음부터 돌리면 비용도 크고 해석도 어렵다.
@@ -267,6 +301,8 @@ interaction을 보지 않으면 single-factor winner를 합쳤을 때 성능이 
 3. survivor set
 4. reduced full interaction
 
+<br>
+
 ## 18. Context bucket은 distribution 기반으로 만든다
 
 임의의 예제 길이만 쓰지 않는다.
@@ -274,6 +310,8 @@ interaction을 보지 않으면 single-factor winner를 합쳤을 때 성능이 
 실제 workload의 p50, p90, p95, p99, max-supported 근처를 bucket으로 잡는다.
 
 synthetic benchmark도 production shape를 대표해야 한다.
+
+<br>
 
 ## 19. Concurrency test는 두 종류가 필요하다
 
@@ -284,6 +322,8 @@ Fixed concurrency는 kernel/config 비교에 좋다.
 Open-loop arrival rate는 queueing behavior와 saturation point를 찾는 데 좋다.
 
 RPS를 올리면서 throughput plateau와 waiting queue 급증 지점을 찾는다.
+
+<br>
 
 ## 20. Saturation point
 
@@ -301,6 +341,8 @@ saturation 이후:
 
 실제 운영 capacity는 이 knee point와 필요한 headroom 사이에서 결정한다.
 
+<br>
+
 ## 21. P/D에서는 두 queue를 본다
 
 | Prefill queue | Decode queue | 해석 |
@@ -311,6 +353,8 @@ saturation 이후:
 | 둘 다 안정 | balanced 가능 |
 
 router queue/dispatch도 별도로 본다.
+
+<br>
 
 ## 22. 성능 개선의 반증 조건을 미리 쓴다
 
@@ -330,6 +374,8 @@ router queue/dispatch도 별도로 본다.
 - NVLink tax 때문에 aggregate output tok/s 감소
 
 가설이 반증되면 그 knob를 winner로 유지하지 않는다.
+
+<br>
 
 ## 23. Run record
 
@@ -360,6 +406,8 @@ router queue/dispatch도 별도로 본다.
 - NVLink/PCIe
 - errors
 
+<br>
+
 ## 24. 전후 비교에서 반드시 같아야 하는 것
 
 - dataset
@@ -372,6 +420,8 @@ router queue/dispatch도 별도로 본다.
 - measurement duration
 
 하나라도 바뀌면 factor isolation이 깨진다.
+
+<br>
 
 ## 25. 도구별 역할
 
@@ -393,6 +443,8 @@ Source code:
 
 네 도구를 단계적으로 사용한다.
 
+<br>
+
 ## 26. 핵심 decision tree
 
 Latency가 증가하면 먼저 Queue 증가 여부를 본다.
@@ -406,6 +458,8 @@ Prefill이면 Tensor, DRAM, CPU를 비교한다.
 Decode이면 CPU, DRAM, NVLink, MTP acceptance를 비교한다.
 
 KV usage가 높고 preemption이 생기면 memory geometry를 우선한다.
+
+<br>
 
 ## 27. 본질
 

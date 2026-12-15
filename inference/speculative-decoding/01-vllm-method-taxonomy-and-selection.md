@@ -173,6 +173,8 @@ vLLM:
 }
 ```
 
+<br>
+
 ## 4.1 개념
 
 가장 전통적인 speculative decoding이다.
@@ -195,12 +197,16 @@ target verifies d1..d5
 
 draft model 자체도 autoregressive이므로 K개 후보를 만들려면 원칙적으로 K회의 sequential draft step이 필요하다.
 
+<br>
+
 ## 4.2 장점
 
 - 구조가 가장 일반적이다.
 - target architecture를 직접 수정할 필요가 없다.
 - 적절한 small sibling model이 있으면 바로 적용하기 쉽다.
 - target-native MTP나 EAGLE checkpoint가 없어도 시도할 수 있다.
+
+<br>
 
 ## 4.3 약점
 
@@ -221,6 +227,8 @@ draft model 크게
 → acceptance 좋음
 → draft가 비싸짐
 ```
+
+<br>
 
 ## 4.4 vLLM operational point
 
@@ -244,6 +252,8 @@ vLLM에서는 별도 method string이 아니라:
 ```
 
 로 표현한다.
+
+<br>
 
 ## 5.1 핵심 아이디어
 
@@ -270,6 +280,8 @@ single parallel draft pass
 
 즉 **draft phase 자체의 autoregressive dependency를 제거/완화**한다.
 
+<br>
+
 ## 5.2 target independence
 
 PARD의 중요한 설계 목표 중 하나는 target-specific feature drafter보다 높은 재사용성이다.
@@ -277,6 +289,8 @@ PARD의 중요한 설계 목표 중 하나는 target-specific feature drafter보
 적절하게 학습된 parallel draft model을 같은 model family의 여러 target에 적용할 가능성이 있다.
 
 이는 EAGLE/DSpark처럼 target hidden-state semantics에 강하게 결합된 drafter와 다른 장점이다.
+
+<br>
 
 ## 5.3 단점
 
@@ -291,6 +305,8 @@ conditional dependency 약화
 ```
 
 의 trade-off가 있다.
+
+<br>
 
 ## 5.4 vLLM runtime 비용
 
@@ -315,6 +331,8 @@ TLI(Token-Level Intersection)는 독립적인 proposer가 아니라 classic draf
 }
 ```
 
+<br>
+
 ## 6.1 해결하는 문제
 
 일반 speculative sampling은 draft와 target token ID 의미가 동일해야 다루기 쉽다.
@@ -330,6 +348,8 @@ target token ID 123
 이다.
 
 TLI는 초기화 시 token string을 정규화해 vocabulary intersection과 mapping을 만들고, shared token 공간에서만 draft하게 한다.
+
+<br>
 
 ## 6.2 의미
 
@@ -355,6 +375,8 @@ vLLM:
 }
 ```
 
+<br>
+
 ## 7.1 classic draft와 무엇이 다른가
 
 classic draft model은 token sequence를 보고 다음 token distribution을 모방한다.
@@ -379,6 +401,8 @@ future feature approximation
 LM head / token proposal
 ```
 
+<br>
+
 ## 7.2 왜 acceptance가 좋아질 수 있는가
 
 drafter가 target이 이미 계산한 representation을 직접 이용하므로:
@@ -391,12 +415,16 @@ target-specific feature predictor
 
 가 target continuation에 더 잘 정렬될 수 있다.
 
+<br>
+
 ## 7.3 비용
 
 - target별 또는 target-family별 trained speculator가 필요하다.
 - target hidden states를 전달해야 한다.
 - 기본 형태는 draft rollout의 autoregressive dependency가 남는다.
 - target/drafter architecture coupling이 강하다.
+
+<br>
 
 ## 7.4 고려할 상황
 
@@ -416,6 +444,8 @@ eagle3
 ```
 
 EAGLE-3는 이름만 EAGLE의 version upgrade가 아니라 predictor target 자체가 바뀐다.
+
+<br>
 
 ## 8.1 EAGLE과 핵심 차이
 
@@ -437,6 +467,8 @@ training-time test
 
 원 논문은 EAGLE의 feature-prediction constraint가 data scaling을 제한한다고 보고, direct token prediction과 multi-layer feature fusion으로 바꾼다.
 
+<br>
+
 ## 8.2 operational 의미
 
 target의 여러 depth에서 정보를 가져오므로 draft가:
@@ -448,6 +480,8 @@ target의 여러 depth에서 정보를 가져오므로 draft가:
 을 같이 활용할 수 있다.
 
 일반적으로 EAGLE 계열 중 먼저 검토할 후보가 EAGLE-3인 이유다.
+
+<br>
 
 ## 8.3 P-EAGLE
 
@@ -481,6 +515,8 @@ vLLM method:
 medusa
 ```
 
+<br>
+
 ## 9.1 핵심 아이디어
 
 큰 target backbone 뒤에 여러 lightweight decoding head를 붙인다.
@@ -494,6 +530,8 @@ target hidden state
 ```
 
 즉 separate draft Transformer를 돌리지 않고 여러 future offset을 **parallel multi-head prediction**한다.
+
+<br>
 
 ## 9.2 original Medusa
 
@@ -510,6 +548,8 @@ Medusa-2:
 - 더 높은 draft quality 가능
 - target behavior 보존을 위한 training recipe가 중요
 
+<br>
+
 ## 9.3 vLLM v0.28 source nuance
 
 v0.28 `MedusaProposer`는 target hidden state를 Medusa model에 넣고 각 head logit의 argmax를 stack해:
@@ -521,6 +561,8 @@ v0.28 `MedusaProposer`는 target hidden state를 Medusa model에 넣고 각 head
 형태의 draft token tensor를 만든다.
 
 따라서 **논문의 전체 candidate-tree 설계와 vLLM에서 실제 선택된 proposer/runtime path를 구분해서 읽어야 한다.**
+
+<br>
 
 ## 9.4 장단점
 
@@ -546,6 +588,8 @@ vLLM config surface:
 mlp_speculator
 ```
 
+<br>
+
 ## 10.1 알고리즘 개념
 
 IBM 계열 MLP speculator는 target context embedding과 이미 sampled된 token을 함께 conditioning해 lightweight MLP 계층으로 future n-gram을 예측한다.
@@ -562,6 +606,8 @@ draft token sequence
 
 full Transformer draft model보다 훨씬 싼 predictor를 목표로 한다.
 
+<br>
+
 ## 10.2 왜 EAGLE/Medusa와 별도인가
 
 - Medusa: offset별 multi-head parallel prediction
@@ -569,6 +615,8 @@ full Transformer draft model보다 훨씬 싼 predictor를 목표로 한다.
 - MLP speculator: token + embedding context를 사용하는 lightweight MLP predictor
 
 각각 "target representation을 이용한다"는 공통점은 있지만 conditional structure가 다르다.
+
+<br>
 
 ## 10.3 v0.28 support 주의
 
@@ -607,6 +655,8 @@ vLLM:
 }
 ```
 
+<br>
+
 ## 11.1 MTP는 먼저 model architecture / training feature다
 
 MTP는 본래 target model이 하나의 next-token loss만 보는 대신 여러 future offset을 예측하도록 학습하는 구조다.
@@ -623,6 +673,8 @@ MTP speculative decoding enabled
 
 checkpoint에 MTP layers가 있어도 runtime에서 사용하지 않을 수 있다.
 
+<br>
+
 ## 11.2 SD에서의 MTP
 
 target과 함께 학습된 MTP module을 lightweight drafter로 사용한다.
@@ -634,12 +686,16 @@ target hidden state
 → target verification
 ```
 
+<br>
+
 ## 11.3 강점
 
 - 별도 unrelated draft LM이 필요하지 않다.
 - target training과 함께 alignment가 만들어진다.
 - 추가 weights가 비교적 작다.
 - 모델 vendor가 native MTP를 제공한다면 운영상 가장 자연스러운 baseline이 된다.
+
+<br>
 
 ## 11.4 약점
 
@@ -665,6 +721,8 @@ vLLM method:
 dflash
 ```
 
+<br>
+
 ## 12.1 해결하려는 병목
 
 EAGLE나 classic draft의 핵심 한계:
@@ -685,6 +743,8 @@ block-diffusion drafter
 single parallel draft forward
 ```
 
+<br>
+
 ## 12.2 핵심 장점
 
 K가 커져도 heavy draft backbone을 K번 serial 실행할 필요가 없다.
@@ -698,6 +758,8 @@ T_draft 증가율
 ```
 
 을 크게 낮출 수 있다.
+
+<br>
 
 ## 12.3 구조적 약점 — suffix decay
 
@@ -713,6 +775,8 @@ d3 더 불확실
 ```
 
 한 위치가 reject되면 뒤 suffix가 무의미해지는 prefix-acceptance SD에서는 이 현상이 치명적이다.
+
+<br>
 
 ## 12.4 runtime 특성
 
@@ -741,6 +805,8 @@ dspark
 
 DSpark는 DFlash의 parallelism을 유지하면서 suffix dependency와 verification waste를 동시에 해결하려는 architecture/system co-design이다.
 
+<br>
+
 ## 13.1 Draft architecture
 
 ```text
@@ -759,6 +825,8 @@ draft sequence
 즉 heavy computation은 병렬이고, token 간 dependency는 값싼 sequential head로 복원한다.
 
 이를 **semi-autoregressive drafting**으로 볼 수 있다.
+
+<br>
 
 ## 13.2 왜 DFlash보다 acceptance가 좋아질 수 있는가
 
@@ -780,11 +848,15 @@ previous draft token 기반 correction
 
 따라서 parallel drafting의 latency 장점을 유지하면서 accepted prefix length를 늘리는 것이 목표다.
 
+<br>
+
 ## 13.3 confidence head
 
 DSpark는 각 future position이 accept될 가능성을 추정하는 confidence signal을 제공할 수 있다.
 
 이는 단순 draft-quality metric이 아니라 adaptive verification의 입력이 된다.
+
+<br>
 
 ## 13.4 vLLM MBT
 
@@ -795,6 +867,8 @@ additional slots = K - 1 = 6
 ```
 
 DFlash의 K와 다르다.
+
+<br>
 
 ## 13.5 언제 특히 강한가
 
@@ -816,6 +890,8 @@ method = ngram
 method = ngram_gpu
 ```
 
+<br>
+
 ## 14.1 model-free proposer
 
 현재 sequence의 suffix와 과거 context에서 동일 n-gram을 찾는다.
@@ -835,6 +911,8 @@ function foo(x):
 
 neural model forward가 필요 없다.
 
+<br>
+
 ## 14.2 잘 맞는 workload
 
 - code editing
@@ -843,9 +921,13 @@ neural model forward가 필요 없다.
 - repetitive structured output
 - prompt 내용을 많이 복사하는 생성
 
+<br>
+
 ## 14.3 약점
 
 open-ended reasoning/chat에서 반복 패턴이 없으면 proposal 자체가 나오지 않거나 acceptance가 낮다.
+
+<br>
 
 ## 14.4 CPU vs GPU
 
@@ -873,6 +955,8 @@ method = suffix
 
 Arctic Inference dependency가 필요하다.
 
+<br>
+
 ## 15.1 N-gram보다 발전된 model-free 방법
 
 n-gram이 현재 sequence 내 exact pattern match 중심이라면 Suffix Decoding은:
@@ -893,6 +977,8 @@ frequency-count continuation
 variable-length draft
 ```
 
+<br>
+
 ## 15.2 핵심 차이
 
 N-gram:
@@ -909,11 +995,15 @@ Suffix:
 
 를 이용한다.
 
+<br>
+
 ## 15.3 dynamic speculation length
 
 Suffix Decoding은 request/step마다 실제 draft length가 달라질 수 있다.
 
 `num_speculative_tokens`는 실질적으로 maximum cap 역할을 한다.
+
+<br>
 
 ## 15.4 적합 workload
 
@@ -935,6 +1025,8 @@ vLLM:
 num_speculative_tokens_per_batch_size
 ```
 
+<br>
+
 ## 16.1 문제
 
 SD K의 optimum은 batch size에 따라 달라진다.
@@ -954,6 +1046,8 @@ compute saturation
 → SD가 오히려 느려질 수 있다
 ```
 
+<br>
+
 ## 16.2 DSD
 
 batch-size range마다 K를 다르게 설정한다.
@@ -970,6 +1064,8 @@ BS 129+    → K=0
 > **같은 proposer를 사용하되 load에 따라 speculation depth를 바꾸는 runtime policy**
 
 다.
+
+<br>
 
 ## 16.3 v0.28 limitation
 
@@ -988,6 +1084,8 @@ enable_adaptive_verification = true
 ```
 
 현재 DSpark + confidence head에 한정된다.
+
+<br>
 
 ## 17.1 DSD와 다른 점
 
@@ -1011,6 +1109,8 @@ position별 survival probability
 
 즉 훨씬 fine-grained하다.
 
+<br>
+
 ## 17.2 예
 
 ```text
@@ -1031,6 +1131,8 @@ B → 1~2개 verify
 ```
 
 처럼 verification capacity를 더 가치 있는 position에 배분할 수 있다.
+
+<br>
 
 ## 17.3 운영 의미
 
@@ -1059,6 +1161,8 @@ rejection_sample_method =
 
 이 존재한다.
 
+<br>
+
 ## 18.1 Standard
 
 일반 speculative rejection sampling이다.
@@ -1074,6 +1178,8 @@ random sampling에서는 draft distribution q와 target distribution p의 관계
 greedy에서는 target argmax와 draft token 일치 여부가 핵심이 된다.
 
 ---
+
+<br>
 
 ## 18.2 Block verification
 
@@ -1094,6 +1200,8 @@ block verification
 candidate generation topology와 acceptance algorithm은 별도 축이다.
 
 ---
+
+<br>
 
 ## 18.3 Synthetic
 
@@ -1120,6 +1228,8 @@ draft_sample_method =
   probabilistic
 ```
 
+<br>
+
 ## Greedy draft
 
 drafter의 argmax를 candidate로 사용한다.
@@ -1128,6 +1238,8 @@ drafter의 argmax를 candidate로 사용한다.
 
 - 단순함
 - draft probability tensor 처리 비용을 줄일 수 있는 path가 있음
+
+<br>
 
 ## Probabilistic draft
 
@@ -1153,6 +1265,8 @@ rejection_sample_method
 
 같은 proposer family라도 candidate topology가 달라질 수 있다.
 
+<br>
+
 ## Serial chain
 
 ```text
@@ -1169,6 +1283,8 @@ d1 → d2 → d3 → d4
 단점: draft latency가 K에 따라 증가
 
 ---
+
+<br>
 
 ## Parallel block
 
@@ -1188,6 +1304,8 @@ d1 → d2 → d3 → d4
 
 ---
 
+<br>
+
 ## Multi-head
 
 ```text
@@ -1200,6 +1318,8 @@ h
 대표: Medusa
 
 ---
+
+<br>
 
 ## Semi-autoregressive block
 
@@ -1214,6 +1334,8 @@ cheap sequential correction
 parallelism과 dependency를 절충한다.
 
 ---
+
+<br>
 
 ## Tree
 
@@ -1258,6 +1380,8 @@ parallelism과 dependency를 절충한다.
 
 # 22. 어떤 방법을 언제 고려할 것인가
 
+<br>
+
 ## Case A — target에 native MTP가 있다
 
 첫 비교군:
@@ -1280,6 +1404,8 @@ MTP
 
 ---
 
+<br>
+
 ## Case B — target 전용 EAGLE-3 checkpoint가 있다
 
 범용적인 고성능 model-based SD 후보로 매우 강하다.
@@ -1293,6 +1419,8 @@ MTP
 에서 우선 benchmark할 가치가 높다.
 
 ---
+
+<br>
 
 ## Case C — DSpark-aware model/checkpoint가 있다
 
@@ -1308,6 +1436,8 @@ DSpark adaptive verification
 DSpark는 단순 proposer가 아니라 verification policy까지 포함해 성능 Pareto를 바꾸는 것이 목표이므로 fixed-K만 보고 결론 내리지 않는다.
 
 ---
+
+<br>
 
 ## Case D — 별도 작은 sibling model만 있다
 
@@ -1325,6 +1455,8 @@ draft TP
 
 ---
 
+<br>
+
 ## Case E — parallel-trained draft가 있다
 
 PARD를 고려한다.
@@ -1334,6 +1466,8 @@ PARD를 고려한다.
 단 high concurrency에서는 widened query가 target compute를 빠르게 saturation시킬 수 있다.
 
 ---
+
+<br>
 
 ## Case F — code/editing/agent loop처럼 반복이 많다
 
@@ -1347,6 +1481,8 @@ Suffix Decoding
 은 별도 model memory와 draft compute가 거의 없어 의외로 Pareto가 좋을 수 있다.
 
 ---
+
+<br>
 
 ## Case G — 매우 높은 steady concurrency
 
@@ -1524,6 +1660,8 @@ START
 
 모든 신규 SD method는 최소 다음 matrix를 통과시킨다.
 
+<br>
+
 ## Algorithm
 
 ```text
@@ -1536,6 +1674,8 @@ dynamic K
 adaptive verification
 ```
 
+<br>
+
 ## Workload
 
 ```text
@@ -1543,6 +1683,8 @@ short / p50 / p90 / p99 context
 short / mean / long output
 chat / code / reasoning / tool JSON / agent loop
 ```
+
+<br>
 
 ## Load
 
@@ -1553,6 +1695,8 @@ medium
 saturation
 burst
 ```
+
+<br>
 
 ## Runtime
 
@@ -1567,6 +1711,8 @@ KV dtype
 prefix cache
 P/D 여부
 ```
+
+<br>
 
 ## Correctness
 
@@ -1584,17 +1730,23 @@ long-context
 
 # 30. 운영자가 가져야 할 핵심 직관
 
+<br>
+
 ## 직관 1
 
 > **Draft accuracy가 목표가 아니다.**
 
 목표는 target-only 대비 latency-throughput Pareto를 개선하는 것이다.
 
+<br>
+
 ## 직관 2
 
 > **K가 많다고 좋은 것이 아니다.**
 
 K는 draft cost, acceptance decay, target verification width, MBT, CUDA Graph shape를 동시에 키운다.
+
+<br>
 
 ## 직관 3
 
@@ -1604,17 +1756,23 @@ parallelism으로 draft latency는 줄지만 conditional dependency를 잃어 ac
 
 DSpark 같은 방법은 바로 이 문제를 해결하려 한다.
 
+<br>
+
 ## 직관 4
 
 > **native MTP가 있다고 최적이라는 뜻은 아니다.**
 
 통합은 쉽지만 EAGLE-3/DSpark/PARD가 더 좋은 Pareto를 만들 수도 있다.
 
+<br>
+
 ## 직관 5
 
 > **model-free SD는 싸구려 fallback이 아니다.**
 
 repetition-heavy workload에서는 neural draft model보다 훨씬 낮은 overhead로 좋은 결과를 낼 수 있다.
+
+<br>
 
 ## 직관 6
 
@@ -1625,6 +1783,8 @@ low batch의 spare compute를 활용하는 최적화가 saturation 이후에는 
 ---
 
 # 31. source map — vLLM v0.28.0
+
+<br>
 
 ## Config taxonomy
 
@@ -1639,6 +1799,8 @@ low batch의 spare compute를 활용하는 최적화가 saturation 이후에는 
 - `enable_adaptive_verification`
 
 https://github.com/vllm-project/vllm/blob/v0.28.0/vllm/config/speculative.py
+
+<br>
 
 ## Actual proposer dispatch
 
@@ -1657,11 +1819,15 @@ https://github.com/vllm-project/vllm/blob/v0.28.0/vllm/config/speculative.py
 
 https://github.com/vllm-project/vllm/blob/v0.28.0/vllm/v1/worker/gpu_model_runner.py
 
+<br>
+
 ## Rejection sampling
 
 `vllm/v1/sample/rejection_sampler.py`
 
 https://github.com/vllm-project/vllm/blob/v0.28.0/vllm/v1/sample/rejection_sampler.py
+
+<br>
 
 ## Official feature docs
 

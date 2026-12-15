@@ -2,6 +2,8 @@
 
 > 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/99-glossary-and-references.md) · 원전 및 수치 재검증 전.
 
+<br>
+
 ## 1. 핵심 용어
 
 ### Arithmetic Intensity
@@ -168,6 +170,8 @@ NIC가 GPU memory와 직접 DMA하는 path를 사용해 host staging을 줄이�
 
 ---
 
+<br>
+
 ## 2. Source-of-truth 우선순위
 
 serving optimization에서 사실을 확인할 때 우선순위:
@@ -186,6 +190,8 @@ performance recommendation은 source만으로 확정하지 않는다.
 source는 path를 설명하고, benchmark가 winner를 결정한다.
 
 ---
+
+<br>
 
 ## 3. vLLM / CUDA 핵심 원문
 
@@ -223,6 +229,8 @@ CUDA Graph의 host submission overhead, graph capture/replay, memory/execution m
 
 ---
 
+<br>
+
 ## 4. NVIDIA Hardware / Fabric 원문
 
 ### NVLink / NVLink Switch
@@ -248,6 +256,8 @@ HBM, NVLink 5, NV-HBI, Tensor Core와 attention acceleration 세대 차이를 �
 > hardware peak는 framework throughput의 직접 기대값이 아니다. 동일 topology microbenchmark로 empirical ceiling을 별도로 만든다.
 
 ---
+
+<br>
 
 ## 5. Attention / Model Architecture 기존 Study
 
@@ -277,6 +287,8 @@ HBM, NVLink 5, NV-HBI, Tensor Core와 attention acceleration 세대 차이를 �
 
 ---
 
+<br>
+
 ## 6. Qwen
 
 기존 Study:
@@ -296,6 +308,8 @@ HBM, NVLink 5, NV-HBI, Tensor Core와 attention acceleration 세대 차이를 �
 Qwen hybrid 계열을 conventional GQA 모델의 KV 공식만으로 해석하지 않는다.
 
 ---
+
+<br>
 
 ## 7. DeepSeek
 
@@ -323,6 +337,8 @@ Qwen hybrid 계열을 conventional GQA 모델의 KV 공식만으로 해석하지
 
 ---
 
+<br>
+
 ## 8. Kimi
 
 기존 Study:
@@ -346,6 +362,8 @@ https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf
 
 ---
 
+<br>
+
 ## 9. Speculative Decoding
 
 기존 Study:
@@ -364,6 +382,8 @@ https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf
 acceptance rate 하나로 winner를 고르지 않는다.
 
 ---
+
+<br>
 
 ## 10. GPU / Communication 기존 Study
 
@@ -401,6 +421,8 @@ acceptance rate 하나로 winner를 고르지 않는다.
 
 ---
 
+<br>
+
 ## 11. 추천 반복 학습 루프
 
 처음에는 이 순서로 읽는다.
@@ -425,6 +447,8 @@ acceptance rate 하나로 winner를 고르지 않는다.
 이 반복이 운영 눈썰미를 만든다.
 
 ---
+
+<br>
 
 ## 12. 마지막 문장
 

@@ -69,6 +69,8 @@ v0.28의 `SpeculativeConfig.max_num_new_slots_for_drafting` accounting에서 DSp
 
 # 2. 네 개의 서로 다른 token/slot 개념
 
+<br>
+
 ## 2.1 Scheduler-issued token
 
 scheduler가 request의 진행을 위해 이번 iteration에 직접 배정한 token 수다.
@@ -94,6 +96,8 @@ token_budget -= num_new_tokens
 
 ---
 
+<br>
+
 ## 2.2 Drafter-added input slot
 
 scheduler가 직접 issue한 work 이외에 drafter가 batch input shape를 확장하기 위해 추가하는 slot이다.
@@ -113,6 +117,8 @@ SpeculativeConfig.max_num_new_slots_for_drafting
 
 ---
 
+<br>
+
 ## 2.3 Accepted/committed output token
 
 target verification을 통과해 실제 output history에 commit되는 token이다.
@@ -129,6 +135,8 @@ committed output      = acceptance 결과에 따라 결정
 MBT accounting과 acceptance rate는 관련은 있지만 같은 양이 아니다.
 
 ---
+
+<br>
 
 ## 2.4 KV lookahead / cache capacity
 
@@ -149,6 +157,8 @@ MBT / input slot budget
 ---
 
 # 3. 세 가지 핵심 설정의 정확한 역할
+
+<br>
 
 ## 3.1 `max_num_batched_tokens` — MBT
 
@@ -171,6 +181,8 @@ B = max_num_batched_tokens
 라고 하자.
 
 ---
+
+<br>
 
 ## 3.2 `max_num_scheduled_tokens`
 
@@ -203,6 +215,8 @@ MBT는 worker/input capacity와 직접 연결되고 MNS는 concurrency cap과 �
 특히 v0.26/v0.27에서 T를 임의로 크게 설정해 static reservation을 우회하려 해도 validation이 다시 MBT와 reserve의 관계를 검사한다.
 
 ---
+
+<br>
 
 ## 3.3 `max_num_seqs` — MNS
 
@@ -291,6 +305,8 @@ K = num_speculative_tokens
 S = max_num_new_slots_for_drafting
 ```
 
+<br>
+
 ## 5.1 v0.26 / v0.27의 generic 계산
 
 두 버전의 핵심 코드는 사실상 다음 규칙이다.
@@ -342,6 +358,8 @@ DFlash는:
 
 ---
 
+<br>
+
 ## 5.2 v0.28의 method-specific 계산
 
 v0.28은 이 로직을 명시적으로 방법론별로 구분한다.
@@ -365,6 +383,8 @@ v0.28은 이 로직을 명시적으로 방법론별로 구분한다.
 
 숫자를 외우는 것보다 **왜 S가 그 값인지**가 중요하다.
 
+<br>
+
 ## 6.1 EAGLE3 serial: S = 0
 
 serial EAGLE3은 scheduler 이후 parallel masked query를 batch에 추가하는 방식이 아니다.
@@ -377,6 +397,8 @@ serial EAGLE3은 scheduler 이후 parallel masked query를 batch에 추가하는
 > **scheduler 이후 batch-shape expansion reserve가 0**이라는 뜻이다.
 
 ---
+
+<br>
 
 ## 6.2 P-EAGLE: S = K-1
 
@@ -396,6 +418,8 @@ S = K - 1
 ```
 
 ---
+
+<br>
 
 ## 6.3 DSpark: S = K-1
 
@@ -419,6 +443,8 @@ S = 6
 
 ---
 
+<br>
+
 ## 6.4 DFlash: S = K
 
 DFlash는 DSpark와 같은 `parallel_drafting=True` 계열이라고 해서 같은 slot 식을 쓰면 안 된다.
@@ -440,6 +466,8 @@ S = K
 v0.26/v0.27의 generic K-1은 한 slot/request 부족한 accounting이었다.
 
 ---
+
+<br>
 
 ## 6.5 MTP: S = 0
 
@@ -465,6 +493,8 @@ S = 0
 
 ---
 
+<br>
+
 ## 6.6 N-gram: S = 0
 
 model-free proposer이므로 별도 neural drafter input expansion reserve가 없다.
@@ -472,6 +502,8 @@ model-free proposer이므로 별도 neural drafter input expansion reserve가 �
 proposal 후보가 여러 token이라고 해서 `max_num_new_slots_for_drafting`가 자동으로 K가 되는 것이 아니다.
 
 ---
+
+<br>
 
 ## 6.7 Classic draft model: S = 1
 
@@ -488,6 +520,8 @@ K가 커져도 이 specific expansion reserve는 1이다.
 draft model이 K개의 candidate를 순차 생성하는 compute cost와는 다른 accounting이다.
 
 ---
+
+<br>
 
 ## 6.8 PARD: S = K
 
@@ -521,6 +555,8 @@ T = B - S M
 이다.
 
 즉 `max_num_seqs`개의 request가 한꺼번에 모두 drafting expansion을 일으킨다고 가정하고 **engine 시작 시점에 통째로 headroom을 떼어낸다.**
+
+<br>
 
 ## 7.1 startup 가능 조건
 
@@ -560,6 +596,8 @@ T <= 0
 
 ---
 
+<br>
+
 ## 7.2 사용자가 T를 직접 지정한 경우
 
 v0.26/v0.27은 추가 검증을 수행한다.
@@ -577,6 +615,8 @@ B \ge T + SM
 > `--max-num-scheduled-tokens`를 직접 크게 줘서 static reservation을 우회할 수 없다.
 
 ---
+
+<br>
 
 ## 7.3 scheduler runtime이 실제로 보는 budget
 
@@ -669,6 +709,8 @@ B - \sum_i n_i - NS
 
 이다.
 
+<br>
+
 ## 8.1 무엇이 adaptive인가
 
 v0.26/v0.27:
@@ -688,6 +730,8 @@ reserve가 실제 schedule된 request가 늘어날 때마다 S씩 증가
 즉 MNS=1024라도 실제 이번 step에 request 4개만 admission되었다면 1024개분을 미리 떼지 않는다.
 
 ---
+
+<br>
 
 ## 8.2 PR #51725의 예
 
@@ -730,6 +774,8 @@ PR benchmark에서는 Kimi-K3 DSpark, 8K input / 1K output, concurrency 1/4/16�
 
 이 둘은 이름 때문에 매우 쉽게 섞인다.
 
+<br>
+
 ## vLLM PR #51725 adaptive budget
 
 목적:
@@ -742,6 +788,8 @@ MBT 안에서 scheduler work와 drafter expansion headroom을
 이다.
 
 즉 **capacity accounting / scheduler admission** 문제다.
+
+<br>
 
 ## DSpark confidence-scheduled adaptive verification
 
@@ -841,6 +889,8 @@ T = 1
 ```
 
 이므로 실용적이지 않다.
+
+<br>
 
 ## 11.1 대표값
 
@@ -953,6 +1003,8 @@ ordinary decode-like 상황에서 `n_i=1`이면 7처럼 보이지만, speculativ
 
 > "그 6개를 빼고 남은 것이 실제 iteration scheduler 예산인가?"
 
+<br>
+
 ## v0.26/v0.27에서는 그렇다 — 하지만 정적으로 과도하게 빼놓는다
 
 ```text
@@ -973,6 +1025,8 @@ DSpark headroom은 scheduler가 일반 prefill/decode work에 다시 사용할 �
 
 ---
 
+<br>
+
 ## v0.28에서는 실제 scheduled request별로만 보호한다
 
 ```text
@@ -990,6 +1044,8 @@ MBT input_budget
 따라서 unused headroom이 scheduler에 더 오래 남는다.
 
 ---
+
+<br>
 
 ## DSpark 전용 token이라고 부르면 생기는 오해
 
@@ -1104,6 +1160,8 @@ MBT / (K+1)
 
 # 18. `max_num_scheduled_tokens`를 직접 만져야 하는가
 
+<br>
+
 ## 일반 권장
 
 대부분의 serving tuning에서는:
@@ -1117,6 +1175,8 @@ chunked-prefill policy
 
 를 먼저 정하고 T는 auto로 두는 편이 안전하다.
 
+<br>
+
 ## 직접 설정할 수 있는 이유
 
 T는 scheduler-level throttling/실험에 의미가 있다.
@@ -1127,6 +1187,8 @@ T는 scheduler-level throttling/실험에 의미가 있다.
 - scheduler-issued work만 더 낮게 제한
 - 특정 latency/shape 실험
 - custom scheduling policy
+
+<br>
 
 ## v0.28에서 T > B를 줘도 물리 capacity가 늘지 않는다
 
@@ -1210,6 +1272,8 @@ DSpark와 DFlash가 둘 다 parallel block drafter여도 S가 다른 이유가 �
 
 # 21. 버전별 tuning 공식
 
+<br>
+
 ## 21.1 v0.26/v0.27
 
 목표 scheduler budget을 `T_target`이라고 하면:
@@ -1246,6 +1310,8 @@ parallel SD에서는 MNS가 식에 직접 들어가므로 원인 해석이 어�
 
 ---
 
+<br>
+
 ## 21.2 v0.28
 
 static reserve가 없으므로 기본식은 runtime envelope다.
@@ -1271,6 +1337,8 @@ v0.28에서는 MNS를 크게 잡았다는 이유만으로 B가 startup 시 stati
 
 SD MBT 문제를 튜닝할 때 최소한 다음 값을 같이 기록한다.
 
+<br>
+
 ## Resolved config
 
 ```text
@@ -1288,6 +1356,8 @@ chunked prefill
 performance mode
 ```
 
+<br>
+
 ## Runtime step
 
 ```text
@@ -1298,6 +1368,8 @@ drafted token count
 accepted token count
 acceptance length
 ```
+
+<br>
 
 ## Performance
 
@@ -1328,6 +1400,8 @@ static reserve 문제는 low concurrency에서 가장 크게 드러난다.
 
 # 23. 진단 체크리스트
 
+<br>
+
 ## startup에서 `max_num_scheduled_tokens <= 0`
 
 v0.26/v0.27이면 우선 계산:
@@ -1342,6 +1416,8 @@ T = MBT - reserve
 
 ---
 
+<br>
+
 ## MBT를 늘렸는데 TTFT만 개선
 
 가능성:
@@ -1355,6 +1431,8 @@ static scheduler budget 증가
 즉 SD acceptance가 좋아진 것이 아닐 수 있다.
 
 ---
+
+<br>
 
 ## MNS를 줄였더니 v0.26에서 갑자기 빨라짐
 
@@ -1371,6 +1449,8 @@ SM static reserve 감소
 
 ---
 
+<br>
+
 ## v0.28로 올렸더니 같은 MBT에서 low-concurrency TTFT 개선
 
 가능성:
@@ -1384,6 +1464,8 @@ static reserve 제거
 다.
 
 ---
+
+<br>
 
 ## DFlash와 DSpark에 같은 K/MBT를 줬는데 behavior가 다름
 
@@ -1401,6 +1483,8 @@ DFlash S = K
 ---
 
 # 24. Source code map
+
+<br>
 
 ## v0.26.0
 
@@ -1432,6 +1516,8 @@ https://github.com/vllm-project/vllm/blob/v0.26.0/vllm/engine/arg_utils.py
 
 ---
 
+<br>
+
 ## v0.27.0
 
 구조는 v0.26과 같은 static reservation 계열이다.
@@ -1442,6 +1528,8 @@ https://github.com/vllm-project/vllm/blob/v0.26.0/vllm/engine/arg_utils.py
 - https://github.com/vllm-project/vllm/blob/v0.27.0/vllm/engine/arg_utils.py
 
 ---
+
+<br>
 
 ## v0.28.0
 
@@ -1479,6 +1567,8 @@ https://github.com/vllm-project/vllm/blob/v0.28.0/tests/test_config.py
 
 # 25. 주요 upstream 변경 PR
 
+<br>
+
 ## PR #51725 — Adaptive budget for spec scheduled token
 
 https://github.com/vllm-project/vllm/pull/51725
@@ -1498,6 +1588,8 @@ runtime input_budget에서 actual scheduled request마다 S 차감
 ```
 
 ---
+
+<br>
 
 ## PR #51256 — DFlash bonus query slot fix
 
@@ -1522,6 +1614,8 @@ S = K
 
 # 26. 가장 중요한 식만 다시 모으면
 
+<br>
+
 ## v0.26 / v0.27
 
 ```text
@@ -1540,6 +1634,8 @@ T = B - SM
 ```
 
 ---
+
+<br>
 
 ## v0.28
 

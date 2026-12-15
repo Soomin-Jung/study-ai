@@ -2,6 +2,8 @@
 
 > 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/04-prefill-decode-optimization.md) · 원전 및 수치 재검증 전.
 
+<br>
+
 ## 1. P/D를 분리하는 순간 최적화 목적이 달라진다
 
 단일 engine에서는 Prefill과 Decode가 동일 scheduler, 동일 CUDA Graph 정책, 동일 MBT, 동일 cache pool 안에서 경쟁한다.
@@ -21,6 +23,8 @@ Decode Engine
 ~~~
 
 따라서 P/D 환경에서 가장 먼저 해야 할 일은 같은 옵션을 양쪽에 복사하는 것이 아니라 각 옵션이 어느 phase에 의미가 있는지를 분리하는 것이다.
+
+<br>
 
 ## 2. Prefill의 비용 구조
 
@@ -45,6 +49,8 @@ TP fabric
 KV/state output bandwidth
 ~~~
 
+<br>
+
 ## 3. Decode의 비용 구조
 
 ~~~text
@@ -68,6 +74,8 @@ CUDA Graph coverage
 TP collective latency
 MTP acceptance
 ~~~
+
+<br>
 
 ## 4. Prefill MBT의 의미
 
@@ -99,6 +107,8 @@ MTP acceptance
 64K optional
 ~~~
 
+<br>
+
 ## 5. Decode MBT의 의미
 
 Decode에서는 active sequence 수와 MTP K가 실제 token envelope를 정한다.
@@ -124,6 +134,8 @@ tokens ~= active seqs * (1 + K)
 
 2K가 충분하다면 4K는 non-binding이다.
 
+<br>
+
 ## 6. Prefill MTP는 왜 주력 최적화가 아닌가
 
 MTP는 기본적으로 Decode에서 비싼 target call당 확정 token 수를 늘리는 기술이다.
@@ -141,6 +153,8 @@ CPU/GDN path 변화
 즉 Prefill MTP 실험의 질문은 다음에 가깝다.
 
 > MTP를 켜야 하는 전체 serving configuration에서 Prefill이 얼마나 손해를 보는가?
+
+<br>
 
 ## 7. Decode MTP는 핵심 축이다
 
@@ -176,6 +190,8 @@ KV/state capacity
 queue stability
 ~~~
 
+<br>
+
 ## 8. Prefill CUDA Graph
 
 1차 비교:
@@ -198,6 +214,8 @@ graph memory
 
 PIECEWISE가 이득이 없다면 Prefill은 launch-bound가 아닐 가능성이 높다.
 
+<br>
+
 ## 9. Decode CUDA Graph
 
 1차:
@@ -214,6 +232,8 @@ FULL_AND_PIECEWISE
 ~~~
 
 Decode-only role에서는 FULL_DECODE_ONLY가 unused Prefill graph를 피할 수 있다는 장점이 있다.
+
+<br>
 
 ## 10. Prefill TP의 목적
 
@@ -235,6 +255,8 @@ NVLink dependence 증가
 Prefill은 large GEMM이므로 TP를 늘렸을 때 compute reduction이 communication tax를 이길 가능성이 Decode보다 높을 수 있다.
 
 그러나 long context에서는 attention/HBM path가 지배하면 TP scaling이 선형이지 않다.
+
+<br>
 
 ## 11. Decode TP의 목적
 
@@ -265,6 +287,8 @@ fabric knob
 
 이다.
 
+<br>
+
 ## 12. P/D ratio
 
 ~~~text
@@ -287,6 +311,8 @@ D TP 변경
 ~~~
 
 중 무엇이 맞는지 queue와 phase latency로 판단한다.
+
+<br>
 
 ## 13. P/D transfer를 별도 phase로 본다
 
@@ -314,6 +340,8 @@ T_remote_load
 
 를 생각한다.
 
+<br>
+
 ## 14. Long input / short output
 
 ~~~text
@@ -331,6 +359,8 @@ T_remote_load
 5. MTP
 ~~~
 
+<br>
+
 ## 15. Short input / long output
 
 ~~~text
@@ -347,6 +377,8 @@ T_remote_load
 4. Decode MBT/max-seqs
 5. Prefill
 ~~~
+
+<br>
 
 ## 16. Long input / long output
 
@@ -366,6 +398,8 @@ active KV capacity
 ~~~
 
 중 하나를 과도하게 최적화하면 다른 곳이 bottleneck이 된다.
+
+<br>
 
 ## 17. Prefill 실험 설계
 
@@ -401,6 +435,8 @@ B x C
 survivor ABC
 ~~~
 
+<br>
+
 ## 18. Decode 실험 설계
 
 먼저 one-time non-binding check:
@@ -424,6 +460,8 @@ C = CUDA Graph mode
 capture size
 context-length curve
 ~~~
+
+<br>
 
 ## 19. Context dimension은 별도 축이다
 
@@ -450,6 +488,8 @@ max supported bucket
 ~~~
 
 에서 재검증한다.
+
+<br>
 
 ## 20. Cell winner를 고른다
 
@@ -479,6 +519,8 @@ KV headroom
 preemption low
 fabric headroom
 ~~~
+
+<br>
 
 ## 21. 본질
 

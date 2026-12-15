@@ -2,6 +2,8 @@
 
 > 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/01-scheduler-token-budget.md) · 원전 및 수치 재검증 전.
 
+<br>
+
 ## 1. Scheduler의 본질
 
 Serving scheduler는 매 iteration마다 다음을 결합한다.
@@ -23,6 +25,8 @@ max-num-scheduled-tokens
 max-num-seqs
 ~~~
 
+<br>
+
 ## 2. max-num-batched-tokens
 
 한 iteration의 token budget 상한이다.
@@ -34,6 +38,8 @@ T_{step} \le B_{token}
 중요:
 
 > MBT는 GPU가 반드시 처리하는 token 수가 아니다.
+
+<br>
 
 ## 3. Prefill에서 MBT
 
@@ -66,6 +72,8 @@ workspace 증가 가능
 
 Prefill MBT는 batch efficiency와 scheduling fairness의 trade-off다.
 
+<br>
+
 ## 4. Decode에서 MBT
 
 Pure decode는 request당 step마다 대략 1 token이다.
@@ -76,6 +84,8 @@ active requests N
 ~~~
 
 따라서 Decode에서 32K MBT는 대부분 불필요하다.
+
+<br>
 
 ## 5. MTP가 있으면 token envelope가 바뀐다
 
@@ -104,6 +114,8 @@ T_{step} \approx N(1+K)
 
 이것이 MBT와 MTP를 joint tuning해야 하는 이유다.
 
+<br>
+
 ## 6. max-num-scheduled-tokens
 
 일부 speculative method는 scheduler가 발행한 token과 model runner 내부에서 확장되는 token 수가 다르다.
@@ -119,6 +131,8 @@ actual model-side token work
 그래서 내부 scheduled budget과 execution budget이 분리될 수 있다.
 
 SD 방법마다 이 관계가 다르므로 source-level 확인이 중요하다.
+
+<br>
 
 ## 7. max-num-seqs
 
@@ -147,6 +161,8 @@ MBT=8192
 → sequence budget이 먼저 제한
 ~~~
 
+<br>
+
 ## 8. max-num-seqs는 scheduler에만 영향을 주지 않는다
 
 persistent metadata가 max sequence envelope를 기준으로 잡힐 수 있다.
@@ -163,6 +179,8 @@ CUDA Graph envelope
 
 따라서 무작정 크게 잡는 것은 무료가 아니다.
 
+<br>
+
 ## 9. Hybrid recurrent model + full CUDA Graph
 
 vLLM 0.26 계열의 Mamba/GDN full decode graph에서는 각 decode sequence가 recurrent-state cache block을 필요로 한다.
@@ -177,6 +195,8 @@ available recurrent-state blocks
 
 실제 workload concurrency가 낮아도 configuration 상한 때문에 graph initialization이 막힐 수 있다.
 
+<br>
+
 ## 10. non-binding threshold를 찾는다
 
 예:
@@ -190,6 +210,8 @@ available recurrent-state blocks
 512 이후 gain이 거의 없다면 512를 고정한다.
 
 그 뒤에는 max-seqs가 아니라 다른 병목을 찾는다.
+
+<br>
 
 ## 11. MBT도 knee point를 찾는다
 
@@ -215,6 +237,8 @@ Decode:
 
 2K가 practical non-binding 후보가 된다.
 
+<br>
+
 ## 12. KV admission이 마지막 문지기다
 
 실제 scheduled set은 개념적으로:
@@ -230,6 +254,8 @@ min(
 
 long context에서는 KV admission이 가장 먼저 binding할 수 있다.
 
+<br>
+
 ## 13. partial prefill도 본다
 
 ~~~text
@@ -241,6 +267,8 @@ long-prefill-token-threshold
 MBT만 키우고 partial-prefill concurrency가 1이면 여러 긴 prompt를 충분히 interleave하지 못할 수 있다.
 
 반대로 너무 많이 열면 active KV set이 늘어난다.
+
+<br>
 
 ## 14. 실전에서의 해석 순서
 
@@ -264,6 +292,8 @@ MBT만 키우고 partial-prefill concurrency가 1이면 여러 긴 prompt를 충
 4. CUDA Graph가 해당 batch shape를 덮나?
 5. HBM/TP collective가 새 bottleneck인가?
 ~~~
+
+<br>
 
 ## 15. 본질
 

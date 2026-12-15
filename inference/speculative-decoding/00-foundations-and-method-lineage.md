@@ -6,6 +6,8 @@
 분류: `study/speculative-decoding`
 범위: 개념, 알고리즘, 학습 관계, 런타임 비용, 주요 방법론 분류
 
+<br>
+
 ## 1. 이 문서의 목표
 
 Speculative Decoding(SD)은 흔히 "작은 모델이 미리 생성하고 큰 모델이 확인한다"로 설명된다. 이 설명만으로는 전통적인 외부 draft model, MTP, Medusa, EAGLE, DFlash, DSpark의 차이를 구분하기 어렵다.
@@ -24,6 +26,8 @@ Speculative Decoding(SD)은 흔히 "작은 모델이 미리 생성하고 큰 모
 - [vLLM 0.27.x DeepGEMM SM90 CUDA IMA 분석](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/notes/2026-08-18-vllm-0.27-deepgemm-sm90-cuda-ima.md)
 
 ---
+
+<br>
 
 ## 2. SD를 관통하는 성능 식
 
@@ -62,6 +66,8 @@ flowchart TD
 
 ---
 
+<br>
+
 ## 3. 전통적인 별도 draft model 방식
 
 ### 3.1 기본 동작
@@ -91,6 +97,8 @@ P(accept\;x_k)=\min\left(1,\frac{p_k(x_k)}{q_k(x_k)}\right)
 즉 전통 SD의 핵심 trade-off는 `draft 속도`와 `target 정렬도` 사이에 있다.
 
 ---
+
+<br>
 
 ## 4. DeepSeek 계열 MTP
 
@@ -138,6 +146,8 @@ embedding과 output head는 main model과 공유한다.
 
 ---
 
+<br>
+
 ## 5. DFlash: 병렬 block drafter
 
 DFlash는 target의 hidden feature를 context로 받아 여러 draft 위치를 한 번의 block-diffusion forward에서 병렬로 예측한다.
@@ -162,6 +172,8 @@ DFlash는 target의 hidden feature를 context로 받아 여러 draft 위치를 �
 첫 위치는 잘 맞더라도 뒤쪽 위치의 조건부 일관성이 빠르게 떨어진다. SD는 첫 rejection 뒤의 모든 suffix를 버리므로 후반부 품질 저하는 accepted length를 크게 감소시킨다.
 
 ---
+
+<br>
 
 ## 6. DSpark: parallel draft와 local autoregression의 결합
 
@@ -239,6 +251,8 @@ scheduler는 request별 prefix extension을 $a_j$ 기준으로 평가하고, pro
 
 ---
 
+<br>
+
 ## 7. 핵심 방식 비교
 
 | 방식 | 후보 생성 | target과의 학습 관계 | K에 따른 draft 순차성 | 추가 weight/KV | 대표 병목 |
@@ -253,6 +267,8 @@ scheduler는 request별 prefix extension을 $a_j$ 기준으로 평가하고, pro
 | LayerSkip | target의 early layer | 전용 training recipe | early-exit draft | 별도 model 없음 | checkpoint 제약, exit 정확도 |
 
 ---
+
+<br>
 
 ## 8. 다른 주요 SD 방법론
 
@@ -304,6 +320,8 @@ Medusa tree, SpecInfer, Sequoia 등은 하나의 chain만 제안하는 대신 �
 
 ---
 
+<br>
+
 ## 9. 운영에서 SD가 항상 이득이 아닌 이유
 
 SD는 주로 decode phase의 memory-bound 특성을 이용한다. batch가 작을 때 target은 weight를 읽는 동안 GPU compute가 남으므로 여러 후보 위치를 함께 계산해도 추가 latency가 작을 수 있다.
@@ -343,6 +361,8 @@ Prompt lookup 또는 n-gram  # 반복 workload가 있을 때
 
 ---
 
+<br>
+
 ## 10. 본질적인 구분
 
 다음 문장으로 각 방식을 구분할 수 있다.
@@ -356,6 +376,8 @@ Prompt lookup 또는 n-gram  # 반복 workload가 있을 때
 > 본질적으로 SD는 target model을 근사 모델로 교체하는 기술이 아니라, 값싼 추측을 이용해 비싼 target 호출 한 번에서 확정하는 token 수를 늘리는 실행 전략이다.
 
 ---
+
+<br>
 
 ## 11. 주요 원문
 

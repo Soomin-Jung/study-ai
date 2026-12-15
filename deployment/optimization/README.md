@@ -33,6 +33,8 @@ CUDA Graph를 촘촘히 잡았는데 graph memory가 KV cache를 밀어냄
 
 이런 경우는 local optimization이지 serving-system optimization이 아니다.
 
+<br>
+
 ## 읽는 순서
 
 1. [00 — Mental Model](00-mental-model.md)
@@ -46,6 +48,8 @@ CUDA Graph를 촘촘히 잡았는데 graph memory가 KV cache를 밀어냄
 9. [08 — 운영 튜닝 Runbook](08-production-tuning-runbook.md)
 10. [99 — 용어집과 주요 원문](99-glossary-and-references.md)
 
+<br>
+
 ## 기존 Study와의 관계
 
 - [Attention architecture](../../llm/attention/README.md)
@@ -57,6 +61,8 @@ CUDA Graph를 촘촘히 잡았는데 graph memory가 KV cache를 밀어냄
 - [Speculative decoding](../../inference/speculative-decoding/00-foundations-and-method-lineage.md)
 
 여기서는 위 개념을 실제 serving parameter와 병목 판단으로 연결한다.
+
+<br>
 
 ## 핵심 사고 순서
 
@@ -76,6 +82,8 @@ CUDA Graph를 촘촘히 잡았는데 graph memory가 KV cache를 밀어냄
 5. parameter
    MBT / max-num-seqs / TP / graph / KV dtype / MTP K
 ~~~
+
+<br>
 
 ## 가장 중요한 원칙
 
@@ -140,6 +148,8 @@ max-num-seqs 1024 -> throughput 100
 ~~~
 
 이면 512 이상은 성능을 더 이상 제한하지 않는다.
+
+<br>
 
 ## 최종 목표
 

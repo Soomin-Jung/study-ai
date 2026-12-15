@@ -2,6 +2,8 @@
 
 > 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/06-model-architecture-playbook.md) · 원전 및 수치 재검증 전.
 
+<br>
+
 ## 1. 같은 serving knob도 모델에 따라 의미가 바뀐다
 
 한 모델에서 잘 먹힌 MBT, TP, KV dtype, CUDA Graph, MTP 값을 다른 모델에 그대로 복사하면 안 된다.
@@ -41,6 +43,8 @@ DeepSeek-V4 계열
   MoE
   speculative decoding 계열
 ~~~
+
+<br>
 
 ## 2. Dense Full Attention / GQA
 
@@ -111,6 +115,8 @@ KV utilization 증가
 
 가 같이 보이면 token-growing KV 영향 가능성이 높다.
 
+<br>
+
 ## 3. MLA 계열
 
 MLA는 token당 cache representation을 줄인다.
@@ -133,6 +139,8 @@ TP collective
 ~~~
 
 즉 cache-efficient architecture일수록 다음 bottleneck이 더 빨리 드러날 수 있다.
+
+<br>
 
 ## 4. Recurrent / Linear Attention
 
@@ -166,6 +174,8 @@ speculative state 관리
 context가 크게 늘었는데 cache usage 증가가 완만하면 recurrent state 비중이 큰 모델일 수 있다.
 
 반대로 short-context high concurrency에서 maximum concurrency가 기대보다 낮으면 request당 fixed state가 큰지 확인한다.
+
+<br>
 
 ## 5. Hybrid Recurrent + Full Attention
 
@@ -234,6 +244,8 @@ FULL decode graph startup 실패
 
 이면 recurrent-state block count와 graph envelope 관계를 확인한다.
 
+<br>
+
 ## 6. Sparse Attention
 
 Sparse Attention은 모든 history token을 읽지 않는다.
@@ -264,6 +276,8 @@ metadata
 따라서 sparse top-k가 작다고 자동으로 빠른 것은 아니다.
 
 DRAM traffic이 줄어도 indexer latency와 irregular access가 새 bottleneck이 될 수 있다.
+
+<br>
 
 ## 7. Compressed Attention
 
@@ -301,6 +315,8 @@ auxiliary index state
 
 architecture-specific transfer format이 P/D 효율을 결정할 수 있다.
 
+<br>
+
 ## 8. DeepSeek-V4류 compressed / sparse hybrid
 
 Compressed Sparse Attention 계열에서는:
@@ -326,6 +342,8 @@ sparse gather latency
 MBT를 크게 했을 때 large GEMM이 좋아져도 compressor/indexer path가 새 병목이 될 수 있다.
 
 long-context KV capacity 계산도 conventional Full Attention 공식만 적용하면 틀릴 수 있다.
+
+<br>
 
 ## 9. MoE
 
@@ -372,6 +390,8 @@ NVLink/NIC all-to-all 높음
 
 이면 expert imbalance 또는 EP communication을 본다.
 
+<br>
+
 ## 10. Dense와 MoE의 parallelism 차이
 
 Dense 모델:
@@ -409,6 +429,8 @@ all-to-all topology
 load balance
 ~~~
 
+<br>
+
 ## 11. MTP integrated model
 
 checkpoint 안에 MTP head가 있다는 사실과 runtime에서 SD가 이득이라는 사실은 다르다.
@@ -438,6 +460,8 @@ verification token이 expert compute와 all-to-all을 더 소비한다.
 
 즉 같은 K라도 architecture별 cost가 다르다.
 
+<br>
+
 ## 12. External Draft와 Integrated MTP
 
 External draft:
@@ -457,6 +481,8 @@ architecture-specific state integration
 ~~~
 
 따라서 memory budget과 graph compatibility가 다르다.
+
+<br>
 
 ## 13. Qwen 계열을 보는 눈
 
@@ -490,6 +516,8 @@ full Decode graph compatibility
 기존 상세 문서:
 [../attention/11-qwen.md](../../llm/attention/11-qwen.md)
 
+<br>
+
 ## 14. DeepSeek 계열을 보는 눈
 
 MLA + MoE + MTP 계열:
@@ -515,6 +543,8 @@ sparse gather
 기존 상세 문서:
 [../attention/12-deepseek.md](../../llm/attention/12-deepseek.md)
 
+<br>
+
 ## 15. Kimi 계열을 보는 눈
 
 KDA / attention hybrid 모델:
@@ -539,6 +569,8 @@ prefix cache는 state boundary를 어떻게 저장?
 
 기존 상세 문서:
 [../attention/10-kimi-k3.md](../../llm/attention/10-kimi-k3.md)
+
+<br>
 
 ## 16. 모델을 처음 받았을 때 먼저 볼 config
 
@@ -591,6 +623,8 @@ rope scaling
 native context
 ~~~
 
+<br>
+
 ## 17. Config를 자원 식으로 번역한다
 
 처음 계산하거나 추정할 것:
@@ -606,6 +640,8 @@ MTP state multiplier
 ~~~
 
 deployment topology를 고르기 전에 이 resource model부터 만든다.
+
+<br>
 
 ## 18. Architecture별 anti-pattern
 
@@ -645,6 +681,8 @@ top-k가 작으니 무조건 빠르다고 생각
 acceptance rate만 보고 K 결정
 ~~~
 
+<br>
+
 ## 19. 처음 보는 모델의 진단 순서
 
 ~~~text
@@ -659,6 +697,8 @@ acceptance rate만 보고 K 결정
 9. hardware topology에 mapping
 10. benchmark factor 선정
 ~~~
+
+<br>
 
 ## 20. 본질
 
