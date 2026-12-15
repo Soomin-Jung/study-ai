@@ -1,0 +1,79 @@
+{
+  "source": "Soomin-Jung/temp",
+  "source_commit": "a700045beb4162728e56a5bf89cfdbcf4eb4cf35",
+  "migrated": [
+    {
+      "source": "models/kimi-k3.1-blackwell/01-blackwell.md",
+      "target": "models/kimi-k3.1-blackwell/01-blackwell.md"
+    },
+    {
+      "source": "models/kimi-k3.1-blackwell/02-model.md",
+      "target": "models/kimi-k3.1-blackwell/02-model.md"
+    },
+    {
+      "source": "models/kimi-k3.1-blackwell/03-cost-memory.md",
+      "target": "models/kimi-k3.1-blackwell/03-cost-memory.md"
+    },
+    {
+      "source": "models/kimi-k3.1-blackwell/04-serving.md",
+      "target": "models/kimi-k3.1-blackwell/04-serving.md"
+    },
+    {
+      "source": "models/kimi-k3.1-blackwell/05-lab.md",
+      "target": "models/kimi-k3.1-blackwell/05-lab.md"
+    },
+    {
+      "source": "models/kimi-k3.1-blackwell/README.md",
+      "target": "models/kimi-k3.1-blackwell/README.md"
+    },
+    {
+      "source": "models/kimi-k3.1-blackwell/experiment-template.md",
+      "target": "models/kimi-k3.1-blackwell/experiment-template.md"
+    },
+    {
+      "source": "models/kimi-k3.1-blackwell/tools/budget.py",
+      "target": "models/kimi-k3.1-blackwell/tools/budget.py"
+    },
+    {
+      "source": "models/qwen4-35b-a3b/README.md",
+      "target": "models/qwen4-35b-a3b/README.md"
+    },
+    {
+      "source": "models/qwen4-35b-a3b/chapters/00-math-language.md",
+      "target": "models/qwen4-35b-a3b/chapters/00-math-language.md"
+    },
+    {
+      "source": "models/qwen4-35b-a3b/chapters/01-foundations.md",
+      "target": "models/qwen4-35b-a3b/chapters/01-foundations.md"
+    },
+    {
+      "source": "models/qwen4-35b-a3b/chapters/02-architecture.md",
+      "target": "models/qwen4-35b-a3b/chapters/02-architecture.md"
+    },
+    {
+      "source": "models/qwen4-35b-a3b/chapters/03-lm-head.md",
+      "target": "models/qwen4-35b-a3b/chapters/03-lm-head.md"
+    },
+    {
+      "source": "models/qwen4-35b-a3b/chapters/04-performance.md",
+      "target": "models/qwen4-35b-a3b/chapters/04-performance.md"
+    },
+    {
+      "source": "models/qwen4-35b-a3b/chapters/05-serving.md",
+      "target": "models/qwen4-35b-a3b/chapters/05-serving.md"
+    },
+    {
+      "source": "models/qwen4-35b-a3b/chapters/06-reference.md",
+      "target": "models/qwen4-35b-a3b/chapters/06-reference.md"
+    },
+    {
+      "source": "models/qwen4-35b-a3b/scripts/cost.py",
+      "target": "models/qwen4-35b-a3b/scripts/cost.py"
+    },
+    {
+      "source": "models/qwen4-35b-a3b/scripts/inventory.py",
+      "target": "models/qwen4-35b-a3b/scripts/inventory.py"
+    }
+  ],
+  "retained": []
+}
