@@ -4,6 +4,8 @@
 
 [목차](README.md) · [CPU 실습 코드](labs.py)
 
+<br>
+
 ## 1. 실행
 
 ~~~bash
@@ -21,19 +23,27 @@ python labs.py
 | 4 | tiny decoder | embedding → norm/attention → FFN → logits → CE |
 | 5 | KV 및 FLOPs | context 길이/heads/dtype 변경 |
 
+<br>
+
 ## 2. Causal mask 반증
 
 동일 prefix 뒤에 다른 token을 붙인 두 입력을 만든다. 평가 모드에서 미래 token만 바꿨을 때 이전 hidden이 변한다면 causal mask, position 또는 다른 sequence-level 연산을 확인한다. Causal mask를 제거하면 일반적으로 이 성질이 깨진다.
 
+<br>
+
 ## 3. Linear attention 반증
 
 positive feature map을 사용해 직접 causal weighted sum을 만들고 고정 state recurrence와 비교한다. 둘은 같은 kernelized attention 정의에서 일치해야 한다. softmax attention과 동일하다는 검증은 아니다.
+
+<br>
 
 ## 4. Tiny decoder 학습
 
 toy token sequence에서 shifted input/label로 next-token CE를 계산한다. 모델의 파라미터가 업데이트되는 과정과 evaluation 시 sampling을 분리해서 본다. 아래 코드의 LayerNorm/MHA는 교육용으로, 현대 GQA/RoPE/RMSNorm checkpoint를 그대로 구현한 것이 아니다.
 
 확장: MHA→GQA, LayerNorm→RMSNorm, GELU/SiLU→SwiGLU, learned position→RoPE를 각각 교체하고 파라미터 및 output shape를 비교한다. architecture를 바꾸면 공정한 quality 비교를 위해 재학습이 필요하다.
+
+<br>
 
 ## 5. 실제 모델 구조 추적
 
@@ -48,6 +58,8 @@ expert_count,active_experts,intermediate_dim,loop_count
 ~~~
 
 config가 동일하더라도 actual engine kernel, cache spec, parallelism에 따라 메모리/latency가 달라진다. [최신 사례](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/notes/2026-12-16-frontier.md)에서 의문을 선택하여 실제 소스와 profiler로 확인한다.
+
+<br>
 
 ## 6. 연습문제
 

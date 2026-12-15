@@ -4,6 +4,8 @@
 
 [목차](README.md) · [확률과 정보이론](../mathematics/04-probability-normalization.md)
 
+<br>
+
 ## 1. Training pipeline을 구분하자
 
 ~~~mermaid
@@ -18,6 +20,8 @@ flowchart TD
 
 모든 모델이 이 순서를 그대로 사용하는 것은 아니다. pretraining은 language distribution 학습, SFT는 target behavior 예시를 통한 학습, preference/RL은 응답 비교 또는 reward 최적화. inference-time reasoning은 weight update가 아니라 이미 학습된 모델과 외부 제어의 실행이다.
 
+<br>
+
 ## 2. Scaling laws와 compute budget
 
 Kaplan et al.(2020)은 loss와 model size/data/compute의 경험적 관계를 연구했다. Chinchilla(2022)는 주어진 compute에서 parameter와 training tokens를 함께 배분하는 문제를 재검토했다. 단순 dense LM training에서 C≈6ND (N parameters, D tokens)라는 근사 모델이 많이 사용된다. forward의 weight GEMM 약 2N/token, backward 약 4N/token을 가정한다. attention, embedding, MoE, sequence length 및 optimizer overhead는 생략된다.
@@ -27,6 +31,8 @@ Kaplan et al.(2020)은 loss와 model size/data/compute의 경험적 관계를 �
 ![Scaling trade-off illustration](assets/scaling.svg)
 
 Chinchilla식 경험적 모형의 예로 L=A/N^alpha+B/D^beta+E를 가정하고 ND=C/6를 대입하면, 같은 budget에서 N이 지나치게 작거나 D가 지나치게 작을 때 손실이 커질 수 있다. 그림은 설명용 계수이며 실제 논문 fitting이나 최신 모델의 최적 token/parameter 비율이 아니다. Inference 수요를 포함하면 lifecycle 최적점도 달라진다.
+
+<br>
 
 ## 3. SFT와 preference
 
@@ -44,6 +50,8 @@ L_{DPO}=-\log\sigma\left(\beta\left[
 ~~~
 
 단순히 선호 응답의 likelihood만 올리는 SFT와 다르다. 두 응답의 상대적인 변화와 reference를 고려한다.
+
+<br>
 
 ## 4. Reinforcement learning: 보상에서 gradient까지
 
@@ -63,11 +71,15 @@ baseline을 빼서 variance를 줄이는 방식, advantage 추정, KL penalty, c
 
 예 네 답변의 reward=[1,0,1,0], population mean=.5,std=.5이면 정규화 advantage=[1,-1,1,-1]. 이것은 group relative signal의 장난감 예제이며 실제 GRPO loss의 clipping, KL, token-level weighting은 생략했다.
 
+<br>
+
 ## 5. Reasoning이란 무엇이 바뀌는가?
 
 CoT prompting은 중간 단계를 생성하도록 유도한다. reasoning post-training은 검증 가능한 reward(예: 정답, 코드 테스트)를 통해 문제 해결 trajectory를 최적화할 수 있다. DeepSeek-R1은 V3 base 계열에 RL 중심 접근과 cold-start/SFT 등을 조합한 공개 사례다. R1-Zero와 최종 R1의 학습 절차는 동일하지 않다.
 
 추론 token을 더 많이 생성하면 더 많은 계산 기회가 생기지만 정답률이 항상 증가하지 않는다. 잘못된 추론의 반복, reward hacking, 검증 실패, context pollution을 고려한다. 생성된 reasoning text가 모델 내부 계산의 완전하고 충실한 설명이라고 단정하지 않는다.
+
+<br>
 
 ## 6. Test-time compute, MTP, agent
 
@@ -83,6 +95,8 @@ CoT prompting은 중간 단계를 생성하도록 유도한다. reasoning post-t
 MTP는 learning objective/architecture이고 speculative decoding은 inference algorithm이다. MTP module을 draft로 활용할 수 있지만 둘이 동의어는 아니다. Test-time compute는 cost와 SLO를 함께 검토한다.
 
 Agent의 loop는 model generation → tool call → external execution → observation → next generation. tool 결과의 신뢰성, permissions, state consistency, timeout, cancellation이 필요하다. 모델의 tool call 생성 능력과 플랫폼의 실행 안전성은 별개다.
+
+<br>
 
 ## 7. 평가의 원리
 

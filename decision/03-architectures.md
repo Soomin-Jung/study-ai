@@ -4,6 +4,8 @@
 
 [목차](README.md) · [다음](04-calibration.md)
 
+<br>
+
 ## 1. 공통 backbone과 다른 readout
 
 입력 상태 s, 질문 q, 후보 옵션 집합 O를 직렬화하거나 별도 인코딩한다. backbone은 토큰별 문맥 표현 H∈R^(T×d)를 만든다. attention과 MLP 계산은 여전히 존재한다. readout이 달라지는 것이다.
@@ -31,6 +33,8 @@ flowchart TD
 | Joint schema head | 여러 질문·후보를 표현 | 공유 backbone + head | 질문별 분포 |
 | Generative JSON | 자유 텍스트/구조 | prefill + 여러 decode step | 문자열 |
 
+<br>
+
 ## 2. 일반 LLM의 next-token logit
 
 마지막 hidden h를 LM head W_vocab∈R^(V×d)에 투영한다. 일반 생성은 vocab 전체에서 토큰을 뽑고 이를 다시 backbone에 입력한다.
@@ -47,11 +51,15 @@ P(t=i|x,t\in S)=\frac{e^{z_i}}{\sum_{j\in S}e^{z_j}}
 
 이는 허용 토큰을 선택한다는 조건부 분포다. vocab 전체에서 허용 토큰의 질량이 0.01이어도 subset 확률은 0.99일 수 있다. 첫 토큰이 공백·개행·문자열 prefix를 나타낼 수도 있어 tokenizer/템플릿 확인 필수. 제한된 top-k logprobs에 후보가 없으면 누락 값을 0으로 간주하지 말라. 여러 토큰인 후보는 전체 sequence logprob, EOS/구분자, 길이 편향을 검토한다.
 
+<br>
+
 ## 3. Fixed/answer-code readout
 
 고정 K개 라벨은 W_cls∈R^(K×d)를 직접 학습한다. 동적 선택지를 텍스트로 prompt에 제공하고 A/B/C 등의 코드를 고정 readout에 매핑하면 새로운 라벨 이름을 다룰 수 있다. 하지만 코드 위치 편향이 생기고 최대 후보 수와 tokenizer 제약을 갖는다.
 
 D3의 공개 vLLM 구현은 Qwen3.5 기반 answer-code classifier이며 질문별 forward 및 마지막 위치 scoring이다. 모든 질문을 한번에 읽는 Clef와 구분한다.
+
+<br>
 
 ## 4. Schema-conditioned joint head
 
@@ -72,6 +80,8 @@ e_{ij}=a_{ij}(HW_V),\quad z_{ij}=g(u_{ij},e_{ij})
 각 질문의 후보에 대해 softmax를 적용한다. 질문 간 attention을 추가하면 상호 관련된 필드의 증거를 공유할 수 있다. 그래도 논리적으로 모순되지 않는 결과가 자동 보장되지는 않으며, joint head가 정규화된 전체 joint probability를 산출한다는 의미도 아니다.
 
 질문이 M개이고 후보 수가 K_i라면 전체 후보 수 S=sum K_i. dense evidence attention의 단순 비용은 O(S T d_h), 후보 간 dense attention은 O(S²d_h)이다. 실제 구현은 mask, packing, sparse 구조에 따라 달라진다. 질문을 합치는 것은 공통 상태 재계산을 줄일 수 있지만 schema 길이와 head 비용은 증가한다.
+
+<br>
 
 ## 5. 멀티모달
 

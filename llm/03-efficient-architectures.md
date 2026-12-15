@@ -6,6 +6,8 @@
 
 현대 LLM의 혁신은 단순히 parameter 수를 늘리는 것이 아니다. 시퀀스 길이, 메모리, 연산, 학습 가능한 capacity, computational depth의 관계를 재설계한다.
 
+<br>
+
 ## 1. Attention의 네 가지 비용 축
 
 일반 GQA에서 L layers, T context, Hkv KV heads, d head dimension, b bytes:
@@ -25,6 +27,8 @@ MHA→MQA→GQA는 KV head 수를 바꾼다. MLA는 K/V를 저차원 latent와 �
 | FlashAttention | HBM IO | dense attention 산술 복잡도를 없애지 않음 |
 | KV quantization | 값당 bytes | scale, metadata, 품질 및 kernel 지원 |
 | cross-layer KV sharing | KV의 layer별 독립 저장 | 학습된 공유 구조 필요 |
+
+<br>
 
 ## 2. Linear attention과 recurrent state
 
@@ -51,6 +55,8 @@ S_t=S_{t-1}+\beta_t k_t(v_t^T-k_t^TS_{t-1})
 
 Mamba 계열은 selective state-space recurrence를 이용하며 Mamba-2는 state-space duality 관점을 제시한다. SSM, linear attention, Delta rule을 동일한 알고리즘으로 취급하지 않는다.
 
+<br>
+
 ## 3. Hybrid의 의미: 압축과 직접 조회
 
 ~~~mermaid
@@ -70,6 +76,8 @@ flowchart LR
 
 그래프는 단순 스케일링 모형이다. 실제 latency 또는 품질 곡선이 아니다.
 
+<br>
+
 ## 4. Mixture of Experts: 조건부 계산
 
 X:[T,D], E experts, 각 expert FFN intermediate F. router score는 [T,E].
@@ -84,6 +92,8 @@ g는 선택된 expert의 가중치이며 normalization 및 shared expert 정책�
 
 Sparse MoE의 선행 연구는 1991년 mixture of local experts와 2017년 sparsely-gated MoE. Switch Transformer는 top-1 routing으로 단순화했고 DeepSeekMoE는 더 세분화된 experts와 shared experts의 구성을 제안했다. 최신 모델에서 experts의 선택, balancing loss, bias update, routing locality를 독립 축으로 비교한다.
 
+<br>
+
 ## 5. Depth와 memory: parameter 수 이외의 축
 
 Residual은 x+F(x)로 계층의 직접 경로를 제공한다. 2026년 일부 모델은 여러 residual streams, 학습 가능한 depth mixing, cross-layer routing을 실험한다. 기존 residual과 새 기술을 동일한 수식으로 단정하지 않는다.
@@ -92,9 +102,13 @@ Weight sharing/looping은 동일 block을 여러 차례 적용하여 parameter �
 
 N-gram embedding/conditional memory는 token 조합을 lookup하여 표현을 추가하는 방향이다. 일반 n-gram LM의 빈도표와 달리 학습 가능한 벡터가 neural backbone에 전달될 수 있다. 대형 embedding table은 낮은 lookup FLOPs에 비해 memory capacity, random access, sharding, collision 관리가 중요하다. 실제 Qwen4/Engram 계열의 hash, table placement, gate와 학습 정책은 모델 자료를 확인한다.
 
+<br>
+
 ## 6. Autoregressive 외의 대안
 
 Masked/diffusion LM은 corruption/noising된 시퀀스를 반복적으로 복원하는 접근을 취한다. [LLaDA](https://arxiv.org/abs/2502.09992)는 대표 공개 연구다. 여러 위치를 병렬 갱신할 가능성이 있지만 반복 step, 길이 정책, 수정 가능한 token, cache 재사용과 평가 방식이 autoregressive LM과 다르다. '병렬'이 곧 낮은 E2E latency를 뜻하지 않는다.
+
+<br>
 
 ## 7. 독립 검증 방법
 

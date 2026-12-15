@@ -4,6 +4,8 @@
 
 [목차](README.md) · [다음](08-frontier.md)
 
+<br>
+
 ## Lab A. 학습 없는 계산 실험
 
 ```bash
@@ -14,6 +16,8 @@ stdlib만 사용한다. softmax, 온도, gradient, Bayes 위험, Brier, ECE, sel
 
 예상 결과: softmax([2,1,0])≈[0.6652,0.2447,0.0900], 정책 임계값 0.047619, p=0.1일 때 review. T 증가가 순위는 유지하면서 confidence를 완화하는지 확인한다.
 
+<br>
+
 ## Lab B. tokenizer/readout 비교
 
 1. 같은 상태/질문에 A/B/C를 단일 토큰으로 매핑한다.
@@ -23,6 +27,8 @@ stdlib만 사용한다. softmax, 온도, gradient, Bayes 위험, Brier, ECE, sel
 5. 첫 토큰 강제와 실제 자유 생성, 전용 head를 비교한다.
 
 반증: subset probability가 높지만 vocab 후보 질량이 매우 낮거나 옵션 순서 변화에 취약하면 단순 confidence 해석을 거부한다.
+
+<br>
 
 ## Lab C. 교정·정책 비용
 
@@ -40,11 +46,15 @@ stdlib만 사용한다. softmax, 온도, gradient, Bayes 위험, Brier, ECE, sel
 
 실험은 같은 test set, 동일 hardware, 동등한 질문과 의미, 동일 timeout/출력 정책을 기준으로 비교. 각 모델의 tokenizer로 실제 input tokens를 기록하며 동일 문자 수가 동일 토큰 수는 아니다. load generator는 open-loop와 closed-loop를 구분한다. 최소 warmup, 충분한 반복, saturation까지 측정한다.
 
+<br>
+
 ## Lab D. 데이터 품질과 공격 견고성
 
 정상/위반/모호/정보 부족 라벨을 구분한다. 정상 업무 문맥, 정책 인용, 부정문, 다국어 혼합, 장문 앞/중간/끝 위치, 의미 동등 패러프레이즈, 무관한 문장 삽입, 옵션 순서 permutation, 입력 속 지시문, 모달리티별 오류를 포함한다. 테스트 목적의 비민감 합성 문장부터 사용한다.
 
 독립된 두 annotator와 adjudication을 두고 불일치율을 기록한다. 같은 템플릿 계열을 split 경계에 섞지 않는다. 개인정보/기밀을 원문 그대로 공개 저장소에 저장하지 않는다.
+
+<br>
 
 ## Lab E. 결과 기록 템플릿
 

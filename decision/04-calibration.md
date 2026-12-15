@@ -4,6 +4,8 @@
 
 [목차](README.md) · [다음](05-ecosystem.md)
 
+<br>
+
 ## 1. 확률이 0.9라는 말의 의미
 
 충분히 큰 동일 분포 표본에서 confidence 0.9로 답한 집합의 약 90%가 맞다면 top-label calibration이 양호하다. 개별 요청이 맞는다는 보장은 아니다. 클래스별 calibration, subgroup calibration, deployment distribution은 별도 문제다.
@@ -13,6 +15,8 @@ Aleatoric uncertainty는 관측 자체의 모호성, epistemic uncertainty는 �
 ```math
 H(p)=-\sum_i p_i\log p_i
 ```
+
+<br>
 
 ## 2. 평가 지표
 
@@ -30,6 +34,8 @@ H(p)=-\sum_i p_i\log p_i
 
 ![가상의 reliability diagram](figures/reliability.svg)
 
+<br>
+
 ## 3. Temperature scaling
 
 검증 데이터에서 양수 T 하나를 최적화한다.
@@ -40,6 +46,8 @@ T^*=\arg\min_{T>0}\sum_n-\log p_{y_n}^{(n)}(T)
 ```
 
 z=[4,0]이면 T=1에서 p≈0.982, T=2에서 p≈0.881, T=4에서 p≈0.731. 양의 T는 argmax를 바꾸지 않으므로 순위 능력을 개선하지 않는다. binary Platt scaling은 slope와 intercept를 학습하며 isotonic regression은 단조 함수로 교정한다. 과적합 방지를 위해 학습/교정/정책 선택/최종 테스트를 분리한다.
+
+<br>
 
 ## 4. Risk–coverage
 
@@ -54,6 +62,8 @@ R(\tau)=\frac{\sum_n\mathbf1[c_n\ge\tau]\mathbf1[\hat y_n\ne y_n]}{\sum_n\mathbf
 ```
 
 분모가 0이면 selective risk는 정의하지 않는다. 기권율을 높이면 보통 risk가 감소하지만 단조성은 보장되지 않는다. 업무 손실을 사용하는 weighted risk도 함께 비교한다. 기권 비용이 존재하므로 accuracy 하나만 최적화하지 않는다.
+
+<br>
 
 ## 5. 보안/품질에서 필요한 통계
 

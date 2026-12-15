@@ -18,6 +18,8 @@
 
 Clef-Flash 공개 카드상 9B급 멀티모달이며, Cloudflare 발표는 backbone 고정과 low-rank adapter 및 routing head 학습을 기술한다. 모델 코드와 논문/카드를 기반으로 재현할 수 있는 부분부터 검토한다. D3와 Clef의 weights license 및 remote code 요구 여부는 실제 배포 시 별도로 확인한다.
 
+<br>
+
 ## 흐름
 
 - 2026년 가을: Jev가 structured judgment 계약을 제품화. TypeSafe는 모델의 판단과 코드의 결정을 구분하는 System One 용어를 사용한다.
@@ -27,11 +29,15 @@ Clef-Flash 공개 카드상 9B급 멀티모달이며, Cloudflare 발표는 backb
 
 vLLM 0.35 기준 /v1/systemone 및 text-only /v1/decisions 경로가 문서화되어 있다. 호환 API가 모든 모델의 모든 modality, field, joint option을 보장하지 않는다. Clef 계열 pooling과 D3 classify, Liquid d1 generate 전략 차이를 확인하고 고정 버전에서 smoke test 한다.
 
+<br>
+
 ## 벤치마크의 발전과 한계
 
 Decision Index v2.1은 문서 판단/추출, workplace 판단, tool 선택, 지식·기권, reasoning 객관식, 의미 동등 표현 안정성을 종합한다. 정확도 외 confidence 관련 점수도 활용한다. 순위는 갱신되므로 이 교재에는 고정 순위를 복제하지 않는다. [방법론](https://artificialanalysis.ai/methodology/decision-index)과 [현재 결과](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index)를 같이 읽는다.
 
 [Decision Models Are Fast but Lenient Judges (2026-12-07, preprint)](https://arxiv.org/abs/2612.12159): 비교 모델이 모두 풀 수 있었던 97개 질문에서 파생한 142개 오답에 대해 Jev의 오답 거부율 63.4%, Luna-think 93.7%를 보고한다. 객관식 선택 능력과 단독 응답 검증 능력은 동일하지 않다. 임계값을 높이면 오답뿐 아니라 정답도 거부할 수 있다. 이 수치는 특정 평가 집합의 결과이지 전체 보안 위험 탐지율이 아니다.
+
+<br>
 
 ## 확인 순서
 

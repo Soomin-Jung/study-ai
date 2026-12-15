@@ -4,6 +4,8 @@
 
 [목차](README.md) · [다음: 의사결정 이론](01-decision-theory.md)
 
+<br>
+
 ## 하나의 계보가 아니라 세 연구 흐름의 결합
 
 ```mermaid
@@ -37,11 +39,15 @@ flowchart LR
 | 2023–2024 | FrugalGPT, RouteLLM | 품질·비용에 따라 모델을 선택하는 cascade |
 | 2026 | Jev/System One, Clef, Decisions API, D3 | 구조화된 판단 계약과 이를 위한 inference path |
 
+<br>
+
 ## 새로움의 본질
 
 고정 라벨 분류기는 학습할 때 정한 라벨 집합에 강하다. 일반 LLM은 자연어로 정의한 새로운 라벨에도 대응하지만 불필요한 출력 토큰을 생성할 수 있다. 최근 모델은 후자의 유연성과 전자의 빠른 readout을 결합한다. 모든 제품이 동일한 내부 구조를 사용하는 것은 아니다.
 
 Decision Transformer(2021)는 이름이 유사하지만 별개다. 오프라인 RL의 trajectory, 목표 return, state를 조건으로 action을 예측한다. 최신 typed decision API는 주어진 상태와 질문/선택지를 평가하는 인터페이스이며 순차 최적화를 자동으로 풀지 않는다.
+
+<br>
 
 ## 원문 읽기 순서
 

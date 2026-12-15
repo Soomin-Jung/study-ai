@@ -18,6 +18,8 @@
 | Constrained execution | 확률과 행동 권한의 분리 | policy 위반 실행률 감소 |
 | Streaming / incremental state | 길고 연속적인 이벤트 | 상태 재사용이 정확도와 tail latency 유지 |
 
+<br>
+
 ## 핵심 연구 질문
 
 1. decision head의 학습이 backbone 능력을 유지하면서 판단 정확도를 개선하는가, 아니면 쉬운 분류 성능에만 특화되는가?
