@@ -36,3 +36,11 @@
 - [선형대수의 정보 변환과 행렬 분해](08-linear-maps-and-rank.md) — rank, projection, SVD, LoRA
 
 - [선형대수 입문](linear-algebra/README.md) — 스칼라, 벡터, 행렬곱, 고유값과 공간 변환
+
+<br>
+
+## 다른 교재와 시각 자료
+
+수학의 직관과 그래프를 먼저 이해한 뒤 [행렬곱·GEMM·QKV](../llm/attention/00a-matrix-gemm-to-qkv-from-zero.md), [Attention 기초](../llm/attention/00-foundations.md), [VLM](../vlm/README.md)로 이어진다. 이 영역에서는 공통 원리를 설명하고, 해당 기술의 구현은 각 정본에 연결한다.
+
+그래프는 명시된 정의역에서 이론 함수를 수치로 평가한 그림이며 실제 모델의 활성화 분포가 아니다. 축과 단위를 확인하고, 초기 교재의 그래프는 [Python 생성 코드](plot_math.py)로 재생성할 수 있다. 추가로 샘플링과 푸리에 분석, Muon을 포함한 최적화 방법, 수치 정밀도, 정보 압축은 심화 확장 주제다.
