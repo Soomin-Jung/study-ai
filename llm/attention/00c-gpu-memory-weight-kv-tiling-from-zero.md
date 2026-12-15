@@ -8,6 +8,8 @@
 > 후속: [TP, KV Shard, All-Reduce 비용(00b)](00b-tp-and-llm-inference-cost-from-first-principles.md), [1회차 발표 플로우](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/presentation-session-01-hardware-attention-kv-cache.md)  
 > 범위: Hopper 계열 GPU의 **설명용 실행 모델**, Qwen3.8-27B의 FFN/Full Attention 구성. 특정 vLLM 버전의 커널 트레이스와는 구분한다.
 
+<br>
+
 ## 먼저 가장 중요한 답
 
 1. **모델 가중치(Weight)는 많은 학습된 Tensor의 집합**이다. 그중 Q/K/V/FFN/Output Projection Weight는 보통 2차원 행렬로 표현한다. RMSNorm의 Scale처럼 벡터인 가중치도 있고, 모델/커널의 실제 저장 형식은 Packing·Quantization·Transposition 등에 따라 달라진다.
@@ -15,6 +17,8 @@
 3. 모델 Weight와 각 요청의 KV Cache는 통상 **GPU Global Memory(HBM)**에 상주하고, 작은 연산 단위를 처리할 때 L2/L1/Shared Memory/Registers를 활용한다. Cache Hit이면 HBM을 다시 읽지 않을 수도 있다.
 4. **10.498GiB KV를 한 SM에 모두 넣지 않는다.** 그것은 16개 Full Attention 층·4개 KV Head·172K Token의 **전체 논리적 저장량**이다. 개별 Kernel은 맡은 Layer/Head/Token 구간의 K/V Tile을 단계적으로 접근한다.
 5. **작게 나눠 읽는 것은 10GiB를 없애는 일이 아니다.** 전체 과거를 조회하는 Full Decode라면 최종적으로 긴 KV History를 읽는 총량이 크다. 이것이 용량 제약과 대역폭 제약을 동시에 이해해야 하는 이유다.
+
+<br>
 
 ## 1. GPU 메모리의 ‘단위’는 무엇인가?
 
@@ -62,6 +66,8 @@ CUDA Memory Space를 가장 먼저 구분하자. **Register와 Shared는 SM 근�
 - 한 Kernel의 Shared Memory 예약량은 SM 전체 최대치보다 작을 수 있고, **하나의 SM에는 여러 Thread Block이 동시 상주할 수 있어** 각 Block의 작업 공간도 제한된다.
 
 감각적으로 생각하자: **HBM은 큰 창고, L2는 여러 작업대가 공유하는 중간 보관함, Shared/Register는 한 작업자가 당장 쓰는 작은 작업대**다. 이 비유는 물리 계층 이해를 돕기 위한 것이며 캐시 동작을 완전히 기술하지 않는다.
+
+<br>
 
 ## 2. “모델 Weight는 작은 행렬 집단인가?”를 정확히 고치자
 
@@ -136,6 +142,8 @@ Wup 전체 = Weight Tensor / 연산 도중 선택한 조각 = Weight Tile.
 **128×128 BF16 Tile은 128×128×2 = 32,768 Byte = 32 KiB.** 이 값은 Tile에 들어 있는 원소의 *논리적 크기*다. 실제 Memory Load는 Thread Layout, Alignment, Coalescing, Cache Line 등으로 구현별로 달라진다.
 
 그리고 **Tensor Core가 직접 [128,128]을 한 번에 단일 명령으로 계산하는 것도 아니다.** Kernel이 큰 Tile을 더 작은 하드웨어 명령(MMA Instruction)의 조각으로 나누어 처리할 수 있다.
+
+<br>
 
 ## 3. 실제 GEMM 하나가 어떻게 타일로 계산되는가?
 
@@ -237,6 +245,8 @@ Weight Tile을 여러 Token       같은 Weight Tile을 한 Token
 이 때문에 Prefill은 연산 밀도(Arithmetic Intensity)가 커져 Compute 자원을 활용하기 쉽고, 작은 Batch Decode는 HBM에서 Weight를 공급하는 비용의 비중이 커지기 쉽다. 단, **항상 Compute/Memory Bound라고 단정하지 않는다.** Kernel Shape, GDN/Attention Backend, Context Length와 Batching이 영향을 준다.
 
 ---
+
+<br>
 
 ## 4. “10GiB KV Cache를 SM이 어떻게 읽나?”: 저장 범위부터 나누자
 
@@ -347,6 +357,8 @@ TP=8의 단순한 KV Head 분할은 Head 수 4보다 Rank 수가 많아서 불�
 
 ---
 
+<br>
+
 ## 5. Tiling, Cache, PagedAttention, TP를 한 번에 구분하기
 
 | 이름 | 분할하는 대상 | 목적 | 모델 계산 결과가 바뀌는가? |
@@ -361,6 +373,8 @@ TP=8의 단순한 KV Head 분할은 Head 수 4보다 Rank 수가 많아서 불�
 **Tiling은 하나의 GPU 내부에서도 실행하며, TP와는 다른 차원이다.** TP4 GPU 각각도 자신의 Weight Shard를 다시 Tile로 나누어 계산한다.
 
 ---
+
+<br>
 
 ## 6. 발표에서 핵심이 되는 ‘한 장의 그림’
 
@@ -403,6 +417,8 @@ HBM KV History → K/V Tile 64 Token씩(64 KiB/head)
 
 ---
 
+<br>
+
 ## 7. 교재 스스로 검증할 계산 문제
 
 1. BF16 [5120,17408] Weight 행렬 하나는 원소 몇 개, 몇 MiB인가?
@@ -417,6 +433,8 @@ HBM KV History → K/V Tile 64 Token씩(64 KiB/head)
 **정답:** 89,128,960 원소 / 170 MiB; 32 KiB; [64,17408]; K 누산 40회 및 N 출력 조각 136개; K 512 Byte/V 512 Byte; 한 번에 작업할 일부만 온칩에 보유하며 Tile별 누적; 조건마다 다름; Compute Tile·KV Allocation Block·GPU별 Feature/Head Shard.
 
 ---
+
+<br>
 
 ## 8. 출처와 검증 수준
 

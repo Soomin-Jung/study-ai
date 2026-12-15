@@ -5,6 +5,8 @@
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)
 
+<br>
+
 ## 1. 이 장의 목표
 
 이 장은 전통적인 **Full Softmax Attention(풀 소프트맥스 어텐션, 현재 query가 허용된 모든 과거 key를 직접 조회하는 attention)**을 기준점으로 삼는다.
@@ -16,6 +18,8 @@
 따라서 GQA는 KV cache와 decode bandwidth를 크게 줄일 수 있지만, 모든 과거 position을 조회하는 full attention의 본질은 유지한다.
 
 ---
+
+<br>
 
 ## 2. Scaled Dot-Product Attention 재정리
 
@@ -53,6 +57,8 @@ flowchart LR
 이 직접 주소성(addressability)이 full attention의 강점이다. 특정 UUID, 변수 정의, 문장, entity처럼 `과거의 어느 한 위치를 다시 찾는 작업`에 강하다.
 
 ---
+
+<br>
 
 ## 3. Multi-Head Attention
 
@@ -101,6 +107,8 @@ H_q=H_{kv}=H
 이다. `2`는 key와 value 두 tensor를 뜻한다.
 
 ---
+
+<br>
 
 ## 4. KV Cache
 
@@ -156,6 +164,8 @@ M_{total}\approx 2LT H_{kv}d_h b
 
 ---
 
+<br>
+
 ## 5. Decode가 memory-bandwidth problem이 되는 이유
 
 새 output token 하나를 만들 때 current query 하나는 기존 KV cache를 읽는다.
@@ -176,6 +186,8 @@ q_t K_{1:t}^\top
 가 모두 연결된다.
 
 ---
+
+<br>
 
 ## 6. Multi-Query Attention
 
@@ -239,6 +251,8 @@ MQA 논문의 목표 자체가 incremental decoding의 memory-bandwidth cost를 
 
 ---
 
+<br>
+
 ## 7. Grouped-Query Attention
 
 **Grouped-Query Attention(그룹드 쿼리 어텐션, 그룹화 질의 attention; GQA)**은 MHA와 MQA 사이를 일반화한다.
@@ -295,6 +309,8 @@ GQA 원 논문은 MQA의 inference speed와 MHA에 가까운 quality 사이의 �
 
 ---
 
+<br>
+
 ## 8. GQA가 줄이지 못하는 것
 
 GQA를 `linear attention`으로 오해하면 안 된다.
@@ -326,6 +342,8 @@ flowchart TB
 
 ---
 
+<br>
+
 ## 9. Full Attention의 prefill complexity
 
 Sequence 전체 Q/K score matrix는:
@@ -347,6 +365,8 @@ Head 수와 batch를 포함하면 상수항이 커진다.
 GQA는 K/V projection과 cache를 줄이지만 Q head 수가 유지되고 query가 모든 token position을 조회하므로 pairwise token interaction 자체는 제거하지 않는다.
 
 ---
+
+<br>
 
 ## 10. FlashAttention은 무엇을 바꾸는가
 
@@ -380,6 +400,8 @@ FlashAttention은:
 
 ---
 
+<br>
+
 ## 11. PagedAttention은 무엇을 바꾸는가
 
 **PagedAttention(페이지드 어텐션, OS의 paging에서 영감을 받은 KV cache block 관리 방식)**은 vLLM에서 제안됐다.
@@ -404,6 +426,8 @@ Logical request tokens
 이것은 attention mechanism 자체를 MHA→GQA처럼 바꾸지 않는다. 같은 모델의 KV를 더 유연하게 저장/공유하도록 하는 serving memory algorithm이다.
 
 ---
+
+<br>
 
 ## 12. Local / Sliding Window Attention
 
@@ -434,6 +458,8 @@ Mistral 7B가 GQA+SWA를 대표적으로 사용했고, Gemma 2/3 및 gpt-oss처�
 
 ---
 
+<br>
+
 ## 13. Global과 Local layer를 섞는 이유
 
 Local attention만 사용하면 멀리 떨어진 exact retrieval이 어렵다. 반대로 모든 layer가 global이면 KV와 compute가 비싸다.
@@ -452,6 +478,8 @@ Local → Local → Local → ... → Global
 
 ---
 
+<br>
+
 ## 14. Attention Sink
 
 긴 context에서 일부 attention head가 의미상 특별하지 않은 초기 token 또는 특정 position에 큰 attention mass를 할당하는 현상을 **Attention Sink(어텐션 싱크, attention 확률을 흡수하는 위치)**라고 부른다.
@@ -469,6 +497,8 @@ Local → Local → Local → ... → Global
 gpt-oss model card는 각 attention head의 softmax denominator에 learned bias를 두어 어떤 token에도 attention하지 않을 수 있는 경로를 제공한다고 공개한다.
 
 ---
+
+<br>
 
 ## 15. Full Attention의 장점과 한계
 
@@ -493,6 +523,8 @@ gpt-oss model card는 각 attention head의 softmax denominator에 learned bias�
 - **history 자체를 recurrent state로 접기** → Linear Attention, DeltaNet, KDA
 
 ---
+
+<br>
 
 ## 16. 실전 확인용 config 해석
 
@@ -519,6 +551,8 @@ gpt-oss model card는 각 attention head의 softmax denominator에 learned bias�
 단 `head_dim`, K/V value dimension, latent cache representation이 별도로 정의된 MLA 계열에서는 이 단순 공식을 그대로 적용하면 안 된다.
 
 ---
+
+<br>
 
 ## 17. 원 논문과 공식 자료
 

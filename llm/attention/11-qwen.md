@@ -5,6 +5,8 @@
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)
 
+<br>
+
 ## 1. 이 장의 목표
 
 Qwen 계열은 최근 몇 세대 사이에 attention 설계가 크게 바뀌었다. 이를 단순히 `Qwen은 GQA를 쓴다` 또는 `Qwen은 linear attention을 쓴다`로 기억하면 현재 공개 모델을 잘못 이해하게 된다.
@@ -33,6 +35,8 @@ Qwen3.5 / Qwen3.6
 
 ---
 
+<br>
+
 ## 2. 기준점: Qwen3의 Conventional Attention
 
 Qwen3의 전통적인 dense decoder 계열은 **Grouped-Query Attention(그룹드 쿼리 어텐션, 그룹화 질의 attention; GQA)**를 사용하는 conventional Transformer였다.
@@ -60,6 +64,8 @@ GQA는 KV cache의 head-axis 상수항을 줄이지만 global token interaction 
 
 ---
 
+<br>
+
 ## 3. 왜 Qwen3-Next는 구조를 바꿨는가
 
 Qwen3-Next 공식 발표는 long-context efficiency를 핵심 목표 중 하나로 두었다. 공개 설명에서 연구팀은 pure linear attention만으로는 **in-context learning과 recall**에서 full attention 대비 손실이 있을 수 있고, 반대로 every-layer full attention은 긴 context에서 비싸다는 문제를 명시한다.
@@ -84,6 +90,8 @@ flowchart LR
 - Kimi global path: Gated MLA
 
 ---
+
+<br>
 
 ## 4. Qwen Gated DeltaNet의 뿌리
 
@@ -138,6 +146,8 @@ Forget → Predict → Correct → Read
 
 ---
 
+<br>
+
 ## 5. KDA와 GDN은 무엇이 다른가
 
 둘 다 Delta Rule 기반이고 fixed recurrent state를 사용하지만 forgetting granularity가 다르다.
@@ -165,6 +175,8 @@ Qwen GDN 계열의 핵심 아이디어는 gated delta recurrence이고, KDA는 �
 `둘 다 linear attention이므로 구현이 같다`고 보면 안 된다. state tensor layout, gate parameterization, head shape, kernel도 서로 다르다.
 
 ---
+
+<br>
 
 ## 6. Qwen3-Next Full Attention은 과거 Qwen의 Full Attention과도 다르다
 
@@ -217,6 +229,8 @@ partial_rotary_factor = 0.25
 
 ---
 
+<br>
+
 ## 7. Qwen3.6-27B 실제 config 해부
 
 2026-08-18 현재 공개된 Qwen3.6-27B config는 `model_type=qwen3_5` 계열이며 64-layer hybrid backbone을 사용한다.
@@ -261,6 +275,8 @@ linear, linear, linear, full,
 이다.
 
 ---
+
+<br>
 
 ## 8. Full-Attention GQA Shape
 
@@ -310,6 +326,8 @@ BF16 K/V라고 단순 가정하면 full-attention layer의 token당 logical KV b
 
 ---
 
+<br>
+
 ## 9. Linear Attention Head Shape가 Full Attention과 다른 이유
 
 Qwen3.6 config:
@@ -339,6 +357,8 @@ GDN recurrence에서는 state가 key/value feature space를 연결하는 matrix 
 
 ---
 
+<br>
+
 ## 10. Qwen3.6의 Recurrent State는 무엇을 저장하는가
 
 Linear/GDN layer에서는 token별 full KV가 아니라 대략 다음 state를 유지한다.
@@ -362,6 +382,8 @@ M_{linear}\approx O(H\cdot d_k\cdot d_v)
 즉 Qwen3.6 전체 cache 역시 hybrid다.
 
 ---
+
+<br>
 
 ## 11. Partial RoPE와 MRoPE
 
@@ -389,6 +411,8 @@ Text sequence의 1D position만 다루는 RoPE와 달리 multimodal token은 ima
 
 ---
 
+<br>
+
 ## 12. Gated Full Attention이 왜 필요한가
 
 GDN은 history를 fixed state에 압축한다.
@@ -415,6 +439,8 @@ all cached token K/V
 
 ---
 
+<br>
+
 ## 13. Kimi와 Qwen의 3:1이 같은 이유라고 단정하면 안 된다
 
 둘 다 3:1 패턴을 사용하지만 서로 독립적인 design/training result다.
@@ -440,6 +466,8 @@ Global layer의 cache representation부터 다르다.
 
 ---
 
+<br>
+
 ## 14. Qwen3.5와 Qwen3.6
 
 Qwen3.5 공식 발표는 Qwen3-Next에서 개발한 **Gated DeltaNet + Gated Attention hybrid**를 foundation으로 삼아 native multimodality 등으로 확장했다고 설명한다.
@@ -456,6 +484,8 @@ flowchart LR
 ```
 
 ---
+
+<br>
 
 ## 15. FlashQLA: Model Architecture와 Kernel을 다시 분리하기
 
@@ -480,6 +510,8 @@ FlashQLA      = 그 recurrence를 GPU에서 빠르게 계산하는 kernel
 즉 model config가 GDN이라고 해서 실제 배포가 반드시 FlashQLA를 사용하는 것은 아니다. vLLM/SGLang/Transformers backend가 어떤 kernel을 dispatch하는지 확인해야 한다.
 
 ---
+
+<br>
 
 ## 16. Prefill과 Decode Path
 
@@ -511,6 +543,8 @@ S_t=f(S_{t-1},x_t)
 
 ---
 
+<br>
+
 ## 17. Qwen Hybrid의 전체 Long-Context 비용
 
 64 layer Qwen3.6을 개념적으로 쓰면:
@@ -539,6 +573,8 @@ Decode에서는:
 
 ---
 
+<br>
+
 ## 18. Qwen3.6 Serving에서 주의할 Cache 구조
 
 일반 GQA-only Qwen과 달리 hybrid Qwen은 두 종류 state를 함께 관리한다.
@@ -562,6 +598,8 @@ Request
 
 ---
 
+<br>
+
 ## 19. Prefix Caching
 
 Full-attention layer는 기존 방식처럼 prefix KV block을 공유할 수 있다.
@@ -583,6 +621,8 @@ Engine이 linear-attention state checkpoint를 어느 block boundary에 저장�
 
 ---
 
+<br>
+
 ## 20. Preemption / Resume
 
 일반 KV-only request를 preempt할 때는 KV blocks의 상태가 중심이다.
@@ -598,6 +638,8 @@ Hybrid Qwen에서는:
 GPU slot에서 CPU 또는 다른 storage로 state를 이동하는 비용도 request당 fixed state가 큰 경우 무시할 수 없다.
 
 ---
+
+<br>
 
 ## 21. Speculative Decoding과 MTP
 
@@ -618,6 +660,8 @@ Reject 발생 시 accepted prefix의 state로 rollback해야 한다.
 
 ---
 
+<br>
+
 ## 22. TP 관점
 
 Full attention layer에서는 conventional GQA TP intuition을 어느 정도 사용할 수 있다.
@@ -637,6 +681,8 @@ Full attention layer에서는 conventional GQA TP intuition을 어느 정도 사
 
 ---
 
+<br>
+
 ## 23. CUDA Graph 관점
 
 Hybrid recurrent model은 fixed-size state가 있어 decode graph capture에 유리해 보일 수 있지만 실제로는:
@@ -654,6 +700,8 @@ Hybrid recurrent model은 fixed-size state가 있어 decode graph capture에 유
 실제 vLLM 버전에서 해당 Qwen architecture의 cudagraph mode, piecewise capture, kernel support를 확인해야 한다.
 
 ---
+
+<br>
 
 ## 24. Qwen Hybrid를 KDA 관점에서 다시 읽기
 
@@ -679,6 +727,8 @@ KDA를 먼저 공부했다면 Qwen GDN을 다음처럼 비교하면 이해가 �
 
 ---
 
+<br>
+
 ## 25. 온라인 구조 그림
 
 Qwen3.5 hybrid architecture를 시각적으로 볼 때 아래 Google Developers engineering overview 그림이 도움이 된다.
@@ -688,6 +738,8 @@ Qwen3.5 hybrid architecture를 시각적으로 볼 때 아래 Google Developers 
 *보조 시각자료: Google Developers의 Qwen3.5 architecture overview. 세부 layer count와 tensor shape의 source of truth는 Qwen 공식 blog와 각 checkpoint의 `config.json`을 우선한다.*
 
 ---
+
+<br>
 
 ## 26. Qwen 계열을 볼 때 확인할 config 키
 
@@ -716,6 +768,8 @@ max_position_embeddings
 
 ---
 
+<br>
+
 ## 27. 핵심 정리
 
 1. 초기 Qwen3 dense 계열은 conventional GQA full-attention Transformer가 기준점이었다.
@@ -730,6 +784,8 @@ max_position_embeddings
 10. Kimi KDA와 Qwen GDN은 같은 Delta-memory 계보지만 forgetting granularity, global path, state shape가 다르다.
 
 ---
+
+<br>
 
 ## 28. 공식 자료
 

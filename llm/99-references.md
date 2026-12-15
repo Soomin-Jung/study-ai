@@ -4,6 +4,8 @@
 
 [목차](README.md) · [전체 기술 계보](00-lineage.md)
 
+<br>
+
 ## 선수 개념별 원전
 
 | 학습 단계 | 대표 원전 | 읽을 부분 |
@@ -18,6 +20,8 @@
 | Alignment | [InstructGPT](https://arxiv.org/abs/2203.02155), [DPO](https://arxiv.org/abs/2305.18290), [DeepSeek-R1](https://arxiv.org/abs/2501.12948) | objective, reward, evaluation |
 | Serving | [FlashAttention](https://arxiv.org/abs/2205.14135), [PagedAttention](https://arxiv.org/abs/2309.06180), [DistServe](https://arxiv.org/abs/2401.09670), [Speculative Decoding](https://arxiv.org/abs/2211.17192) | IO, paging, goodput, distribution preservation |
 
+<br>
+
 ## 용어의 경계
 
 - Parameter: 학습 가능한 weight. Activation: 입력에 따라 생성되는 중간 값. Cache: 재사용을 위해 저장하는 값.
@@ -28,6 +32,8 @@
 - Context window: 허용 입력/sequence 길이. Effective context: 실제 작업에서 유효하게 이용할 수 있는 길이.
 - FLOPs: 연산량. FLOP/s: 연산율. Bytes: 데이터량. Bytes/s: 대역폭.
 - TTFT: 첫 token까지 latency. ITL: token 간 latency. Goodput: 정의된 SLO 충족 처리량.
+
+<br>
 
 ## 증거 등급
 

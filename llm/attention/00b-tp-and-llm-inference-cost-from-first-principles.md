@@ -12,6 +12,8 @@
 
 **핵심 판정:** TP는 단순히 “모델 파라미터를 GPU 수로 나눈다”가 아니다. **레이어 안에서 출력 Feature 또는 입력 Feature, Attention Head를 나누고, 필요한 곳에서 결과를 다시 결합하는 실행 전략**이다. Weight, KV, 활성화, FLOP, 통신량은 **각각 다른 분할 규칙**을 갖는다.
 
+<br>
+
 ## 0. 이 문서의 지도
 
 ```text
@@ -46,6 +48,8 @@
 GB는 보통 10^9 Byte, GiB는 2^30 Byte다. **BF16 1원소 = 2 Byte**를 기본으로 계산하되, 실제 엔진은 FP8/양자화/Block Allocation/Workspace와 별도 상태를 가질 수 있다.
 
 ---
+
+<br>
 
 ## 1. 원점: 행렬의 한 칸은 어떻게 계산되는가?
 
@@ -120,6 +124,8 @@ A:[M,K], B:[K,N], C:[M,N]
 - Softmax, SiLU, RMSNorm, Residual, RoPE, 메모리 이동은 전체가 GEMM이라는 뜻이 아니다.
 
 ---
+
+<br>
 
 ## 2. TP=1에서 LLM Layer는 무엇을 계산할까?
 
@@ -205,6 +211,8 @@ g(i)는 Query Head i가 매핑되는 KV Head 번호다. **KV Head 감소 = KV Pr
 
 ---
 
+<br>
+
 ## 3. FFN을 반드시 별도의 거대 GEMM으로 세어야 한다
 
 Qwen의 Dense SwiGLU FFN, d=5120, m=17408을 간소화해 쓰자.
@@ -238,6 +246,8 @@ F_{\mathrm{FFN,64layers}}=64\cdot6\cdot170000\cdot5120\cdot17408
 전체 연산은 FFN뿐 아니라 QKV/Output Projection, GDN QKV와 상태 연산, Full Attention의 QK/AV, Norm, Gate, LM Head 등으로 구성된다.
 
 ---
+
+<br>
 
 ## 4. KV Cache의 물리적 이유 — 무엇을 저장하고 무엇을 다시 읽는가?
 
@@ -279,6 +289,8 @@ Qwen의 GQA 4KV, dh=256, BF16=2 Byte이면:
 
 ---
 
+<br>
+
 ## 5. Prefill과 Decode를 GEMM·Attention·Byte로 구분하자
 
 | 지점 | Prefill | Decode (batch가 작을 때) |
@@ -305,6 +317,8 @@ GDN State Core·Conv, LM Head, Softmax, RMSNorm 등은 **계산 범위 밖**이�
 **핵심:** FFN은 T에 비례해 증가하지만 **64개 층 모두**에서 크고, Full Attention QK/AV는 인덱스별 허용 Token 쌍 때문에 O(T²)로 증가한다. “Prefill의 Compute는 Attention만”이라는 주장은 틀리다.
 
 ---
+
+<br>
 
 ## 6. TP=1 → TP=N: 왜 Feature를 분할한다고 하는가?
 
@@ -397,6 +411,8 @@ Z_1=[27,32]\begin{bmatrix}1&1\\2&1\end{bmatrix}=[91,59]
 
 ---
 
+<br>
+
 ## 7. TP에서 Attention은 QKV까지 나눈다
 
 ### 7.1 Full Attention에서 Head 기준 분할
@@ -449,6 +465,8 @@ TP8에서는 Q=24가 8로 나뉘지만 KV=4는 8로 나눌 수 없다. vLLM의 Q
 
 ---
 
+<br>
+
 ## 8. KV Cache는 TP에서 어떻게 나뉘는가?
 
 ### 8.1 각 GPU가 갖는 것은 Context 일부가 아니라 담당 Head의 모든 Context
@@ -483,6 +501,8 @@ GPU0이 Token 1..T/4, GPU1이 다음 구간을 맡는 것은 일반 TP의 기본
 참고: TP를 키워서 전체 Weight가 반으로 줄어드는 이상적인 상황에서도 **KV Head 복제 때문에 KV가 같은 비율로 줄지 않을 수 있다**. 반대로 Prefix Shared Blocks가 있으면 요청별 KV 논리값 합과 실제 물리 할당량이 다를 수 있다.
 
 ---
+
+<br>
 
 ## 9. All-Reduce는 언제, 얼마나 통신하는가?
 
@@ -544,6 +564,8 @@ Decode의 [8,5120] 메시지는 크기가 작아도 64개 층에서 반복되는
 
 ---
 
+<br>
+
 ## 10. H200 스펙으로 계산의 경계를 해석하기
 
 | Hardware Constraint | H200 SXM 공식 사양·범위 | 배포 해석 |
@@ -592,6 +614,8 @@ I_{\mathrm{ideal}}=\frac{2Ndm}{b(Nd+dm+Nm)}
 
 ---
 
+<br>
+
 ## 11. 분산 구조의 기본 검증 절차
 
 다음 절차는 실제 운영 환경에서 확인할 수 있는 **검증 계획**이다. 여기서 계산한 것은 이론치이며 실제 Benchmark를 수행하지 않았다.
@@ -620,11 +644,15 @@ I_{\mathrm{ideal}}=\frac{2Ndm}{b(Nd+dm+Nm)}
 
 ---
 
+<br>
+
 ## 12. 발표에 적용하는 순서와 후속 학습
 
 이 내용의 **발표용 1회차**는 [슬라이드·발표자 흐름](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/presentation-session-01-hardware-attention-kv-cache.md)에서 별도로 관리한다. 이번 발표는 “**연산량·데이터 이동량이 왜 나오는가, TP가 그 둘을 어떻게 교환하는가**”까지 완결한다.
 
 **후속 주제:** Gated DeltaNet의 recurrence / state update / Conv State / Chunked Scan, P/D Disaggregation, FlashAttention/PagedAttention/CUDA Graph 및 CP 상세는 **이번 회차의 필수 범위에서 제외**한다. 도입의 Qwen 전체 64층 구조는 소개하되, 계산의 일관성을 위해 **Full Attention + 모든 Dense FFN + 명시된 일부 GDN Projection**만 정량화하고 생략 범위를 표기한다.
+
+<br>
 
 ## 참고·근거
 

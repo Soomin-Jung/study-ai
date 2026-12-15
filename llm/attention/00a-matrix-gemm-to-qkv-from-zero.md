@@ -8,6 +8,8 @@
 > **이 문서의 위치:** [Attention 학습 지도](README.md) → 이 기초 실습 → [Full Attention 심화](01-full-attention.md) → [서빙 종합 노트](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/LLM-serving-hardware-attention-master-notes.md)  
 > **범위:** CUDA 커널 프로그래밍이 아닌 **숫자 하나가 어디에서 어떻게 계산되는지** 이해하는 것
 
+<br>
+
 ## 먼저 알아야 할 결론
 
 1. **행렬곱은 '왼쪽 행(row)'과 '오른쪽 열(column)'의 내적을 출력 칸마다 반복**하는 연산이다.
@@ -19,6 +21,8 @@
 7. **KV Cache**는 미래 token이 추가되어도 변하지 않는 과거 causal prefix의 K/V를 재사용하기 위한 저장소다. 재계산은 줄지만 HBM 용량과 읽기 비용을 소비한다.
 
 ---
+
+<br>
 
 ## 0. 학습 지도: 어디에서 무엇이 이어지는가?
 
@@ -42,6 +46,8 @@ flowchart TD
 
 # 1. 0차원부터: 스칼라, 벡터, 행렬, 텐서
 
+<br>
+
 ## 1.1 Scalar — 숫자 하나
 
 ```math
@@ -49,6 +55,8 @@ a=3
 ```
 
 숫자 하나는 축(axis)이 없다. 예를 들어 attention의 정규화 계수, 게이트 값, 확률 하나는 scalar로 생각할 수 있다.
+
+<br>
 
 ## 1.2 Vector — 한 축으로 나열된 숫자들
 
@@ -66,6 +74,8 @@ x^\top=\begin{bmatrix}2\\5\\-1\end{bmatrix}
 ```
 
 여기서 $\top$은 **transpose(전치)**로 행과 열을 바꾼다는 뜻이다. 숫자 자체는 변하지 않는다.
+
+<br>
 
 ## 1.3 Matrix — 행과 열이 있는 숫자 표
 
@@ -94,6 +104,8 @@ A=\begin{bmatrix}
               shape = [2,3]
 ```
 
+<br>
+
 ## 1.4 Tensor — 축이 더 많은 배열
 
 Vector와 Matrix도 넓은 의미에서 Tensor이다. 딥러닝에서 Tensor는 보통 다차원 숫자 배열을 말한다.
@@ -111,6 +123,8 @@ Vector와 Matrix도 넓은 의미에서 Tensor이다. 딥러닝에서 Tensor는 
 ---
 
 # 2. 행렬곱을 손으로 계산해 보자 — 이 장이 제일 중요하다
+
+<br>
 
 ## 2.1 왜 두 행렬의 안쪽 차원이 같아야 하는가?
 
@@ -145,6 +159,8 @@ C_{i,j}=\sum_{k=1}^{K} A_{i,k}B_{k,j}
 - `j`: 출력의 **몇 번째 열인가?**
 - `k`: 하나의 출력 값을 만들기 위해 순회하는 **공통 축**.
 - $\sum$: 해당 항들을 모두 더하라는 기호.
+
+<br>
 
 ## 2.2 진짜 숫자로: 2×3 행렬 곱하기 3×2 행렬
 
@@ -224,6 +240,8 @@ C_{2,2}=4(8)+5(10)+6(12)=32+50+72=154
 - **왼쪽 행 수 2개 × 오른쪽 열 수 2개 = 출력 칸 4개.**
 - 4칸 각각에서 공통 축의 3개 항을 곱하고 더했다.
 
+<br>
+
 ## 2.3 계산할 수 없는 행렬곱
 
 `[2,3] × [2,2]`는 일반적인 행렬곱으로 **정의되지 않는다**. 안쪽의 3과 2가 다르기 때문이다.
@@ -233,6 +251,8 @@ C_{2,2}=4(8)+5(10)+6(12)=32+50+72=154
 `[4,5120] × [5120,6144] = [4,6144]`도 가능하다.
 
 **이 판정만 할 수 있어도 Q/K/V Projection의 shape을 읽을 준비가 된 것이다.**
+
+<br>
 
 ## 2.4 행렬곱 ≠ 원소별 곱
 
@@ -259,6 +279,8 @@ C_{2,2}=4(8)+5(10)+6(12)=32+50+72=154
 
 기호 $\odot$가 있으면 elementwise를 의도한다. 행렬을 붙여 쓴 `AB`는 보통 행렬곱을 의미한다. 원소별 곱은 FFN의 gate 및 attention output gate를 설명할 때 다시 등장한다.
 
+<br>
+
 ## 2.5 순서를 바꾸면 결과도 바뀐다
 
 일반적으로 $AB\ne BA$다. **행렬곱은 교환법칙이 성립하지 않는다**.
@@ -274,6 +296,8 @@ shape부터 달라진다.
 
 # 3. 내적, 전치, 외적 — Attention에서 다시 만나는 연산
 
+<br>
+
 ## 3.1 내적(Dot Product) = 행 × 열
 
 ```math
@@ -288,6 +312,8 @@ ab=2(4)+3(5)=23
 
 결과 `[1,1]` = **스칼라 한 개**다. Attention의 **Q와 K가 얼마나 부합하는가를 나타내는 점수**를 만드는 가장 작은 연산이다.
 
+<br>
+
 ## 3.2 전치(Transpose) = 행↔열
 
 ```math
@@ -301,6 +327,8 @@ K^\top=\begin{bmatrix}1&3&5\\2&4&6\end{bmatrix}
 ```
 
 `Q=[2,2]`와 `K=[3,2]`는 곧바로 `QK`를 계산할 수 없지만, $QK^\top$는 `[2,2]×[2,3]=[2,3]`이므로 가능하다. **왜 Attention 수식에서 K에 전치가 붙는가**의 첫 번째 답이다.
+
+<br>
 
 ## 3.3 외적(Outer Product) = 열 × 행
 
@@ -325,6 +353,8 @@ uv^\top=
 ---
 
 # 4. GEMM과 Tensor Core: 지금까지의 계산을 GPU에 올리면?
+
+<br>
 
 ## 4.1 GEMM이란?
 
@@ -399,6 +429,8 @@ acc = FMA(a3, b3, acc)
 
 원전: [NVIDIA cuBLAS GEMM 정의](https://docs.nvidia.com/cuda/cublas/index.html), [NVIDIA FMA 부동소수점 가이드](https://docs.nvidia.com/cuda/floating-point/index.html).
 
+<br>
+
 ## 4.2 행렬곱 연산량은 얼마인가?
 
 `A:[M,K]`, `B:[K,N]`라면 출력 칸이 `MN`개이며 각 칸에 **K번 곱셈 + (K-1)번 덧셈**이 들어간다.
@@ -426,6 +458,8 @@ acc = FMA(a3, b3, acc)
 
 FMA(Fused Multiply-Add) 한 번을 **2 FLOP**으로 세는 관례와 연결된다. **FLOP은 작업량, FLOPS는 초당 처리량**이다.
 
+<br>
+
 ## 4.3 CUDA Core / Tensor Core를 구분하자
 
 | 구분 | 주로 설명할 역할 | 주의할 점 |
@@ -435,6 +469,8 @@ FMA(Fused Multiply-Add) 한 번을 **2 FLOP**으로 세는 관례와 연결된�
 | 그 밖의 실행 자원 | SFU, load/store, reduction 관련 경로 | Softmax 전체가 Tensor Core 행렬곱은 아님 |
 
 **정확한 표현:** "LLM의 주요 선형층은 Tensor Core를 활용하기 좋은 행렬 연산이지만, 전체 추론 시간과 모든 kernel이 Tensor Core 계산으로만 이루어지지는 않는다."
+
+<br>
 
 ## 4.4 왜 Prefill은 큰 GEMM이 되기 쉬운가?
 
@@ -453,6 +489,8 @@ FMA(Fused Multiply-Add) 한 번을 **2 FLOP**으로 세는 관례와 연결된�
 
 # 5. LLM의 Projection: 토큰의 숫자를 다른 숫자로 바꾸는 과정
 
+<br>
+
 ## 5.1 Token은 어떻게 숫자 행이 되는가?
 
 예를 들어 텍스트 `"안녕 세계"`를 tokenizer가 2개 token ID로 나눴다고 **가정**하자. 실제 토큰 분할과는 무관한 설명 예제다.
@@ -467,6 +505,8 @@ X = [ [1,0,2,-1],
 ```
 
 여기서 token ID는 정수 하나지만 embedding은 **학습된 길이 4의 벡터**라는 점이 중요하다. 실제 Qwen은 길이 4가 아니라 `hidden_size=5120`이다.
+
+<br>
 
 ## 5.2 실제 숫자로 작은 Projection
 
@@ -525,6 +565,8 @@ Y_{2,2}=0(0)+1(1)+1(3)+2(-1)=2
 - 출력 차원은 2이며, 차원을 줄이는 경우만 Projection이라 부르는 것은 아니다. **5120→6144처럼 늘어날 수도 있다.**
 - 선형층은 보통 `Y=XW+b` 형태일 수 있지만, 여기서는 bias를 생략했다. 실제 Qwen config의 `attention_bias=false`와도 구분해 이해한다.
 
+<br>
+
 ## 5.3 행벡터 관례와 열벡터 관례를 혼동하지 말자
 
 이 문서에서는 **각 token을 한 행으로 놓는 `Y=XW` 관례**를 쓴다. 다른 교재에서는 한 token을 열벡터로 두고 `y=Wx`로 쓰기도 한다.
@@ -537,6 +579,8 @@ Y_{2,2}=0(0)+1(1)+1(3)+2(-1)=2
 라이브러리의 실제 Weight 저장 배열 shape과 교재의 수학적 행렬 방향도 다를 수 있으니 **수학적 논리 shape과 파라미터 저장 layout을 동일시하지 않는다.**
 
 ---
+
+<br>
 
 ## 5.4 Projection은 '정보를 버린다'가 아니라 '표현 축을 학습한 방식으로 바꾼다'
 
@@ -568,6 +612,7 @@ y=xW=\begin{bmatrix}2+3&2-3\end{bmatrix}
 
 # 6. Self-Attention은 '같은 입력을 세 가지 역할로 변환'하는 것부터 시작
 
+<br>
 
 ## 6.1 Q/K/V는 어디서 생기나?
 
@@ -662,6 +707,8 @@ flowchart TD
 
 이 예제에서 만들어진 **바로 그 Q/K/V**를 7장에서 그대로 사용해 Score→Mask→Softmax→Value 혼합을 끝까지 계산한다.
 
+<br>
+
 ## 6.2 아직 head를 무시한, 한 head의 모양
 
 예를 들어 sequence 길이 `T=3`, feature 차원 `D=2`라고 가정한다.
@@ -690,6 +737,8 @@ Query  Q1  │s1,1 │s1,2 │s1,3 │
 ```
 
 곱해 만든 숫자들은 **유사도/적합도에 관한 학습된 점수**다. 반드시 코사인 유사도 또는 사람에게 보이는 의미상 유사도와 같지는 않다.
+
+<br>
 
 ## 6.3 일반적인 Scaled Dot-Product Attention 공식
 
@@ -726,6 +775,7 @@ flowchart LR
 
 ---
 
+<br>
 
 ## 6.4 가중합(Weighted Sum): 값이 아닌 '비중'을 곱하고 더한다
 
@@ -753,6 +803,8 @@ o=0.25v_1+0.75v_2=[2.5,15]
 
 따라서 '가중합'은 '가장 비중이 큰 token 하나만 선택'과 다르다.
 
+<br>
+
 ## 6.5 왜 sqrt(d_k)로 나눌까? d_k가 정확히 무엇인가?
 
 d_k는 **한 Query/Key Head 벡터에 들어 있는 feature 숫자의 개수**다. 전체 모델 hidden size나 입력 token 수가 아니다. 예를 들어 head_dim=64면 sqrt(d_k)=8, head_dim=256이면 16이다.
@@ -779,6 +831,8 @@ s=q\cdot k=q_1k_1+\cdots+q_{d_k}k_{d_k}
 이 scaling은 **훈련 때 정의된 수식**이며 추론에도 동일하게 적용한다. 모델마다 추가적인 normalization이나 scale 조정은 가능하다.
 
 근거: [Attention Is All You Need, 2017](https://arxiv.org/abs/1706.03762), §3.2.1.
+
+<br>
 
 ## 6.6 exp가 갑자기 등장하는 이유 — Softmax를 만들어야 해서
 
@@ -820,6 +874,8 @@ exp(x)는 유한한 실수 x에 대해 항상 양수이며, x가 크면 결과�
 
 이것은 비율을 바꾸지 않는다(분자/분모에 같은 e^-m이 곱해져 상쇄). 구현에서는 fused/online softmax로 계산해 전체 Score 행렬을 HBM에 저장하지 않을 수도 있다.
 
+<br>
+
 ## 6.7 행렬곱이 아닌 연산은 CUDA Core? Tensor Core? CPU?
 
 **CUDA는 GPU에서 프로그램을 실행시키는 프로그래밍 모델/생태계**이지, Tensor Core와 대립하는 별도 연산장치 이름이 아니다. 일반 CUDA 커널이 같은 SM 안의 여러 하드웨어 자원을 사용한다.
@@ -839,6 +895,8 @@ exp(x)는 유한한 실수 x에 대해 항상 양수이며, x가 크면 결과�
 출처: [CUDA Programming Guide — 메모리/SM 구조](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html), [NVIDIA FlashAttention 튜닝](https://developer.nvidia.com/blog/tuning-flash-attention-for-peak-performance-in-nvidia-cuda-tile/).
 
 # 7. Attention 전체를 손으로 계산하기 — Token 2개, Feature 2개
+
+<br>
 
 ## 7.1 6장에서 직접 만든 Q/K/V를 그대로 가져오자
 
@@ -861,6 +919,8 @@ V=
 - **K의 첫 행 k₁=[1,1]:** 첫 token이 제공하는 Key.
 - **V의 첫 행 v₁=[10,0]:** 첫 token이 실제 전달할 Value.
 - **Q의 둘째 행 q₂=[0,1]:** 둘째 token이 첫째/둘째 token의 정보를 조회할 때 쓰는 Query.
+
+<br>
 
 ## 7.2 첫 번째 곱: QKᵀ — V가 아니라 '점수'를 만든다
 
@@ -888,6 +948,8 @@ S=QK^\top=
 
 S의 행은 **질의하는 Query 위치**, 열은 **조회 대상 Key 위치**를 나타낸다. 아직 V는 계산에 참여하지 않았다. S에 저장된 것은 정보 내용이 아니라 **어떤 위치를 참조할지 판단하는 점수**다.
 
+<br>
+
 ## 7.3 왜 sqrt(d_k)로 나누나?
 
 d_k=2이므로 sqrt(2)≈1.4142로 나눈다. 차원이 커질 때 dot product 점수의 크기가 과도하게 커져 softmax가 포화되기 쉬운 현상을 완화하려는 scaling이다.
@@ -899,6 +961,8 @@ d_k=2이므로 sqrt(2)≈1.4142로 나눈다. 차원이 커질 때 dot product �
 0.7071&0.7071
 \end{bmatrix}
 ```
+
+<br>
 
 ## 7.4 Causal Mask를 적용하는 이유
 
@@ -919,6 +983,8 @@ Z=\frac{S}{\sqrt{2}}+M=
 
 Mask의 -∞는 이후 Softmax에서 해당 위치의 가중치가 0이 되도록 하는 수학적 표기다. 구현에서는 masking과 Softmax가 별도 메모리 행렬로 저장되지 않을 수도 있다.
 
+<br>
+
 ## 7.5 Softmax: 점수를 '섞는 비율'로 만들기
 
 각 Query 행에서 다음을 계산한다.
@@ -936,6 +1002,8 @@ P=\mathrm{softmax}(Z)=
 ```
 
 P에서 **둘째 행 첫 칸 0.5**의 뜻은 “둘째 token이 첫째 token의 Value에 50%의 가중치를 준다”는 것이다. 첫째/둘째 **토큰 중 하나만 고르는 작업이 아니다**. 여기의 Softmax는 최종 vocabulary token sampling과도 다르다.
+
+<br>
 
 ## 7.6 두 번째 곱: O=PV — 이미 만들어진 V를 섞기
 
@@ -989,6 +1057,8 @@ X [2,2] ──×W_Q──→ Q [2,2] ──┐
 
 지금까지 한 Sequence의 길이를 `T`라고 하자.
 
+<br>
+
 ## 8.1 Prefill: 여러 Query를 한 번에 계산
 
 한 head의 전형적인 shape은:
@@ -1008,6 +1078,8 @@ PV:\ [T,T][T,d_v]=[T,d_v]
 Query가 여러 개이므로 **큰 MatMul/GEMM 형태**가 될 수 있다. 여러 token의 Projection 역시 $X:[T,d_{model}]$와 `W`의 큰 행렬곱이다.
 
 **주의:** 수학적으로 $T\times T$ score matrix가 존재한다고 해서 이를 실제 HBM에 통째로 만들어야 하는 것은 아니다. FlashAttention 같은 kernel은 타일 단위로 처리한다. 또한 causal mask가 적용된다.
+
+<br>
 
 ## 8.2 Decode: 신규 Query 하나로 과거 K/V를 조회
 
@@ -1036,6 +1108,8 @@ pV_{\mathrm{cache}}:
 
 ---
 
+<br>
+
 ## 8.3 Prefill의 '전체 입력 행렬'은 정확히 무엇을 뜻할까?
 
 텍스트를 바로 GPU의 W에 넣는 것이 아니다. 먼저 Tokenizer가 token ID를 만들고, Embedding이 각 ID를 숫자 벡터로 매핑한다. 이후 layer 입력 hidden state는 [T,D] 형태다.
@@ -1056,6 +1130,8 @@ pV_{\mathrm{cache}}:
 - **첫 출력 토큰:** Prefill이 모든 prompt 위치를 처리한 **마지막 위치의 최종 hidden state**에서 다음 token logits를 계산하고 첫 token을 선택할 수 있다. 첫 token을 출력하려고 반드시 별도의 Decode forward를 한 번 실행해야 하는 것은 아니다.
 
 **왜 큰 GEMM인가?** 각 Layer의 X:[T,D]에 W:[D,F]를 곱하면, 같은 W를 T개 token 행에 재사용하면서 [T,F] 출력 행을 계산한다. 큰 T는 **weight를 한 번 가져왔을 때 할 수 있는 산술 작업의 양**을 늘린다. 따라서 연산기에 비해 메모리 읽기가 상대적으로 덜 두드러져 Compute-bound가 되기 쉽다.
+
+<br>
 
 ## 8.4 Decode에서는 W를 '더 많이 읽는다'고 표현해도 될까?
 
@@ -1123,6 +1199,8 @@ Prefill/Decode 모두 **동일한 모델 가중치 전체 구조**를 사용한�
 
 출처: [vLLM: Anatomy of a High-Throughput LLM Inference System](https://vllm-project.github.io/2025/09/05/anatomy-of-vllm.html), [NVIDIA GPU Memory Programming Model](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html).
 
+<br>
+
 ## 8.5 Attention과 FFN 중 누가 '다음 토큰 Logits'를 만들까?
 
 **둘 다 직접 마지막 vocabulary Logits를 출력하는 모듈은 아니다.** 두 모듈은 **최종 예측에 필요한 hidden state를 계속 변환하는 구성 요소**다.
@@ -1152,6 +1230,8 @@ token IDs
 이 교재의 Qwen3.8-27B처럼 **Gated DeltaNet + Full Attention의 Hybrid Layer**에도 논리적인 최종 출력 경로는 동일하다. 모든 Layer가 Full Attention이라는 뜻은 아니다.
 
 출처: [Hugging Face CausalLM Output 정의](https://github.com/huggingface/transformers/blob/main/src/transformers/modeling_outputs.py).
+
+<br>
 
 ## 8.6 확인용 문장 — 맞는 말인지 판정하기
 
@@ -1183,6 +1263,8 @@ token IDs
 
 **'head 하나에서 어떤 K/V를 사용할지'**를 정해야 MHA/MQA/GQA가 결정된다.
 
+<br>
+
 ## 9.1 Head란?
 
 여러 feature 공간에서 서로 다른 query–key 관계를 계산하도록 `Q/K/V`를 **여러 개의 작은 집합(head)**으로 나눈 것이다. Head 수는 token 수가 아니라 **병렬로 학습된 표현의 묶음 개수**다.
@@ -1190,6 +1272,8 @@ token IDs
 예를 들어 `H_q=4`, `d_h=2`라면 각 token은 논리적으로 Query head 4개, head당 feature 2개를 가진다. Query projection 출력 폭은 $4\times2=8$이다.
 
 Head별 `Q_i`는 서로 다른 값이며, 학습된 기능을 '문법 전담', '검색 전담'처럼 고정적으로 단정할 수는 없다.
+
+<br>
 
 ## 9.2 MHA: Query마다 별도의 KV Head
 
@@ -1214,6 +1298,8 @@ O_i=\mathrm{Attn}(Q_i,K_i,V_i)
 Y=\mathrm{Concat}(O_0,\ldots,O_{H_q-1})W_O
 ```
 
+<br>
+
 ## 9.3 MQA: Query는 여러 개지만 KV는 한 벌
 
 ```text
@@ -1228,6 +1314,8 @@ O_i=\mathrm{Attn}(Q_i,K_0,V_0)
 ```
 
 **모든 Query head의 출력이 동일해지는 것은 아니다.** `Q_i`가 다르기 때문에 같은 K/V를 참조해도 점수와 가중합이 다르다.
+
+<br>
 
 ## 9.4 GQA: Query 여러 개가 그룹별로 KV 공유
 
@@ -1268,6 +1356,8 @@ g(i)=\left\lfloor\frac{i}{H_q/H_{kv}}\right\rfloor
 위 shape은 설명을 위한 `[Token,Head,Feature]` 표기다. 구현에서는 `[B,H,T,D]`처럼 재배열될 수 있다.
 
 **모든 경우 각 Query head의 `[T,d_h]×[d_h,T]` Attention 계산이라는 뼈대는 유지된다.** MQA/GQA는 KV 저장과 읽기에서 중요한 절약이 생기지만 Query head별 점수/출력 계산이 공짜로 없어지는 것은 아니다.
+
+<br>
 
 ## 9.5 왜 GQA가 KV Cache를 절약하는가?
 
@@ -1322,6 +1412,8 @@ Causal decoder에서 위치 `t`까지의 표현은 미래 `t+1`을 보지 못한
 
 # 11. 실제 Qwen3.8-27B의 숫자를 대입하자
 
+<br>
+
 ## 11.1 무엇이 공식 config이고 무엇이 설명용 가정인가?
 
 다음 값은 [Qwen/Qwen3.8-27B 공식 config.json](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)의 **text_config**에서 가져온다. 이 모델의 상위 `architectures`는 `Qwen3_5ForConditionalGeneration`이며 Vision Encoder와 MTP 관련 설정도 포함하지만, 여기서는 **기본 텍스트 언어 추론 경로**를 다룬다.
@@ -1351,6 +1443,8 @@ Causal decoder에서 위치 `t`까지의 표현은 미래 `t+1`을 보지 못한
 
 > **수치 분류:** config 값은 공식 설정. 아래에서 연산한 projection width와 KV byte는 **설정에서 수학적으로 유도한 값**. `170K+2K` workload와 BF16 KV 저장 가정은 **설명용 시나리오**다. 실제 vLLM allocator/TP 분할/Graph/Workspace 메모리는 별개다.
 
+<br>
+
 ## 11.2 실제 Q Projection: 5120 → 6144
 
 Full Attention 층의 Query head는 24개, 각 head가 256차원이므로:
@@ -1378,6 +1472,8 @@ Q:\ [M,24,256]
 
 **24개 Head가 있다는 것은 24개 token이 있다는 뜻이 아니다.** 동일한 token 각각이 24개 Query 표현을 갖는다.
 
+<br>
+
 ## 11.3 실제 K/V Projection: 5120 → 1024
 
 KV head 수는 4개이며 head당 256차원:
@@ -1404,6 +1500,8 @@ Q head 18~23  ──→ KV head 3
 ```
 
 **구현 주의:** 위 `W_Q`, `W_K`, `W_V` shape은 행벡터 곱셈을 위한 **논리적 Projection shape**다. 실제 weight 저장 방향, QK norm, RoPE, output gate, fusion, kernel layout은 구현에 따라 더 복잡하다. Output Projection도 포함해 총 연산량을 계산해야 한다.
+
+<br>
 
 ## 11.4 Prefill 예시: 입력 4 token이라면?
 
@@ -1437,6 +1535,8 @@ Output Projection:
 
 이 셋을 모두 'GEMM'이라고 뭉뚱그리기보다는 **모두 행렬곱 형태이지만 목적·shape·성능 특성이 다르다**고 이해하는 것이 정확하다.
 
+<br>
+
 ## 11.5 FFN도 왜 큰 행렬곱인가?
 
 공식 `intermediate_size=17408`이며, gated MLP의 개념적 흐름은 다음과 같다.
@@ -1469,6 +1569,8 @@ Y:               [M, 5120]
 ```
 
 이는 **세 가지 주요 행렬곱의 이론적 연산량만 센 근삿값**이다. SiLU, elementwise gate, normalization, attention, 메모리 이동 등을 더해야 실제 모델 실행 비용이 된다.
+
+<br>
 
 ## 11.6 Qwen GQA KV Cache 크기를 직접 계산하자
 
@@ -1516,6 +1618,8 @@ byte 변환:
 | MQA | 1 | 16 KiB | 2.625 GiB |
 
 여기서 **GQA의 KV 저장량이 MHA 대비 1/6**이라는 사실을 확인할 수 있다. 그러나 Attention score 계산의 Query head 24개가 사라지는 것은 아니다.
+
+<br>
 
 ## 11.7 Recurrent State는 어디로 갔나?
 

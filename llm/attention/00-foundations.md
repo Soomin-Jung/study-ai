@@ -5,6 +5,8 @@
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)
 
+<br>
+
 ## 1. 이 장의 목표
 
 Attention을 이해할 때 가장 큰 장애물은 수식 자체보다 **수식의 각 객체가 실제 모델에서 무엇인지** 연결되지 않는 것이다. 이 장은 필요한 선형대수와 Transformer block만 정리한다.
@@ -14,6 +16,8 @@ Attention을 이해할 때 가장 큰 장애물은 수식 자체보다 **수식�
 > 한 token의 hidden vector를 Q/K/V 공간으로 projection하고, query-key 내적으로 과거 token의 value를 가중합한 뒤 residual stream으로 되돌린다.
 
 ---
+
+<br>
 
 ## 2. Scalar, Vector, Matrix, Tensor
 
@@ -95,6 +99,8 @@ Q \in \mathbb{R}^{B\times H_q\times T\times d_h}
 
 ---
 
+<br>
+
 ## 3. 내적, 외적, 전치, rank
 
 ### 3.1 Transpose
@@ -145,6 +151,8 @@ Low-rank attention이나 LoRA의 `rank`도 결국 큰 matrix의 변화/표현을
 
 ---
 
+<br>
+
 ## 4. Norm과 normalization
 
 ### 4.1 L2 Norm
@@ -189,6 +197,8 @@ DeltaNet/KDA에서 key를 L2-normalize하면 $kk^\top$이 key 방향 projector�
 
 ---
 
+<br>
+
 ## 5. Softmax와 확률적 가중합
 
 **Softmax(소프트맥스, 여러 score를 합이 1인 양수 가중치로 변환하는 함수)**는:
@@ -217,6 +227,8 @@ Attention에서 중요한 성질은 다음과 같다.
 4. causal mask를 적용하면 미래 위치는 softmax에 참여하지 않는다.
 
 ---
+
+<br>
 
 ## 6. Transformer가 처리하는 정보의 세 축
 
@@ -249,6 +261,8 @@ Attention에서 중요한 성질은 다음과 같다.
 이 세 축을 섞어 생각하면 `attention`, `MoE`, `residual`이 모두 비슷한 종류의 feature mixing처럼 보여 모델 구조를 이해하기 어려워진다.
 
 ---
+
+<br>
 
 ## 7. Decoder-only Transformer block
 
@@ -286,6 +300,8 @@ Attention은 **다른 token에서 정보를 가져오고**, FFN/MoE는 **그 정
 
 ---
 
+<br>
+
 ## 8. Token embedding과 residual stream
 
 문자열은 tokenizer를 거쳐 integer token ID가 되고, embedding table에서 vector를 찾는다.
@@ -300,6 +316,8 @@ x_t^{(0)} = E[\mathrm{token\_id}_t]
 각 layer는 이 representation에 새로운 정보를 누적한다. 그래서 residual stream을 단순한 `현재 token embedding`이 아니라 **현재까지 모델이 이 token에 대해 구성한 작업 공간**이라고 보는 편이 정확하다.
 
 ---
+
+<br>
 
 ## 9. Query, Key, Value는 왜 세 개로 나누는가
 
@@ -326,6 +344,8 @@ v_t=W_Vx_t
 이 해석은 직관일 뿐 head가 사람이 읽을 수 있는 하나의 고정 역할만 수행한다는 뜻은 아니다.
 
 ---
+
+<br>
 
 ## 10. Scaled Dot-Product Attention
 
@@ -375,6 +395,8 @@ softmax에서 $-\infty$ 위치는 weight 0이 된다.
 
 ---
 
+<br>
+
 ## 11. Self-Attention과 Cross-Attention
 
 ### 11.1 Self-Attention
@@ -396,6 +418,8 @@ Q=W_QX_{text},\qquad K,V=W_{K/V}X_{image}
 이는 text decoder가 vision encoder representation을 조회하는 전통적인 multimodal 구조에서 쓰일 수 있다. 반면 최근 native multimodal LLM 중에는 image token을 text token과 같은 sequence에 넣는 early-fusion 구조도 많아, 반드시 cross-attention block이 존재하는 것은 아니다.
 
 ---
+
+<br>
 
 ## 12. Position information이 필요한 이유
 
@@ -429,6 +453,8 @@ q_t^\top R_t^\top R_i k_i
 
 ---
 
+<br>
+
 ## 13. Big-O를 읽는 방법
 
 **Big-O Complexity(빅 오 복잡도, 입력 크기가 증가할 때 비용이 어떻게 증가하는지 나타내는 점근 표기)**는 절대 실행시간을 뜻하지 않는다.
@@ -452,6 +478,8 @@ Full attention의 pairwise score 계산은 sequence dimension 기준 $O(T^2)$다
 
 ---
 
+<br>
+
 ## 14. Compute-bound와 Memory-bound
 
 ### 14.1 Compute-bound
@@ -467,6 +495,8 @@ Autoregressive decode는 token 하나를 생성하기 위해 model weights와 KV
 MQA/GQA/MLA가 단순 FLOPs 감소뿐 아니라 **KV byte와 memory traffic 감소**를 중시하는 이유다.
 
 ---
+
+<br>
 
 ## 15. Prefill과 Decode를 구분해야 하는 이유
 
@@ -486,6 +516,8 @@ Linear recurrent attention은 fixed-size state를 사용하면 decode의 history
 
 ---
 
+<br>
+
 ## 16. 이 장의 핵심 정리
 
 1. Attention에서 **내적**은 `얼마나 관련 있는가`, **외적**은 `어떤 key 방향에 어떤 value를 기록할 것인가`를 이해하는 핵심 연산이다.
@@ -497,6 +529,8 @@ Linear recurrent attention은 fixed-size state를 사용하면 decode의 history
 7. 이후의 모든 efficient attention은 결국 **head 수, token 수, representation rank, 조회 범위, recurrent state 중 무엇을 줄이거나 바꾸는가**의 문제다.
 
 ---
+
+<br>
 
 ## 17. 원 논문
 

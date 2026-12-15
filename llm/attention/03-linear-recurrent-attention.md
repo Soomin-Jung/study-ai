@@ -5,6 +5,8 @@
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)
 
+<br>
+
 ## 1. 이 장의 목표
 
 이 장은 Full Softmax Attention과 다른 계보인 **Linear Attention(리니어 어텐션, sequence length에 대해 선형 시간/상태 계산을 목표로 하는 attention 계열)**을 다룬다.
@@ -16,6 +18,8 @@
 여기서 시작해 단순 additive memory의 간섭 문제, Delta Rule, DeltaNet, Gated DeltaNet, Kimi Delta Attention(KDA)까지 이어진다.
 
 ---
+
+<br>
 
 ## 2. Softmax Attention에서 무엇이 재배열을 막는가
 
@@ -37,6 +41,8 @@ a_{t,i}=\frac{e^{q_t^\top k_i}}{\sum_{j\le t}e^{q_t^\top k_j}}
 분모가 query마다 모든 과거 token에 의존하므로 단순히 과거의 $kv^\top$를 하나의 fixed state로 미리 합산하기 어렵다.
 
 ---
+
+<br>
 
 ## 3. Kernelized Linear Attention의 출발점
 
@@ -107,6 +113,8 @@ flowchart LR
 
 ---
 
+<br>
+
 ## 4. Associativity가 왜 중요한가
 
 단순 attention에서 softmax를 잠시 제외하면:
@@ -142,6 +150,8 @@ o_t=S_t^\top q_t
 
 ---
 
+<br>
+
 ## 5. Fast Weight와 Associative Memory
 
 State $S_t$를 다음 mapping을 학습하는 작은 matrix라고 생각하자.
@@ -164,6 +174,8 @@ value : "request.auth.user.id"
 Model parameter $W$는 training 이후 inference 동안 고정되지만, $S_t$는 prompt를 읽으면서 계속 바뀐다. 이런 state matrix를 **Fast Weight(패스트 웨이트, 입력 sequence 동안 빠르게 바뀌는 임시 가중치)** 관점으로 해석할 수 있다.
 
 ---
+
+<br>
 
 ## 6. 단순 Additive Update의 문제
 
@@ -196,6 +208,8 @@ S_t=S_{t-1}+k_tv_t^\top
 Fixed state의 capacity는 유한하므로 context가 길수록 여러 association이 같은 subspace를 공유하게 된다.
 
 ---
+
+<br>
 
 ## 7. Delta Rule의 뿌리: Memory도 Online Learning을 할 수 있다
 
@@ -252,6 +266,8 @@ S_{t-1}
 
 ---
 
+<br>
+
 ## 8. Delta Rule을 의미 단위로 해석하기
 
 ### 8.1 Predict
@@ -294,6 +310,8 @@ flowchart LR
 단순 additive update와 달리 memory가 이미 정확한 association을 알고 있다면 correction이 작다.
 
 ---
+
+<br>
 
 ## 9. Delta Rule의 Erase + Write 형태
 
@@ -340,6 +358,8 @@ S_t
 
 ---
 
+<br>
+
 ## 10. DeltaNet
 
 **DeltaNet(델타넷, Delta Rule을 recurrent linear transformer memory update에 적용한 구조)**은 이 delta update를 sequence model에서 효율적으로 사용한다.
@@ -361,6 +381,8 @@ DeltaNet 연구는 additive linear attention보다 associative recall을 개선�
 2024년 `Parallelizing Linear Transformers with the Delta Rule over Sequence Length`는 Householder matrix product의 효율적 representation을 이용해 DeltaNet을 modern GPU에서 parallel training할 수 있는 algorithm을 제안했다.
 
 ---
+
+<br>
 
 ## 11. 왜 $k$를 Normalize하는가
 
@@ -390,6 +412,8 @@ k_tk_t^\top
 
 ---
 
+<br>
+
 ## 12. DeltaNet에도 문제가 남는다: Memory Lifetime
 
 Delta Rule은 현재 key와 겹치는 memory를 정교하게 수정한다.
@@ -403,6 +427,8 @@ Delta Rule은 현재 key와 겹치는 memory를 정교하게 수정한다.
 이다.
 
 ---
+
+<br>
 
 ## 13. Gated DeltaNet
 
@@ -436,6 +462,8 @@ S_t
 
 ---
 
+<br>
+
 ## 14. Scalar Forget Gate의 의미
 
 한 head에서 $\alpha_t$가 scalar라면:
@@ -465,6 +493,8 @@ old number         × 0.8
 
 ---
 
+<br>
+
 ## 15. Kimi Delta Attention
 
 **Kimi Delta Attention(키미 델타 어텐션, Kimi가 확장한 channel-wise gated delta attention; KDA)**의 핵심 state update는:
@@ -487,6 +517,8 @@ S_t
 GDN의 scalar decay를 key/state channel별 vector decay로 확장한 것이 KDA의 가장 중요한 개념적 변화다.
 
 ---
+
+<br>
 
 ## 16. KDA를 가장 읽기 쉬운 형태로 분해하기
 
@@ -531,6 +563,8 @@ Forget by channel → Predict → Correct → Read
 
 ---
 
+<br>
+
 ## 17. Channel-wise Retention의 시간 척도
 
 한 channel $c$에 대해 old memory가 여러 step을 통과해 남는 scale은 대략:
@@ -555,6 +589,8 @@ Forget by channel → Predict → Correct → Read
 같은 서로 다른 timescale을 학습할 수 있다.
 
 ---
+
+<br>
 
 ## 18. KDA의 Q/K/V 전처리
 
@@ -596,6 +632,8 @@ recurrent state가 전체 history를 압축하더라도 바로 인접한 token�
 
 ---
 
+<br>
+
 ## 19. Kimi-K3의 Lower-Bounded Decay
 
 Kimi-K3 config에는:
@@ -636,6 +674,8 @@ g_t\in(-5,0)
 
 ---
 
+<br>
+
 ## 20. 왜 Chunkwise Algorithm이 필요한가
 
 Recurrent form은:
@@ -666,6 +706,8 @@ Kimi-K3의 FlashKDA는 16-token chunk를 사용한다.
 
 ---
 
+<br>
+
 ## 21. FlashKDA에서 chunk size 16이 중요한 이유
 
 MoonshotAI의 FlashKDA deep-dive는 16을 선택한 이유를 크게 세 가지로 설명한다.
@@ -685,6 +727,8 @@ MoonshotAI의 FlashKDA deep-dive는 16을 선택한 이유를 크게 세 가지�
 KDA는 여기서 모델 수식 자체를 GPU의 numerical range와 matrix tile에 맞춰 조정했다. 단순한 `CUDA kernel 최적화`와 달리 **architecture parameterization이 kernel feasibility를 직접 고려한 사례**다.
 
 ---
+
+<br>
 
 ## 22. KDA Output Gate
 
@@ -721,6 +765,8 @@ Gate 종류를 역할별로 분리하면:
 
 ---
 
+<br>
+
 ## 23. Recurrent State가 위치 정보를 갖는 방식
 
 KDA/GDN에는 모든 layer에서 RoPE가 반드시 필요한 것이 아니다.
@@ -750,6 +796,8 @@ A_tA_{t-1}\cdots A_{i+1}B_i
 이런 recurrent transition 자체가 position/recency를 표현하며 Kimi Linear 논문에서는 이를 multiplicative positional mechanism 관점으로 해석한다.
 
 ---
+
+<br>
 
 ## 24. Linear Attention의 근본적 한계: Finite State Capacity
 
@@ -787,6 +835,8 @@ Delta Rule과 gating은 간섭을 줄이지만 finite state라는 사실 자체�
 
 ---
 
+<br>
+
 ## 25. 그래서 Hybrid Attention이 등장한다
 
 Linear attention의 cheap recurrence와 full attention의 exact retrieval을 layer 단위로 결합한다.
@@ -802,6 +852,8 @@ Linear attention의 cheap recurrence와 full attention의 exact retrieval을 lay
 > 대부분의 sequence mixing은 fixed/cheap state로 처리하고, 일정 간격마다 token-addressable global memory로 정보 손실을 보정한다.
 
 ---
+
+<br>
 
 ## 26. Mamba/SSM과의 관계
 
@@ -829,6 +881,8 @@ Mamba-2/SSD의 `Transformers are SSMs` 연구는 structured state-space model과
 
 ---
 
+<br>
+
 ## 27. Qwen의 GDN과 Kimi의 KDA 비교
 
 | 항목 | Qwen Gated DeltaNet | Kimi KDA |
@@ -845,6 +899,8 @@ Mamba-2/SSD의 `Transformers are SSMs` 연구는 structured state-space model과
 둘 다 `linear_attention`이라는 label로 묶일 수 있지만 state transition과 gating granularity가 다르다.
 
 ---
+
+<br>
 
 ## 28. Complexity를 정확하게 말하기
 
@@ -868,6 +924,8 @@ Linear attention의 장점은 context가 길어질수록 비용 증가율이 낮
 
 ---
 
+<br>
+
 ## 29. 이 장의 핵심 정리
 
 1. Linear attention의 핵심은 associativity를 이용해 token history를 fixed state로 누적하는 것이다.
@@ -882,6 +940,8 @@ Linear attention의 장점은 context가 길어질수록 비용 증가율이 낮
 10. 그래서 현대 frontier open model들은 linear-only보다 hybrid attention을 적극적으로 사용한다.
 
 ---
+
+<br>
 
 ## 30. 원 논문과 구현
 

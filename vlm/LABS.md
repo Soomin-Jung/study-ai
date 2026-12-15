@@ -6,6 +6,8 @@
 
 실습 1~5는 Python 3와 PyTorch CPU만으로 실행 가능하도록 설계했다. 실습 6~8은 별도 VLM 체크포인트나 API가 필요하다. 공개 저장소에는 실 서비스 주소나 인증정보를 넣지 않는다. 아래 결과는 이론적 기대값이며 이 환경에서 실제 GPU 측정한 결과가 아니다.
 
+<br>
+
 ## 실습 1. 픽셀에서 특징 검출
 
 `python labs.py`를 실행하고 edge 출력을 확인한다. 5×5 이미지의 왼쪽은 검정, 오른쪽은 흰색이다. 수직 경계 커널로 cross-correlation을 적용한다. padding 없이 3×3 결과가 생긴다. 각 행은 [3,3,0]이다.
@@ -17,6 +19,8 @@
 
 정답: 경계의 위치가 반전되고 부호가 바뀐다. 균일 영역은 0. 전치 커널은 행 방향의 밝기 변화를 계산한다.
 
+<br>
+
 ## 실습 2. Patch embedding과 Conv2d의 동치
 
 `unfold`를 이용해 [1,3,32,32] 이미지에서 P=8인 patch를 꺼낸다. [1,16,192]로 재배열한 뒤 [192,64] 행렬을 곱한다. 같은 weight를 [64,3,8,8]로 변환하고 stride=8 Conv2d를 실행한다.
@@ -24,6 +28,8 @@
 두 출력의 shape는 [1,16,64]로 같고 수치적으로도 일치해야 한다(부동소수 오차 허용). 여기서 patch vector의 192차원과 16개의 patch 수는 완전히 다른 값이다.
 
 연습: P를 4로 줄이면 patch 수는 64, 입력 patch 차원은 48. D=64로 고정했다면 결과는 [1,64,64]. 작은 patch는 공간적 분해능을 높일 가능성이 있지만 attention 비용이 증가한다.
+
+<br>
 
 ## 실습 3. 위치와 Attention
 
@@ -33,11 +39,15 @@
 
 확장: 2D 좌표를 높이와 너비별 sinusoidal encoding으로 만들어 더하고 차이를 확인한다.
 
+<br>
+
 ## 실습 4. Contrastive loss
 
 두 정답 쌍의 score matrix를 [[2,0],[0,2]]로 시작한다. symmetric CE loss는 약 0.1269이다. 대각선과 비대각선을 바꾸면 약 2.1269가 된다. gradient의 대각선은 음수, 비대각선은 양수로 나와야 한다.
 
 작은 trainable embedding 두 개를 초기화하고 gradient descent로 정렬하는 코드도 제공한다. 이것은 데이터 두 종류를 외우는 장난감 모델이며 실제 이미지 일반화 능력을 입증하지 않는다. 실제 CLIP은 encoder 파라미터를 학습한다.
+
+<br>
 
 ## 실습 5. ViT FLOPs와 KV 계산
 
@@ -48,6 +58,8 @@
 - 동일한 LLM 가정에서 visual KV는 4배 증가한다.
 
 코드는 해상도가 P×merge로 나누어떨어지는 경우만 허용한다. 실제 processor 정책과 혼동하지 않기 위해 의도적으로 resize를 구현하지 않았다.
+
+<br>
 
 ## 실습 6. 실제 모델의 tensor 추적
 
@@ -94,6 +106,8 @@ if image_id is not None:
 
 Hook 위치는 모델 클래스별로 다르므로 이름을 추측하지 말고 model.named_modules()에서 확인한다. DeepStack 등 다층 feature가 존재하면 하나의 visual tensor만 계산하지 않는다.
 
+<br>
+
 ## 실습 7. OCR과 시각적 근거의 통제 실험
 
 Pillow로 동일한 font, 배경, 글자 크기의 이미지를 만든다. 시스템 폰트 경로는 환경 변수 FONT_PATH로 지정한다. 한글 실험은 실제 한글 glyph를 지원하는 폰트를 사용한다.
@@ -127,6 +141,8 @@ for i, text in enumerate(rows):
 모든 입력에서 동일한 prompt: '이미지에서 실제로 보이는 문자열만 그대로 출력하라. 읽을 수 없는 문자는 ?로 표시하고 추측하지 마라.' 출력 token cap을 충분히 제공한다. 자연 문장, 무작위 문자열, 혼동 문자 쌍, 일부 가림, 흑백/컬러, 작은 글자 조건을 각각 비교한다. 무작위 문자열은 seed를 바꾸어 최소 수십 개 샘플을 사용한다. 정상 문장과 무작위 문자열의 길이/문자 종류/font를 가능한 한 맞춘다.
 
 CER은 labs.py의 levenshtein 함수를 사용한다. prediction 앞뒤 공백을 제거할지, 줄바꿈과 대소문자를 보존할지 실험 전에 정의한다. 원본과 축소 이미지에서 같은 해상도로 processor가 재조정할 수 있으므로 최종 grid도 기록한다. 인식이 더 나아진다고 단정하지 말고 실측한다.
+
+<br>
 
 ## 실습 8. API와 EPD 벤치마크 설계
 
@@ -190,6 +206,8 @@ run_id,model_revision,engine_version,topology,image_width,image_height,image_cou
 ```
 
 GPU profiler에서 weight/activation/encoder cache/KV cache를 구분한다. vLLM metrics 이름은 설치 버전의 /metrics와 소스에서 확인한다. [공식 EPD 문서](https://docs.vllm.ai/en/latest/features/disagg_encoder/)와 [엔진 설정](https://docs.vllm.ai/en/latest/configuration/engine_args/)을 출발점으로 사용한다.
+
+<br>
 
 ## 발표 전 통과 기준
 

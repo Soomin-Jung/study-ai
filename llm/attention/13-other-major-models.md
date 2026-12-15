@@ -5,6 +5,8 @@
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)
 
+<br>
+
 ## 1. 이 장의 목적
 
 Kimi, Qwen, DeepSeek만 보면 최근 attention의 방향을 `linear/recurrent` 또는 `compressed attention`으로만 오해하기 쉽다. 실제 frontier/open-weight 모델들은 서로 다른 workload와 training 목표에 따라 다양한 선택을 유지하고 있다.
@@ -22,6 +24,8 @@ Kimi, Qwen, DeepSeek만 보면 최근 attention의 방향을 `linear/recurrent` 
 
 ---
 
+<br>
+
 ## 2. 비교를 위한 공통 축
 
 각 모델은 다음 여섯 질문으로 본다.
@@ -36,6 +40,8 @@ Kimi, Qwen, DeepSeek만 보면 최근 attention의 방향을 `linear/recurrent` 
 ---
 
 # 3. Llama 계열
+
+<br>
 
 ## 3.1 Llama 2 → Llama 3: GQA의 일반화
 
@@ -69,6 +75,8 @@ SwiGLU FFN
 - long context decode는 KV read가 $T$에 비례
 
 ---
+
+<br>
 
 ## 3.2 Llama 4와 iRoPE
 
@@ -234,6 +242,8 @@ MiniMax-M1은 이 hybrid architecture와 large-scale RL reasoning을 결합한 �
 
 ---
 
+<br>
+
 ## 6.3 MiniMax M2의 중요한 반례
 
 MiniMax는 이후 M2 설명에서 hybrid Lightning/full attention을 계속 유지하지 않고 **full attention으로 돌아간 이유**도 공개했다.
@@ -368,6 +378,8 @@ Linear attention
 
 # 10. 최적화 축으로 다시 분류하기
 
+<br>
+
 ## 10.1 Head-axis Compression
 
 ```text
@@ -382,6 +394,8 @@ MHA → GQA → MQA
 - gpt-oss
 - DeepSeek-V4 일부
 
+<br>
+
 ## 10.2 Feature-axis Compression
 
 ```text
@@ -392,6 +406,8 @@ full K/V → latent K/V
 
 - DeepSeek MLA
 - Kimi MLA
+
+<br>
 
 ## 10.3 Token/Sequence-axis Restriction
 
@@ -406,6 +422,8 @@ all tokens → window/top-k/compressed entries
 - DeepSeek DSA/CSA/HCA
 - gpt-oss banded attention
 
+<br>
+
 ## 10.4 History-to-State Compression
 
 ```text
@@ -417,6 +435,8 @@ all token memories → fixed recurrent state
 - Qwen GDN
 - Kimi KDA
 - broader linear/RNN/SSM families
+
+<br>
 
 ## 10.5 Layer-axis Hybridization
 

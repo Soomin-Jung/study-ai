@@ -5,6 +5,8 @@
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)
 
+<br>
+
 ## 1. 이 장의 목표
 
 Full attention의 비용을 줄이는 방법은 recurrent linear attention만이 아니다. Softmax attention을 유지하면서 **어느 token을 볼지**, **과거 token을 어떤 단위로 압축할지**, **어떤 layer만 global하게 만들지**를 제한할 수도 있다.
@@ -23,6 +25,8 @@ Full attention의 비용을 줄이는 방법은 recurrent linear attention만이
 핵심은 `sparse`, `compressed`, `linear`이라는 단어를 같은 의미로 사용하지 않는 것이다.
 
 ---
+
+<br>
 
 ## 2. Full Attention의 비용을 줄이는 세 방향
 
@@ -72,6 +76,8 @@ Linear → Linear → Linear → Full
 
 ---
 
+<br>
+
 ## 3. Sliding Window Attention
 
 **Sliding Window Attention(슬라이딩 윈도우 어텐션, 최근 고정 구간만 조회하는 local softmax attention; SWA)**은 query $t$가 최근 $W$개 key만 본다.
@@ -120,6 +126,8 @@ Mistral 7B는 4096-token sliding window와 GQA를 함께 사용한 대표 사례
 
 ---
 
+<br>
+
 ## 4. Static Sparse Attention
 
 **Static Sparse Attention(스태틱 스파스 어텐션, 미리 정해진 규칙으로 attention edge를 제한하는 방식)**은 특정 pattern만 허용한다.
@@ -152,6 +160,8 @@ Sparse 예:
 
 ---
 
+<br>
+
 ## 5. Dynamic / Learned Sparse Attention
 
 **Dynamic Sparse Attention(다이내믹 스파스 어텐션, query 내용에 따라 조회할 과거 위치를 동적으로 고르는 sparse attention)**은 selector/indexer가 필요하다.
@@ -178,6 +188,8 @@ flowchart LR
 즉 `top-k만 attention하니 무조건 O(K)`라고 단순화하면 안 된다. indexer가 $T$ 후보를 어떤 비용으로 검색하는지 봐야 한다.
 
 ---
+
+<br>
 
 ## 6. DeepSeek Sparse Attention
 
@@ -218,6 +230,8 @@ DSA는 다음 축을 추가로 줄인다.
 
 ---
 
+<br>
+
 ## 7. Sparse Attention의 Indexer Problem
 
 Sparse attention에서 indexer는 공짜가 아니다.
@@ -239,6 +253,8 @@ Serving 관점에서 확인할 항목:
 - KV gather가 contiguous/blockwise인지
 
 ---
+
+<br>
 
 ## 8. Sequence Compression
 
@@ -264,6 +280,8 @@ T\rightarrow T_c\approx\frac{T}{m}
 그래서 최근 구조는 compressed global path와 uncompressed local path를 함께 두기도 한다.
 
 ---
+
+<br>
 
 ## 9. DeepSeek-V4 CSA
 
@@ -303,6 +321,8 @@ Compression은 여러 token을 하나로 합치므로 최근 세밀한 local dep
 
 ---
 
+<br>
+
 ## 10. DeepSeek-V4 HCA
 
 **Heavily Compressed Attention(헤빌리 컴프레스트 어텐션, 매우 강하게 압축된 global history 전체를 dense하게 조회하는 attention; HCA)**은 CSA와 다르게 sparse indexer가 없다.
@@ -340,6 +360,8 @@ flowchart TB
 
 ---
 
+<br>
+
 ## 11. CSA와 HCA 비교
 
 | 항목 | CSA | HCA |
@@ -367,6 +389,8 @@ DeepSeek-V4는 두 mechanism을 layer마다 interleave한다. V4-Pro 공개 61-l
 
 ---
 
+<br>
+
 ## 12. Shared K=V MQA in DeepSeek-V4
 
 DeepSeek-V4 attention에는 또 하나의 중요한 축이 있다. Transformers 구현 설명 기준 `num_key_value_heads=1`이고 같은 tensor를 K와 V로 읽는 **Shared K=V Multi-Query Attention** 구조를 사용한다.
@@ -387,6 +411,8 @@ DeepSeek-V4 attention에는 또 하나의 중요한 축이 있다. Transformers 
 이 때문에 단순히 `DeepSeek-V4는 CSA 모델`이라고 부르는 것보다 **여러 attention-axis optimization을 중첩한 hybrid attention system**으로 보는 편이 정확하다.
 
 ---
+
+<br>
 
 ## 13. Hybrid Attention의 의미
 
@@ -436,6 +462,8 @@ HCA, HCA, CSA, HCA, CSA, HCA, ...
 
 ---
 
+<br>
+
 ## 14. 왜 Hybrid가 반복해서 등장하는가
 
 Attention mechanism은 크게 두 종류의 능력을 동시에 요구한다.
@@ -467,6 +495,8 @@ Linear/local/compressed path만 쓰면 첫 번째는 싸게 처리하지만 두 
 
 ---
 
+<br>
+
 ## 15. Hybrid ratio는 마법의 숫자가 아니다
 
 Qwen과 Kimi에서 3:1이 등장하고 Gemma 3에서 5:1, MiniMax에서 7:1이 등장한다고 해서 universal optimal ratio가 있는 것은 아니다.
@@ -484,6 +514,8 @@ Ratio는 다음에 따라 달라진다.
 따라서 `3:1이 최신 표준`이라고 외우는 대신 **각 cheap path가 global attention을 얼마나 대체할 수 있었는가**를 보는 것이 중요하다.
 
 ---
+
+<br>
 
 ## 16. Sparse와 Linear의 근본 차이
 
@@ -511,6 +543,8 @@ K1,V1 K2,V2 ... KT,VT
 
 ---
 
+<br>
+
 ## 17. Compressed Attention과 MLA의 차이
 
 둘 다 `compression`이라는 단어가 들어가지만 축이 다르다.
@@ -537,6 +571,8 @@ DeepSeek-V4는 여기에 MQA/K=V sharing까지 결합한다.
 
 ---
 
+<br>
+
 ## 18. 모델을 볼 때의 분해 체크리스트
 
 새 model config나 paper를 보면 다음 순서로 읽는다.
@@ -556,6 +592,8 @@ DeepSeek-V4는 여기에 MQA/K=V sharing까지 결합한다.
 
 ---
 
+<br>
+
 ## 19. 이 장의 핵심 정리
 
 1. Sliding Window는 최근 token별 KV를 exact softmax로 본다.
@@ -569,6 +607,8 @@ DeepSeek-V4는 여기에 MQA/K=V sharing까지 결합한다.
 9. 최근 공개 frontier 모델의 attention은 한 메커니즘보다 여러 압축 축을 조합하는 방향으로 발전하고 있다.
 
 ---
+
+<br>
 
 ## 20. 주요 자료
 

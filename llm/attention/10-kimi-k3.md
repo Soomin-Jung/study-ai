@@ -5,6 +5,8 @@
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)
 
+<br>
+
 ## 1. 이 장의 목표
 
 이 문서는 Kimi-K3를 `KDA를 쓴 2.8T MoE`라는 문장 수준이 아니라 다음 층위까지 연결해서 이해하는 것을 목표로 한다.
@@ -18,6 +20,8 @@
 7. Attention Residuals와 Stable LatentMoE는 attention과 다른 어떤 축을 담당하는가?
 
 ---
+
+<br>
 
 ## 2. 공개된 Kimi-K3 핵심 구성
 
@@ -77,6 +81,8 @@ flowchart TB
 
 ---
 
+<br>
+
 ## 3. Kimi-K3의 정보 혼합을 세 축으로 나누기
 
 K3는 다음 세 방향을 별도 mechanism으로 설계했다.
@@ -104,6 +110,8 @@ KDA, MoE, AttnRes를 모두 `attention 비슷한 것`으로 묶으면 K3의 설�
 
 ---
 
+<br>
+
 ## 4. KDA의 뿌리
 
 KDA의 계보는:
@@ -127,6 +135,8 @@ Kimi Delta Attention
 핵심은 full softmax attention처럼 과거 token별 K/V를 직접 다시 조회하지 않고 fixed-size matrix state를 유지한다는 점이다.
 
 ---
+
+<br>
 
 ## 5. KDA 공식 state update
 
@@ -164,6 +174,8 @@ S_t
 이다.
 
 ---
+
+<br>
 
 ## 6. 식을 실제 memory operation으로 바꾸기
 
@@ -231,6 +243,8 @@ KDA를 한 문장으로 요약하면:
 
 ---
 
+<br>
+
 ## 7. Gated DeltaNet에서 KDA로
 
 Gated DeltaNet의 retention gate를 한 head당 scalar라고 단순화하면:
@@ -262,6 +276,8 @@ KDA 논문이 `finer-grained gating`이라고 부르는 핵심이다.
 
 ---
 
+<br>
+
 ## 8. Beta는 단순 write gate가 아니다
 
 식:
@@ -291,6 +307,8 @@ S_t
 따라서 `beta = current token 중요도` 정도로만 이해하면 부족하다.
 
 ---
+
+<br>
 
 ## 9. KDA Q/K/V path
 
@@ -328,6 +346,8 @@ Q/K를 L2-normalize하여 delta transition에서 key norm이 update strength를 
 
 ---
 
+<br>
+
 ## 10. Lower-Bounded Decay
 
 Kimi-K3 config:
@@ -359,6 +379,8 @@ g_t\in(-5,0),\qquad
 
 ---
 
+<br>
+
 ## 11. 왜 -5가 GPU kernel과 연결되는가
 
 FlashKDA는 chunk size 16을 사용한다.
@@ -384,6 +406,8 @@ MoonshotAI FlashKDA 문서는 이 선택이:
 즉 K3의 decay parameterization은 pure model theory가 아니라 **GPU 실행 가능성과 직접 연결된 architectural choice**다.
 
 ---
+
+<br>
 
 ## 12. KDA Prefill: recurrent인데 왜 병렬 가능한가
 
@@ -422,6 +446,8 @@ O_{chunk}=O_{inter}+O_{intra}
 
 ---
 
+<br>
+
 ## 13. KDA Output Gate
 
 KDA raw readout:
@@ -448,6 +474,8 @@ y_t=W_O[
 
 ---
 
+<br>
+
 ## 14. KDA의 위치 정보
 
 KDA는 recurrence의 순서 자체가 position-sensitive하다.
@@ -472,6 +500,8 @@ A_tA_{t-1}\cdots A_{i+1}B_i
 
 ---
 
+<br>
+
 ## 15. 그런데 왜 KDA만 쓰지 않는가
 
 KDA의 state는 context length에 무관한 fixed size다.
@@ -495,6 +525,8 @@ S_t\in\mathbb{R}^{d_k\times d_v}
 같은 task는 global token-addressable attention이 유리하다.
 
 ---
+
+<br>
 
 ## 16. Gated MLA가 보완하는 것
 
@@ -527,6 +559,8 @@ mla_use_output_gate = true
 
 ---
 
+<br>
+
 ## 17. 왜 MLA에 NoPE를 쓰는가
 
 K3의 MLA는 `mla_use_nope=true`다.
@@ -544,6 +578,8 @@ NoPE MLA는 global content similarity에 집중하고 position modeling 부담�
 
 ---
 
+<br>
+
 ## 18. 왜 마지막 layer가 MLA인가
 
 K3의 full-attention/MLA layer list는 4,8,...,92에 더해 93이 포함된다.
@@ -553,6 +589,8 @@ K3의 full-attention/MLA layer list는 4,8,...,92에 더해 93이 포함된다.
 Architecture-level inference로 보면 output head 직전에 global token memory를 다시 조회할 기회를 주는 구조다. 다만 `마지막 MLA의 유일한 목적이 final global refresh다`라는 강한 인과 주장은 공식 ablation 없이 단정하지 않는다.
 
 ---
+
+<br>
 
 ## 19. KDA Cache
 
@@ -588,6 +626,8 @@ BF16이면 단순 raw element만 약 3 MiB, FP32면 약 6 MiB다. 실제 serving
 
 ---
 
+<br>
+
 ## 20. Kimi-K3 전체 cache는 constant가 아니다
 
 K3 전체 cache는 개념적으로:
@@ -609,6 +649,8 @@ K3 전체 cache는 개념적으로:
 > `69개 layer가 token-wise KV 대신 fixed recurrent/conv state를 사용하고, 24개 MLA layer에는 context-length-dependent global cache가 남아 있다.`
 
 ---
+
+<br>
 
 ## 21. Prefix Caching의 난점
 
@@ -637,6 +679,8 @@ K3 기술보고서는 system co-design 영역에서 state-aware prefix caching�
 
 ---
 
+<br>
+
 ## 22. Preemption과 Continuous Batching
 
 vLLM식 continuous batching에서는 request가 batch slot에 들어오고 나간다.
@@ -656,6 +700,8 @@ Preemption/resume 시 일반 KV block table만 복구하면 끝나지 않는다.
 
 ---
 
+<br>
+
 ## 23. Speculative Decoding Rollback
 
 Speculative decoding은 여러 candidate token을 임시로 advance한 뒤 일부가 reject되면 state를 rollback해야 한다.
@@ -674,6 +720,8 @@ Full KV cache는 rejected token block을 버리면 되지만 recurrent KDA는 ac
 따라서 recurrent attention 모델은 SD의 state management가 model-specific하게 복잡해질 수 있다.
 
 ---
+
+<br>
 
 ## 24. Attention Residuals
 
@@ -708,6 +756,8 @@ K3는 memory/communication cost를 줄이기 위해 block-level AttnRes를 사�
 
 ---
 
+<br>
+
 ## 25. Stable LatentMoE
 
 **Stable LatentMoE(스테이블 레이턴트 엠오이, routed expert computation을 압축 latent channel 공간에서 수행하는 MoE)**는 channel mixer다.
@@ -738,6 +788,8 @@ Attention과 관계를 구분하면:
 
 ---
 
+<br>
+
 ## 26. Kimi-K3를 한 장으로 보기
 
 ```mermaid
@@ -762,6 +814,8 @@ K3의 핵심은 `linear attention을 써서 빠르다`가 아니다.
 
 ---
 
+<br>
+
 ## 27. 배포 관점에서 확인해야 할 항목
 
 Kimi-K3를 vLLM/SGLang에 올릴 때 attention만 놓고 보면 다음을 확인한다.
@@ -780,6 +834,8 @@ Kimi-K3를 vLLM/SGLang에 올릴 때 attention만 놓고 보면 다음을 확인
 이 목록은 단순 모델 load 성공보다 실제 장기 context throughput과 correctness를 검증하기 위한 항목이다.
 
 ---
+
+<br>
 
 ## 28. 자주 생기는 오해
 
@@ -805,6 +861,8 @@ Kimi Linear/K3의 training/design 결과다. 다른 model family의 universal co
 
 ---
 
+<br>
+
 ## 29. 이 장에서 반드시 기억할 문장
 
 1. KDA는 Delta Rule memory에 channel-wise retention을 결합한 recurrent linear attention이다.
@@ -819,6 +877,8 @@ Kimi Linear/K3의 training/design 결과다. 다른 model family의 universal co
 10. Kimi-K3는 하나의 attention trick이 아니라 sequence/depth/channel/system을 함께 설계한 architecture다.
 
 ---
+
+<br>
 
 ## 30. 공식 자료
 

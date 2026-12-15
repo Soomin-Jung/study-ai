@@ -5,6 +5,8 @@
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)
 
+<br>
+
 ## 1. 이 장의 목표
 
 **Multi-head Latent Attention(멀티 헤드 레이턴트 어텐션, 다중 머리 잠재 attention; MLA)**은 DeepSeek-V2에서 본격적으로 공개된 KV-cache 절감 구조이며, 이후 DeepSeek-V3/V3.2 계열과 Kimi의 MLA 경로를 이해하는 핵심 기반이다.
@@ -17,6 +19,8 @@ MLA를 GQA와 같은 축에서 이해하면 혼란이 생긴다.
 둘 다 KV cache를 줄이지만 압축 원리가 다르다.
 
 ---
+
+<br>
 
 ## 2. MHA/GQA의 KV projection 다시 보기
 
@@ -44,6 +48,8 @@ GQA: x_t → K0 K1 ... Kg,       V0 V1 ... Vg
 하지만 K/V projection이 `어떤 더 작은 공통 latent subspace에서 만들어질 수 있다`는 가정을 직접 사용하지는 않는다.
 
 ---
+
+<br>
 
 ## 3. Low Rank의 의미
 
@@ -79,6 +85,8 @@ flowchart LR
 ```
 
 ---
+
+<br>
 
 ## 4. MLA의 핵심: KV Down-Projection
 
@@ -120,6 +128,8 @@ flowchart TB
 
 ---
 
+<br>
+
 ## 5. Query도 Low-Rank로 만들 수 있다
 
 DeepSeek MLA는 query에도 low-rank projection을 사용한다.
@@ -139,6 +149,8 @@ q_t=W_{UQ}c_t^Q
 이때 `LoRA rank`라는 이름이 붙어 있어도 inference adapter인 LoRA를 끼운다는 뜻이 아니다. **큰 Q 또는 KV projection을 low-rank factorization 형태로 parameterize한 model architecture**라는 의미다.
 
 ---
+
+<br>
 
 ## 6. MLA와 RoPE의 충돌 문제
 
@@ -189,6 +201,8 @@ DeepSeek 계열 config에서 흔히:
 이 따로 보이는 이유다.
 
 ---
+
+<br>
 
 ## 7. Matrix Absorption: 매번 full K/V를 복원하지 않는 법
 
@@ -247,6 +261,8 @@ attention weight를 $a_i$라 하면:
 
 ---
 
+<br>
+
 ## 8. MLA cache는 무엇을 저장하는가
 
 이상적인 MLA cache는 대략:
@@ -283,6 +299,8 @@ O(H_{kv}d_h)
 
 ---
 
+<br>
+
 ## 9. MLA는 token 축을 없애지 않는다
 
 MLA에서 과거 token은 여전히 개별 latent entry로 남아 있다.
@@ -311,6 +329,8 @@ MLA의 핵심은 **token 수를 줄인 것이 아니라 token당 KV representati
 
 ---
 
+<br>
+
 ## 10. GQA와 MLA 비교
 
 | 항목 | GQA | MLA |
@@ -328,6 +348,8 @@ GQA는 `head sharing`, MLA는 `low-rank latent compression`이다.
 
 ---
 
+<br>
+
 ## 11. DeepSeek-V2 MLA의 의미
 
 DeepSeek-V2 기술보고서는 MLA를 KV cache를 크게 줄이기 위한 핵심 architecture로 제시했다. 보고서에서는 이전 DeepSeek 67B 대비 KV cache를 93.3% 줄였다고 보고한다. 이 수치는 DeepSeek-V2 실험 조건의 모델 비교 결과이며 모든 MLA 모델에서 고정적으로 얻는 비율은 아니다.
@@ -339,6 +361,8 @@ MLA가 중요한 이유는 단순한 cache compression 외에도 다음을 보�
 3. long-context decode에서 HBM traffic을 줄이는 것이 모델 품질과 직접적인 trade-off만은 아니다.
 
 ---
+
+<br>
 
 ## 12. DeepSeek-V3와 V3.2
 
@@ -359,6 +383,8 @@ V3.2 DSA와 V4 CSA/HCA는 [12-deepseek.md](12-deepseek.md)에서 별도로 자�
 
 ---
 
+<br>
+
 ## 13. Kimi-K3의 MLA는 DeepSeek MLA와 완전히 같지 않다
 
 Kimi-K3 역시 `kv_lora_rank=512`, `q_lora_rank=1536` 같은 MLA 계열 parameterization을 사용한다. 하지만 Kimi-K3 config에는:
@@ -377,6 +403,8 @@ KDA recurrent layer가 sequence order/recency 정보를 계속 residual stream�
 따라서 `MLA`라는 공통 이름만 보고 DeepSeek-V3와 Kimi-K3의 position path까지 동일하다고 보면 안 된다.
 
 ---
+
+<br>
 
 ## 14. MLA와 Quantized KV Cache
 
@@ -401,6 +429,8 @@ T\times d_{cached}\times b
 
 ---
 
+<br>
+
 ## 15. MLA와 Tensor Parallelism
 
 MLA에서 TP를 볼 때는 다음 projection들이 어디에 shard되는지 확인해야 한다.
@@ -416,6 +446,8 @@ MLA에서 TP를 볼 때는 다음 projection들이 어디에 shard되는지 확�
 따라서 serving engine에서 MLA 성능은 model-level cache 절감만으로 결정되지 않고 **TP collective와 kernel layout**에도 크게 좌우된다.
 
 ---
+
+<br>
 
 ## 16. MLA를 직접 계산해 보는 사고 실험
 
@@ -447,6 +479,8 @@ MLA에서 TP를 볼 때는 다음 projection들이 어디에 shard되는지 확�
 
 ---
 
+<br>
+
 ## 17. MLA를 이해할 때 자주 생기는 오해
 
 ### 오해 1. MLA는 GQA보다 KV head가 적은 방식이다
@@ -471,6 +505,8 @@ matrix absorption을 사용하면 large up-projection을 query/output 쪽으로 
 
 ---
 
+<br>
+
 ## 18. 이 장의 핵심 정리
 
 1. GQA는 KV **head axis**를 압축한다.
@@ -482,6 +518,8 @@ matrix absorption을 사용하면 large up-projection을 query/output 쪽으로 
 7. KDA/GDN처럼 history를 fixed recurrent state로 접는 방식과는 근본적으로 다르다.
 
 ---
+
+<br>
 
 ## 19. 원 논문과 구현
 

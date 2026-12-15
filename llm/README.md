@@ -4,6 +4,8 @@
 
 언어 모델은 무엇을 학습하고, 왜 지금의 구조가 되었는가? 통계적 언어 모델에서 출발하여 현대의 hybrid sequence mixer, MoE, recurrent depth, reasoning, 분산 추론까지 연결하는 교재다.
 
+<br>
+
 ## 학습 지도
 
 | 장 | 핵심 질문 |
@@ -17,6 +19,8 @@
 | [06 — 구현 및 검증](06-labs.md) | 작은 언어 모델을 직접 구현하고 논문을 검증하는 방법은? |
 | [99 — 원전 및 학습 지도](99-references.md) | 어떤 순서로 논문을 읽는가? |
 | [2026-12-16 공개 연구 스냅샷](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/notes/2026-12-16-frontier.md) | 최근 모델의 설계 조합과 남은 검증은? |
+
+<br>
 
 ## 기존 교재와 연결
 
@@ -47,6 +51,8 @@ flowchart TD
 화살표는 학습 의존성 및 개념 연결을 뜻하며 직접적인 논문 인용을 보장하지 않는다.
 
 [위키 홈](../README.md) · [수학](../mathematics/README.md) · [Inference](../inference/README.md) · [Pooling](../pooling/README.md)
+
+<br>
 
 ## 연결 교재
 

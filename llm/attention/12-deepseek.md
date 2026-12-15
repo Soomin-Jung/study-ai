@@ -5,6 +5,8 @@
 작성일: 2026-08-18  
 상위 문서: [Attention Architecture Study Guide](README.md)
 
+<br>
+
 ## 1. 이 장의 목표
 
 DeepSeek 계열은 최근 efficient attention 발전을 이해하기 좋은 연속적인 사례다.
@@ -30,6 +32,8 @@ DeepSeek-V4
 이 계보의 핵심은 `DeepSeek가 매 세대마다 완전히 다른 attention을 버리고 갈아탔다`가 아니라, **KV byte → query가 조회하는 token 수 → sequence representation 수**라는 서로 다른 비용 축을 단계적으로 공격했다는 점이다.
 
 ---
+
+<br>
 
 ## 2. DeepSeek-V2: MLA의 출발
 
@@ -71,6 +75,8 @@ DeepSeek-V2 기술보고서는 당시 비교 기준에서 DeepSeek 67B 대비 KV
 
 ---
 
+<br>
+
 ## 3. Decoupled RoPE
 
 Low-rank latent를 효율적으로 cache하려면 positional encoding이 문제다.
@@ -109,6 +115,8 @@ q_t^\top k_i
 
 ---
 
+<br>
+
 ## 4. Matrix Absorption
 
 Key content path:
@@ -130,6 +138,8 @@ Value path:
 이 점 때문에 MLA는 단순한 low-rank parameter reduction이 아니라 **cache representation과 inference algebra를 함께 설계한 attention**이다.
 
 ---
+
+<br>
 
 ## 5. DeepSeek-V3: MLA를 버리지 않았다
 
@@ -155,6 +165,8 @@ V3: MLA를 대규모 MoE/학습 시스템에서 확장
 이라고 보는 편이 맞다.
 
 ---
+
+<br>
 
 ## 6. MLA가 남긴 문제: Query는 여전히 모든 Token을 본다
 
@@ -187,6 +199,8 @@ DeepSeek-V3.2의 DSA는 이 두 번째 문제, 즉 **query가 실제로 읽는 t
 
 ---
 
+<br>
+
 ## 7. DeepSeek-V3.2: DSA
 
 **DeepSeek Sparse Attention(딥시크 스파스 어텐션; DSA)**은 MLA backbone에 **Lightning Indexer(라이트닝 인덱서, query별로 중요한 과거 token을 빠르게 찾는 경량 learned indexer)**를 붙인다.
@@ -218,6 +232,8 @@ T\rightarrow K,\qquad K\ll T
 이다.
 
 ---
+
+<br>
 
 ## 8. V3.2 공개 config로 보는 DSA
 
@@ -254,6 +270,8 @@ Indexer는 main attention보다 싸야 sparse selection의 의미가 있다.
 
 ---
 
+<br>
+
 ## 9. DSA의 핵심 비용
 
 Sparse attention은 selected $K$개만 attention한다고 해서 전체 비용이 단순 $O(K)$로 끝나지 않는다.
@@ -279,6 +297,8 @@ T_{index}
 따라서 DSA의 실효 성능은 **Lightning Indexer가 얼마나 싸고, sparse gather/kernel이 GPU에 얼마나 잘 맞는가**에 달려 있다.
 
 ---
+
+<br>
 
 ## 10. FlashMLA와 DeepGEMM
 
@@ -317,6 +337,8 @@ DeepSeek-V4는 V3.2의 DSA를 단순히 조금 수정한 형태가 아니다. lo
 *DeepSeek-V4 기술보고서 Figure 2. Hybrid CSA/HCA attention, DeepSeekMoE와 residual architecture를 포함한다. Hugging Face 공개 article에 mirror된 report figure.*
 
 ---
+
+<br>
 
 ## 12. DeepSeek-V4의 또 다른 축: Shared K=V MQA
 
@@ -380,6 +402,8 @@ flowchart TB
 *DeepSeek-V4 기술보고서 Figure 3 — Compressed Sparse Attention.*
 
 ---
+
+<br>
 
 ## 14. DSA와 CSA의 차이
 
@@ -446,6 +470,8 @@ flowchart TB
 
 ---
 
+<br>
+
 ## 16. HCA는 Sparse Attention이 아니다
 
 이 점이 중요하다.
@@ -463,6 +489,8 @@ HCA에서는 compressed entry 수가 매우 작아졌기 때문에:
 > Sparse selection으로 key 수를 줄이는 것이 아니라 **representation count를 먼저 강하게 줄여 dense attention을 싸게 만든다.**
 
 ---
+
+<br>
 
 ## 17. 왜 Raw Sliding-Window Branch가 필요한가
 
@@ -484,6 +512,8 @@ Short-range path: recent raw tokens
 
 ---
 
+<br>
+
 ## 18. Partial RoPE
 
 DeepSeek-V4도 query/key head dimension 전체에 RoPE를 적용하지 않는다.
@@ -499,6 +529,8 @@ Content dimension과 trailing RoPE dimension을 나눠:
 이는 DeepSeek MLA의 decoupled positional philosophy와 비슷한 문제의식을 공유하지만 V4의 K/V compression architecture 자체는 V3 MLA와 동일하지 않다.
 
 ---
+
+<br>
 
 ## 19. Attention Sink
 
@@ -519,6 +551,8 @@ a_i=
 세부 parameterization은 구현을 기준으로 확인해야 한다.
 
 ---
+
+<br>
 
 ## 20. Grouped Low-Rank Output Projection
 
@@ -544,6 +578,8 @@ o_lora_rank = 1024
 이것도 CSA/HCA와 별개의 compression 축이다.
 
 ---
+
+<br>
 
 ## 21. DeepSeek-V4-Pro 공개 Attention Config
 
@@ -583,6 +619,8 @@ Layer 5  HCA 128x
 MTP tail은 별도의 sliding-window-only 구성을 갖는다.
 
 ---
+
+<br>
 
 ## 22. DeepSeek-V4에서 KV Cache라는 말이 더 복잡해지는 이유
 
@@ -624,6 +662,8 @@ Historical tokens
 
 ---
 
+<br>
+
 ## 23. DeepSeek-V4의 Long-Context 효율 수치 읽는 법
 
 Hugging Face가 기술보고서를 정리한 공개 article 기준 V4-Pro/Flash는 1M context를 목표로 attention FLOPs와 accumulated KV cache를 V3.2 대비 크게 줄인다.
@@ -640,6 +680,8 @@ Hugging Face가 기술보고서를 정리한 공개 article 기준 V4-Pro/Flash�
 - `KV cache %`와 end-to-end VRAM %는 같은 값이 아님
 
 ---
+
+<br>
 
 ## 24. V2 → V3.2 → V4를 압축 축으로 보기
 
@@ -679,6 +721,8 @@ Hugging Face가 기술보고서를 정리한 공개 article 기준 V4-Pro/Flash�
 
 ---
 
+<br>
+
 ## 25. Kimi/Qwen과의 차이
 
 DeepSeek-V4는 Kimi/Qwen의 recurrent hybrid와 다른 방향이다.
@@ -694,6 +738,8 @@ DeepSeek-V4는 history를 하나의 finite recurrent state로 접지 않는다. 
 따라서 recurrent model보다 token-addressability를 더 보존하는 대신 cache가 완전한 $O(1)$은 아니다.
 
 ---
+
+<br>
 
 ## 26. Serving Engine 관점 비교
 
@@ -731,6 +777,8 @@ DeepSeek-V4는 history를 하나의 finite recurrent state로 접지 않는다. 
 
 ---
 
+<br>
+
 ## 27. Prefix Caching
 
 Conventional prefix cache는 raw KV block hash를 공유한다.
@@ -747,6 +795,8 @@ V4에서는 prefix를 재사용할 때 압축된 long-range representation도 �
 이런 요소 때문에 compressed attention의 prefix caching은 `KV block 하나 공유`보다 복잡할 수 있다.
 
 ---
+
+<br>
 
 ## 28. Context Parallelism
 
@@ -772,6 +822,8 @@ compressed sequence를 shard하면 raw token 대비 communication volume을 줄�
 
 ---
 
+<br>
+
 ## 29. DeepSeek 계열에서 자주 생기는 오해
 
 ### `V3.2의 DSA는 MLA를 없앴다`
@@ -796,6 +848,8 @@ compressed sequence를 shard하면 raw token 대비 communication volume을 줄�
 
 ---
 
+<br>
+
 ## 30. 핵심 정리
 
 1. DeepSeek-V2 MLA는 token당 KV representation을 low-rank latent로 압축했다.
@@ -810,6 +864,8 @@ compressed sequence를 shard하면 raw token 대비 communication volume을 줄�
 10. Kimi/Qwen recurrent hybrid와 달리 V4는 finite state 하나로 history를 접지 않고 compressed historical entries를 유지한다.
 
 ---
+
+<br>
 
 ## 31. 공식/1차 자료
 
