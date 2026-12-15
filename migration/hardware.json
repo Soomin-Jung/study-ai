@@ -1,0 +1,71 @@
+{
+  "source": "Soomin-Jung/temp",
+  "source_commit": "a700045beb4162728e56a5bf89cfdbcf4eb4cf35",
+  "migrated": [
+    {
+      "source": "study/gpu-architecture/00-mental-model-and-terms.md",
+      "target": "hardware/gpu/00-mental-model-and-terms.md"
+    },
+    {
+      "source": "study/gpu-architecture/01-physical-anatomy-and-hierarchy.md",
+      "target": "hardware/gpu/01-physical-anatomy-and-hierarchy.md"
+    },
+    {
+      "source": "study/gpu-architecture/02-cuda-execution-model-and-sm.md",
+      "target": "hardware/gpu/02-cuda-execution-model-and-sm.md"
+    },
+    {
+      "source": "study/gpu-architecture/03-memory-and-data-movement.md",
+      "target": "hardware/gpu/03-memory-and-data-movement.md"
+    },
+    {
+      "source": "study/gpu-architecture/04-nvidia-architecture-generations.md",
+      "target": "hardware/gpu/04-nvidia-architecture-generations.md"
+    },
+    {
+      "source": "study/gpu-architecture/05-numerical-precision-and-tensor-cores.md",
+      "target": "hardware/gpu/05-numerical-precision-and-tensor-cores.md"
+    },
+    {
+      "source": "study/gpu-architecture/06-metrics-and-observability.md",
+      "target": "hardware/gpu/06-metrics-and-observability.md"
+    },
+    {
+      "source": "study/gpu-architecture/07-llm-serving-bottleneck-diagnosis.md",
+      "target": "hardware/gpu/07-llm-serving-bottleneck-diagnosis.md"
+    },
+    {
+      "source": "study/gpu-architecture/08-hands-on-labs.md",
+      "target": "hardware/gpu/08-hands-on-labs.md"
+    },
+    {
+      "source": "study/gpu-architecture/09-gpu-communication-mental-model.md",
+      "target": "hardware/gpu/09-gpu-communication-mental-model.md"
+    },
+    {
+      "source": "study/gpu-architecture/10-pcie-nvlink-nvswitch.md",
+      "target": "hardware/gpu/10-pcie-nvlink-nvswitch.md"
+    },
+    {
+      "source": "study/gpu-architecture/11-rdma-and-gpudirect-rdma.md",
+      "target": "hardware/gpu/11-rdma-and-gpudirect-rdma.md"
+    },
+    {
+      "source": "study/gpu-architecture/12-infiniband-roce-and-hardware.md",
+      "target": "hardware/gpu/12-infiniband-roce-and-hardware.md"
+    },
+    {
+      "source": "study/gpu-architecture/13-nccl-collectives-observability-labs.md",
+      "target": "hardware/gpu/13-nccl-collectives-observability-labs.md"
+    },
+    {
+      "source": "study/gpu-architecture/99-glossary-and-references.md",
+      "target": "hardware/gpu/99-glossary-and-references.md"
+    },
+    {
+      "source": "study/gpu-architecture/README.md",
+      "target": "hardware/gpu/README.md"
+    }
+  ],
+  "retained": []
+}
