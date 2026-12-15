@@ -30,3 +30,9 @@ FLOPs는 연산 횟수, FLOP/s는 연산 속도, bytes/s는 bandwidth다. arithm
 - [RDMA·GPUDirect RDMA](gpu/11-rdma-and-gpudirect-rdma.md)
 - [InfiniBand·RoCE](gpu/12-infiniband-roce-and-hardware.md)
 - [NCCL collectives](gpu/13-nccl-collectives-observability-labs.md)
+
+<br>
+
+## CUDA kernel과 GPU 프로그래밍
+
+[CUDA 독립 교재](cuda/README.md) — Host/device, grid/block/warp, memory coalescing, GEMM tiling, Tensor Core, stream/event, kernel fusion, FlashAttention, profiling.
