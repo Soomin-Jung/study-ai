@@ -13,3 +13,10 @@
 | 04 | [확률·정보이론·정규화](04-probability-normalization.md) | softmax, CE, KL, RMSNorm |
 
 [기존 그래프 생성 코드](plot_math.py) · [Core Forge 학습 지도](../learning-paths/core-forge.md). 추가 주제는 선형대수 기초부터 SVD, 확률 분포와 조건부 확률, 수치해석, 최적화, Fourier, 정보이론으로 확장한다. 기존 이관 문서는 원전 재검증 전이다.
+
+## 기초 심화 교재
+
+- [수의 표현, 비율, 단위와 복잡도](05-numbers-units-growth.md) — FLOPs, bytes, 대역폭, 성장률
+- [확률의 구조와 조건부 확률](06-probability-from-events.md) — Bayes, chain rule, likelihood
+- [Softmax와 cross entropy의 유도](07-softmax-cross-entropy.md) — 정규화, gradient, 안정성
+- [선형대수의 정보 변환과 행렬 분해](08-linear-maps-and-rank.md) — rank, projection, SVD, LoRA

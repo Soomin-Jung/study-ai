@@ -1,0 +1,52 @@
+# Softmax와 cross entropy는 왜 이 형태인가
+
+[수학 목차](README.md) · [지수·로그](00-functions-exponents-logarithms.md) · [조건부 확률](06-probability-from-events.md)
+
+## 점수에서 분포로
+
+logit z_i는 제한되지 않은 실수다. 확률은 음수가 아니며 합이 1이어야 한다. 단순 합으로 나누면 음수 및 0분모 문제가 있고 제곱은 부호와 순서를 잃는다. max만 선택하면 학습에 유용한 연속적 차이 정보를 잃는다.
+
+상대 odds가 logit 차이에 지수적으로 의존하도록 p_i/p_j=exp(z_i-z_j)로 놓을 수 있다. 그러면 p_i=C exp(z_i), Σp_i=1에서 C=1/Σexp(z_j). softmax가 유도된다. 특정 요구 조건에 맞춘 선택이지 유일한 분포 변환은 아니다.
+
+~~~math
+p_i=\frac{\exp(z_i)}{\sum_j\exp(z_j)}
+~~~
+
+![Temperature에 따른 softmax](assets/softmax-temperature.svg)
+
+그래프는 두 후보 score의 차이 Δ=z₁-z₂와 첫 후보 확률의 관계다. p₁=1/(1+exp(-Δ/T)). 작은 T는 차이를 증폭하고 큰 T는 분포를 평평하게 한다. T=0은 식의 정의역 밖이며 greedy와 구분한다.
+
+## 왜 정답 확률에 -log를 붙이는가
+
+정답이 one-hot y이고 모델 분포 p일 때 categorical likelihood는 정답 확률이다. 독립 샘플을 가정한 데이터 likelihood는 각 샘플의 likelihood를 곱한다. 이를 최대화하는 것과 log likelihood 최대화는 로그가 증가함수이므로 동치다. 음수 로그를 취하면 loss 최소화로 바뀐다.
+
+~~~math
+L=-\sum_i y_i\ln p_i
+~~~
+
+정답 index k일 때 L=-ln p_k=-z_k+lnΣexp(z_j). likelihood는 0~1이고 log는 음수 또는 0이므로 negative log-likelihood는 0 이상이다.
+
+## 미분의 의미
+
+~~~math
+\frac{\partial L}{\partial z_j}=-y_j+\frac{e^{z_j}}{\sum_i e^{z_i}}=p_j-y_j
+~~~
+
+정답 확률이 낮으면 정답 logit에 큰 음수 gradient가 걸리고, 과대 평가한 오답에는 양수가 걸린다. gradient descent는 이 방향을 반대로 이동한다. 실제 weight gradient는 chain rule을 통해 계산된다.
+
+logits [2,1,0], 정답 두 번째라면 p≈[.665,.245,.090], loss≈1.4076, gradient≈[.665,-.755,.090]. z에 대한 gradient 합은 0이며 이는 공통 상수 이동 불변성과 연결된다.
+
+## 안정적인 계산
+
+exp(1000)은 일반적인 FP64 범위를 넘는다. m=max z를 빼면 모든 exp 인수가 0 이하가 된다.
+
+~~~math
+\mathrm{LSE}(z)=m+\ln\sum_i e^{z_i-m},\qquad
+\ln p_i=z_i-\mathrm{LSE}(z)
+~~~
+
+안정적인 log-softmax를 직접 계산하면 overflow/underflow 문제를 줄인다. 모델 weight가 FP8이어도 reduction/accumulator dtype은 구현에 따라 다르다.
+
+Target q가 확률분포이면 H(q,p)=-Σq_i ln p_i. KL(q||p)=H(q,p)-H(q). target이 고정되면 cross entropy 최소화와 KL 최소화가 동치다. KL은 일반적인 거리(metric)가 아니며 비대칭이다.
+
+연결: [Bi-encoder](../pooling/02-bi-encoder.md), [CLIP](../pooling/04-vision-embedding.md), [분산 online softmax](../deployment/parallelism-and-kv.md), [LLM 학습](../llm/04-training-and-reasoning.md).
