@@ -21,4 +21,12 @@ PDD는 prefill의 compute-heavy 작업과 decode의 bandwidth-sensitive 작업�
 
 실험은 workload 분포, model revision, dtype, GPU topology, token budget, concurrency를 고정하고 바꾼 변수만 기록한다. TTFT·ITL·E2E·SLO goodput·통신·HBM·전력과 오류를 측정한다.
 
-[이관 예정인 범용 최적화 교재의 원본](https://github.com/Soomin-Jung/temp/tree/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization).
+
+
+## 심화 교재
+
+- [Serving optimization](optimization/README.md)
+- [Prefill/Decode 최적화](optimization/04-prefill-decode-optimization.md)
+- [Parallelism과 fabric](optimization/05-parallelism-and-fabric.md)
+- [분산 축과 KV 이동의 계산](parallelism-and-kv.md)
+- [실험 설계](optimization/07-observability-and-experiment-design.md)

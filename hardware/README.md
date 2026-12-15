@@ -19,3 +19,14 @@ flowchart TD
 FLOPs는 연산 횟수, FLOP/s는 연산 속도, bytes/s는 bandwidth다. arithmetic intensity=FLOPs/bytes. Roofline의 이상 성능 상한 min(peak compute, intensity×memory bandwidth). 어떤 bytes를 세는지 명확히 하고, precision·sparsity·clock·kernel 조건을 대조한다. GEMM에서 tile은 on-chip data reuse를 증가시켜 HBM traffic을 줄이려는 설계다. GPU 간 collective와 네트워크는 별도의 roofline/latency 제약을 만든다.
 
 하위 학습: GPU SM, warps, Tensor Cores, numeric formats, HBM/L2, PCIe/NVLink/NVSwitch, RDMA/GDR, InfiniBand/RoCE, NCCL collectives, topology, observability. CPU cache, NUMA, interrupt, I/O scheduling은 추가 심화 영역이다.
+
+## GPU 심화 교재
+
+- [GPU Architecture 전체 지도](gpu/README.md)
+- [CUDA execution과 SM](gpu/02-cuda-execution-model-and-sm.md)
+- [메모리와 데이터 이동](gpu/03-memory-and-data-movement.md)
+- [수치 정밀도와 Tensor Core](gpu/05-numerical-precision-and-tensor-cores.md)
+- [PCIe·NVLink·NVSwitch](gpu/10-pcie-nvlink-nvswitch.md)
+- [RDMA·GPUDirect RDMA](gpu/11-rdma-and-gpudirect-rdma.md)
+- [InfiniBand·RoCE](gpu/12-infiniband-roce-and-hardware.md)
+- [NCCL collectives](gpu/13-nccl-collectives-observability-labs.md)

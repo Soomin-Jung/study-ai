@@ -603,3 +603,9 @@ Stage별 처리율을 μE, μP, μD라고 할 때 요청당 작업량과 workloa
 핵심 원전: [ViT](https://arxiv.org/abs/2010.11929) → [CLIP](https://arxiv.org/abs/2103.00020) → [SigLIP](https://arxiv.org/abs/2303.15343) → [LLaVA](https://arxiv.org/abs/2304.08485) → [TrOCR](https://arxiv.org/abs/2109.10282) / [Donut](https://arxiv.org/abs/2111.15664) → [Qwen2.5-VL](https://arxiv.org/abs/2502.13923) → [Qwen3-VL](https://arxiv.org/abs/2511.21631) → [DeepSeek-OCR](https://arxiv.org/abs/2510.18234). 추가 배경: [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [RoFormer](https://arxiv.org/abs/2104.09864), [FlashAttention](https://arxiv.org/abs/2205.14135).
 
 **범위 및 한계:** 공개 원전 및 vLLM 문서에 기반한 개념 교재다. 수식은 명시된 일반화 가정에서 유도했다. 체크포인트별 실제 layer/config, processor 동작, GPU profiling, 최신 엔진 버전 호환성은 별도 확인이 필요하다. 본문은 공개 저장소에 적합하도록 사내 모델명, 주소, 운영 통계 및 환경 정보를 제외했다.
+
+## 연결 교재
+
+- [Vision embedding과 contrastive objective](../pooling/04-vision-embedding.md)
+- [지수와 로그](../mathematics/00-functions-exponents-logarithms.md)
+- [GPU 아키텍처](../hardware/gpu/README.md)

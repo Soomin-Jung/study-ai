@@ -47,3 +47,10 @@ flowchart TD
 화살표는 학습 의존성 및 개념 연결을 뜻하며 직접적인 논문 인용을 보장하지 않는다.
 
 [위키 홈](../README.md) · [수학](../mathematics/README.md) · [Inference](../inference/README.md) · [Pooling](../pooling/README.md)
+
+## 연결 교재
+
+- [Attention 심화](attention/README.md)
+- [행렬곱에서 QKV까지](attention/00a-matrix-gemm-to-qkv-from-zero.md)
+- [Speculative decoding](../inference/speculative-decoding/README.md)
+- [모델별 연구](../models/README.md)

@@ -42,3 +42,11 @@ flowchart LR
 | Control plane | desired state, rollout, drain | convergence, rollback |
 
 [요청 수명주기와 계정](request-lifecycle.md) · [라우팅·캐시](routing-cache.md). 이론적 아키텍처와 특정 운영 구성은 구분한다.
+
+## 네트워크와 서비스 경계
+
+- [Networking 교재](networking/README.md)
+- [HTTP와 streaming](networking/01-http-request-response-and-streaming.md)
+- [SSE](networking/02-sse-deep-dive.md) · [WebSocket](networking/03-websocket-deep-dive.md)
+- [Kubernetes Service와 endpoints](networking/10-kubernetes-service-endpoints.md)
+- [L4/L7 요청 라우팅](networking/11-l4-l7-llm-serving-routing.md)
