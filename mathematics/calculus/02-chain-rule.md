@@ -1,0 +1,45 @@
+# 편미분, gradient와 연쇄법칙
+
+[목차](README.md) · [다음: 적분](03-integral.md)
+
+<br>
+
+## 입력이 여러 개일 때
+
+L(a,b)=a²+3b²라 하자. a를 바꾸는 동안 b를 고정하면 ∂L/∂a=2a. b를 바꾸는 동안 a를 고정하면 ∂L/∂b=6b다. 편미분은 다른 변수를 고정하고 한 변수의 국소 영향을 측정한다.
+
+~~~math
+\nabla L(a,b)=\begin{bmatrix}2a\\6b\end{bmatrix}
+~~~
+
+두 성분을 묶은 gradient는 유클리드 좌표계에서 가장 빠르게 증가하는 방향을 가리킨다. 작은 이동 v=(v_a,v_b)에 대한 변화는 ∇Lᵀv로 근사된다. 내적이 가장 음수가 되는 방향은 같은 길이의 이동 중 -∇L 방향이다.
+
+<br>
+
+## 합성된 함수의 변화
+
+y=f(g(x))라 하자. x의 작은 변화 Δx가 g에서 약 g′(x)Δx가 되고, 다시 f에서 약 f′(g(x))g′(x)Δx가 된다. 따라서
+
+~~~math
+\frac{dy}{dx}=f'(g(x))g'(x)
+~~~
+
+이것이 chain rule(연쇄법칙)이다. 엄밀한 성립에는 해당 점의 미분 가능성이 필요하다.
+
+~~~mermaid
+flowchart LR
+ X["x"] --> G["g(x)"] --> F["f(g(x))"] --> L["Loss"]
+ L -. "local gradient" .-> F
+ F -. "multiply local derivative" .-> G
+ G -. "multiply local derivative" .-> X
+~~~
+
+<br>
+
+## 한 개의 뉴런으로 계산하기
+
+z=wx+b, L=(z-y)²/2. x=2,w=1,b=0,y=5이면 z=2, L=4.5다. dL/dz=z-y=-3, dz/dw=x=2. 연쇄법칙으로 dL/dw=-6이다. 학습률 0.1로 이동하면 w=1-0.1×(-6)=1.6, z=3.2, L=1.62다.
+
+역전파(Backpropagation)는 계산 그래프에서 이러한 국소 미분을 역방향으로 전달하고 여러 경로에서 모인 기여를 합한다. 경사하강법은 역전파로 얻은 gradient를 사용해 파라미터를 이동하는 별개의 과정이다.
+
+[최적화](../optimization/README.md).

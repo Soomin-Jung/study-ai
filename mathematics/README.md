@@ -4,6 +4,20 @@
 
 공식을 사용하는 법보다 함수가 어떤 정보를 변화시키는지 먼저 이해한다.
 
+<br>
+
+## 처음부터 시작하는 길
+
+- [수학 읽기: 숫자, 기호, 그리스 문자, 그래프, 증명](00-math-primer/README.md)
+- [미적분: 변화율, 연쇄법칙, 적분](calculus/README.md)
+- [최적화](optimization/README.md)
+- [공학수학](engineering-math/README.md)
+- [확률과 통계](probability-statistics/README.md)
+- [활성화 함수 개별 사전](activations/README.md)
+- [정규화](normalization/README.md)
+
+<br>
+
 | 장 | 내용 | 연결 |
 |---|---|---|
 | 00 | [함수·지수·로그](00-functions-exponents-logarithms.md) | logit, likelihood, loss |
