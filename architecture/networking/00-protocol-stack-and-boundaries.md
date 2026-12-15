@@ -4,6 +4,8 @@
 
 업데이트: 2026-09-02
 
+<br>
+
 ## 1. HTTP, SSE, WebSocket은 동급 개념이 아니다
 
 | 이름 | 주된 계층/역할 | 경계 단위 | 방향성 | 연결과의 관계 |
@@ -22,6 +24,8 @@
 - HTTP request에 결과 JSON 하나를 담아 끝낼 것인가?
 - 같은 HTTP response body를 열어 두고 SSE event를 연속 전송할 것인가?
 - HTTP로 handshake한 뒤 WebSocket message channel로 전환할 것인가?
+
+<br>
 
 ## 2. 같은 text가 여러 경계로 포장된다
 
@@ -53,6 +57,8 @@ flowchart TD
 
 client parser는 `read()` 한 번을 event 하나로 해석해서는 안 된다. byte를 누적하고 상위 protocol delimiter/framing을 기준으로 복원해야 한다.
 
+<br>
+
 ## 3. “온라인 호출” 안에도 세 종류의 수명이 있다
 
 ### 3.1 Connection lifetime
@@ -77,6 +83,8 @@ model generation, tool 실행, background job, conversation turn 같은 논리 �
 
 이 구분 때문에 network timeout을 곧바로 operation 실패로 간주하고 POST 전체를 재시도하면 중복 tool 실행이 가능하다.
 
+<br>
+
 ## 4. 주소와 identity도 층마다 다르다
 
 | 계층 | 예시 identity | 사용 목적 |
@@ -88,6 +96,8 @@ model generation, tool 실행, background job, conversation turn 같은 논리 �
 | LLM runtime | engine ID, Pod UID, KV block location | replica/cache-aware routing |
 
 `previous_response_id`를 처리할 수 있다는 사실은 올바른 vLLM Pod를 고르는 능력과 다르다. state identity는 Agentic tier가 resolve하고, model/engine identity는 routing tier가 별도로 다룬다.
+
+<br>
 
 ## 5. 판단 원칙
 

@@ -5,6 +5,8 @@
 업데이트: 2026-09-02
 기준: Kubernetes kube-proxy iptables mode를 중심으로 설명
 
+<br>
+
 ## 1. Service는 무엇인가
 
 Kubernetes Service는 변하는 Pod 집합 앞에 stable virtual address와 port를 제공하는 API object다. 일반적인 selector 기반 ClusterIP Service에는 application proxy process가 별도로 뜨지 않는다. control plane과 node dataplane이 다음 상태를 연결한다.
@@ -20,6 +22,8 @@ flowchart TD
 ```
 
 Kubernetes 문서상 EndpointSlice는 Service의 network endpoint를 표현하는 source of truth다. selector가 있는 Service는 controller가 matching Pod를 바탕으로 EndpointSlice를 관리한다.
+
+<br>
 
 ## 2. Object contract
 
@@ -68,6 +72,8 @@ endpoints:
 
 Service selector가 실제 packet forwarding을 직접 수행하는 것이 아니다. selector 변화가 EndpointSlice membership으로 반영되고, kube-proxy가 그 변화를 watch하여 dataplane rule을 갱신한다.
 
+<br>
+
 ## 3. kube-proxy iptables path
 
 Pod가 ClusterIP에 새 TCP connection을 열 때 개념적 packet path는 다음과 같다.
@@ -98,6 +104,8 @@ HTTP request #3 ┘
 
 HTTP/2에서는 한 TCP connection에 많은 concurrent HTTP stream을 multiplex할 수 있어 이 현상이 더 강해진다. SSE와 WebSocket은 request/connection 자체가 오래 살아 있으므로 backend 고정 시간이 길다.
 
+<br>
+
 ## 4. `sessionAffinity: None`의 정확한 의미
 
 `None`은 Kubernetes가 source ClientIP를 기준으로 별도의 sticky mapping을 만들지 않는다는 뜻이다. 다음을 뜻하지 않는다.
@@ -107,6 +115,8 @@ HTTP/2에서는 한 TCP connection에 많은 concurrent HTTP stream을 multiplex
 - workload가 균등하게 분산된다.
 
 새 connection이 충분히 많고 비슷한 비용을 가질 때만 connection-count 분산이 request/load 분산과 가까워진다. LLM request는 prompt 길이와 output 길이 차이가 크므로 round-robin connection 수와 GPU load는 쉽게 어긋난다.
+
+<br>
 
 ## 5. Endpoint lifecycle
 
@@ -139,6 +149,8 @@ ready=false 또는 selector membership 제거
 
 Pod가 곧바로 종료되면 existing stream은 reset될 수 있다. readiness/label removal, preStop, application drain, connection close, termination grace period를 한 sequence로 설계해야 한다.
 
+<br>
+
 ## 6. Connection pool이라는 숨은 sticky layer
 
 client가 L7 proxy이고 upstream Service에 persistent connection pool을 유지하면 EndpointSlice에서 Pod를 제거해도 proxy가 이미 갖고 있던 connection을 재사용할 수 있다.
@@ -157,6 +169,8 @@ Service rule은 새 connection의 첫 packet에 적용된다. existing connectio
 - backend가 `Connection: close` 또는 graceful GOAWAY/close 수행
 - L7 router가 EndpointSlice를 직접 watch하고 Pod IP connection을 관리
 
+<br>
+
 ## 7. Service 유형과 backend identity
 
 | 접근 | DNS/VIP 결과 | 최종 Pod 선택권 | 장점 | 위험/한계 |
@@ -168,6 +182,8 @@ Service rule은 새 connection의 첫 packet에 적용된다. existing connectio
 
 Headless Service도 자동으로 request-aware load balancing을 제공하지 않는다. DNS가 여러 address를 반환해도 resolver ordering, TTL, client connection pool이 실제 선택을 결정한다.
 
+<br>
+
 ## 8. `internalTrafficPolicy`와 topology
 
 - `Cluster`는 어느 node의 endpoint든 사용할 수 있다.
@@ -175,6 +191,8 @@ Headless Service도 자동으로 request-aware load balancing을 제공하지 �
 - topology-aware routing은 network proximity를 개선할 수 있지만 prompt/KV cache location이나 GPU queue를 이해하는 LLM-aware routing은 아니다.
 
 network-locality, KV-locality, load는 서로 다른 objective다. 한 정책이 세 가지를 자동 최적화한다고 가정하지 않는다.
+
+<br>
 
 ## 9. EndpointSlice scaling과 전파
 

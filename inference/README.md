@@ -29,6 +29,8 @@ L=layer 수, T=token 수, H_kv=KV head 수, d_h=head dimension, s=element bytes.
 
 Inference의 정본은 일반 엔진 원리와 실제 vLLM 구현을 구분한다. 구현은 [vLLM 공식 문서](https://docs.vllm.ai/)와 고정 버전 코드를 대조한다. [Pooling](../pooling/06-serving.md)은 생성형 decode와 다른 요청 종류다.
 
+<br>
+
 ## 심화 교재
 
 - [Speculative decoding](speculative-decoding/README.md)

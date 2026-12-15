@@ -8,6 +8,8 @@
 
 Little's law L=λW는 안정적인 시스템의 장기 평균 관계다. 100 requests/s, 평균 체류 2s라면 평균 동시 요청 약 200개다. 이는 p95나 한 순간의 queue depth를 예측하는 식이 아니다.
 
+<br>
+
 ## 사용량 및 비용
 
 예약과 실제 사용량을 분리한다. admission에서 제한량을 원자적으로 예약하고 종료 시 실제 usage로 정산한다. 중단 요청의 처리된 토큰, cache hit token, provider-side tool call, 재시도 중복 과금을 계약에 맞게 기록한다. ledger의 idempotency key와 append-only 이벤트, reconciliation이 중요하다.

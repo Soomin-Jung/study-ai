@@ -19,6 +19,8 @@ stateDiagram-v2
 
 상태도는 개념 모델이며 실제 vLLM enum을 복제한 것은 아니다. KV block, prefix reference, transfer lease, sampling state는 각각 수명이 다르다. cancellation과 error 경로에서도 참조를 해제해야 한다.
 
+<br>
+
 ## Prefill과 decode
 
 N=prompt token 수, D=hidden size. dense projection의 행렬곱 X[N,D] W[D,D_out] 비용은 multiply-add를 2 FLOPs로 세면 2ND D_out. attention score QKᵀ는 head별 Q[N,d_h] K[N,d_h]에서 N×N score를 만든다. causal mask로 허용된 쌍은 N(N+1)/2이지만 실제 kernel FLOPs는 구현에 의존한다. decode는 새 query 한 개와 이전 T개의 key를 비교하므로 head당 score 연산은 약 2Td_h FLOPs. 이전 KV를 읽어야 하므로 cache traffic은 T에 따라 늘어난다.

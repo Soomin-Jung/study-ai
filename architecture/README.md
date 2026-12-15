@@ -43,6 +43,8 @@ flowchart LR
 
 [요청 수명주기와 계정](request-lifecycle.md) · [라우팅·캐시](routing-cache.md). 이론적 아키텍처와 특정 운영 구성은 구분한다.
 
+<br>
+
 ## 네트워크와 서비스 경계
 
 - [Networking 교재](networking/README.md)

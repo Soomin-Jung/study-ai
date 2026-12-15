@@ -4,11 +4,15 @@
 
 업데이트: 2026-09-02
 
+<br>
+
 ## 1. HTTP의 기본 semantic
 
 HTTP는 client가 request message를 보내고 server가 response message를 반환하는 application protocol이다. request와 response는 각각 start-line/pseudo-header, header fields, 선택적인 content로 구성된다. HTTP 자체는 stateless semantic이지만, authentication cookie, response ID, application DB가 상태를 추가할 수 있다.
 
 `stream=false`와 `stream=true` 모두 보통 **HTTP request 하나와 HTTP response 하나**다. 차이는 response content를 언제, 어떤 application framing으로 노출하는가에 있다.
+
+<br>
 
 ## 2. LLM non-streaming flow
 
@@ -30,6 +34,8 @@ model server 내부에서는 token이 점진적으로 생성돼도 client에게�
 - TTFT는 client-visible metric이 되기 어렵고 전체 response latency에 포함된다.
 - client는 첫 semantic output을 generation 완료 뒤에 받는다.
 - proxy는 body size 제한, buffering, JSON parsing/rewriting을 적용하기 쉽다.
+
+<br>
 
 ## 3. LLM HTTP streaming flow
 
@@ -61,6 +67,8 @@ response status/header는 보통 한 번 전송되고 response body가 열린 �
 
 SSE는 HTTP/1.1 chunked transfer coding과 동의어가 아니다. HTTP/2/3에서도 SSE media format을 사용할 수 있고, H2/H3에는 H1의 `Transfer-Encoding: chunked`가 없다.
 
+<br>
+
 ## 4. 네 개의 chunk를 구분한다
 
 | 흔히 “chunk”라 부르는 것 | 실제 의미 | 누가 경계를 결정하는가? |
@@ -77,6 +85,8 @@ SSE는 HTTP/1.1 chunked transfer coding과 동의어가 아니다. HTTP/2/3에�
 - proxy가 upstream event를 잠시 모아 큰 HTTP DATA frame으로 보낸다.
 - tool-call JSON arguments가 여러 semantic delta에 걸쳐 도착한다.
 
+<br>
+
 ## 5. Persistent connection과 load balancing
 
 HTTP/1.1 keep-alive client가 proxy/Service에 connection 하나를 열고 request 100개를 순차 전송하면 L4 load balancer 관점에서는 **flow 하나**다. HTTP/2는 request 100개를 한 TCP connection의 서로 다른 stream으로 동시에 보낼 수도 있다.
@@ -91,6 +101,8 @@ HTTP/1.1 keep-alive client가 proxy/Service에 connection 하나를 열고 reque
 ```
 
 `sessionAffinity: None`은 새 connection마다 ClientIP sticky rule을 만들지 않는다는 뜻이지, HTTP request마다 다른 Pod를 고른다는 뜻이 아니다.
+
+<br>
 
 ## 6. Backpressure와 flow control
 
@@ -114,6 +126,8 @@ application queue
 - HTTP/2 connection/stream flow-control stall
 - proxy high-water mark와 maximum response duration
 
+<br>
+
 ## 7. Timeout을 하나로 두면 안 되는 이유
 
 | timeout | 보호 대상 | LLM에서의 의미 |
@@ -126,6 +140,8 @@ application queue
 | drain timeout | rollout 시 기존 connection | SSE/WS를 얼마나 기다릴지 결정 |
 
 SSE/WS에는 일반 REST endpoint보다 긴 idle/drain 정책 또는 heartbeat가 필요할 수 있다. 반면 무한 timeout은 zombie connection과 자원 누수를 감춘다.
+
+<br>
 
 ## 8. Retry와 idempotency
 
@@ -148,6 +164,8 @@ outer proxy가 POST 전체를 blind retry하면 tool 또는 state transition이 
 4. tool side effect 또는 state commit 여부를 확인할 수 있는 경우
 
 stateful/agentic endpoint는 idempotency key, operation status 조회, explicit resume/cancel 같은 application contract 없이 자동 replay하지 않는다.
+
+<br>
 
 ## 9. Proxy 검증 체크리스트
 

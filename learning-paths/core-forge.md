@@ -12,12 +12,16 @@
 
 ---
 
+<br>
+
 ## 실제 교재: AI Mathematics
 
 - [수학 교재 인덱스](../mathematics/README.md) — 함수·미분, 활성화 함수와 도함수, 벡터·선형대수, 확률·정규화. SVG 그래프와 재현 코드 포함.
 - [VLM 원리와 기술 계보](../vlm/00-lineage.md) — 수학에서 시각 encoder와 멀티모달 LLM까지 연결하는 사례.
 
 - [LLM 기술 계보 및 원리 교재](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/README.md) — 확률적 언어 모델부터 Transformer, 학습, hybrid architecture 및 serving까지.
+
+<br>
 
 ## 0. 지도를 읽는 방법
 
@@ -145,6 +149,8 @@ flowchart TD
 
 다음 주요 관문이다.
 
+<br>
+
 ## B1. Local change
 
 전체 평균과 현재 지점의 반응을 분리한다.
@@ -161,6 +167,8 @@ flowchart TD
 
 예: 전체 concurrency 10→100 평균 TTFT 증가율과 현재 concurrency 80 근처의 증가율은 다를 수 있다.
 
+<br>
+
 ## B2. Limit — 극한
 
 핵심 질문:
@@ -168,6 +176,8 @@ flowchart TD
 > 두 점을 같은 점으로 만들어 0/0을 계산하는 대신, 서로 다른 상태를 유지하면서 간격을 계속 줄이면 무엇에 가까워지는가?
 
 여기서 0이다와 0으로 가까워진다를 엄밀히 구분한다.
+
+<br>
 
 ## B3. Derivative — 미분
 
@@ -179,6 +189,8 @@ flowchart TD
 - latency sensitivity
 - loss sensitivity
 - local linear approximation
+
+<br>
 
 ## B4. Partial Derivative / Gradient
 
@@ -193,6 +205,8 @@ Loss = f(w1, w2, w3, ...)
 ~~~
 
 각 방향의 변화율 → 편미분, 이를 한 객체로 묶음 → Gradient.
+
+<br>
 
 ## B5. Chain Rule / Backpropagation
 
@@ -228,6 +242,8 @@ Scalar
 Vector
 ~~~
 
+<br>
+
 ## C1. Vector
 - 여러 숫자를 한 상태로 묶는 이유
 - 성분(component)과 축(axis)
@@ -238,6 +254,8 @@ LLM 연결:
 - hidden state
 - Q/K/V vector
 - gradient vector
+
+<br>
 
 ## C2. Distance & Norm
 
@@ -263,6 +281,8 @@ Norm
 - gradient clipping
 - similarity와 scale 분리
 
+<br>
+
 ## C3. Dot Product
 
 핵심 질문:
@@ -273,6 +293,8 @@ Norm
 - cosine similarity
 - projection
 - Attention의 QK^T
+
+<br>
 
 ## C4. Projection
 
@@ -288,9 +310,13 @@ Attention/representation을 이해하는 중요한 기하학적 기반.
 
 y = Wx + b
 
+<br>
+
 ## D1. Matrix
 
 행렬을 숫자 표가 아니라 **벡터를 다른 벡터로 바꾸는 규칙**으로 본다.
+
+<br>
 
 ## D2. Matrix Multiplication
 
@@ -305,6 +331,8 @@ y = Wx + b
 - GEMM
 - Tensor Core
 
+<br>
+
 ## D3. Linear Transformation
 
 - scale
@@ -315,11 +343,15 @@ y = Wx + b
 
 입력 표현 공간을 다른 표현 공간으로 바꾼다는 감각을 만든다.
 
+<br>
+
 ## D4. Basis
 
 > 같은 벡터라도 어떤 축을 기준으로 보느냐에 따라 좌표가 달라질 수 있다.
 
 representation learning을 이해하는 중요한 기반.
+
+<br>
 
 ## D5. Rank
 
@@ -331,11 +363,15 @@ representation learning을 이해하는 중요한 기반.
 - low-rank
 - LoRA
 
+<br>
+
 ## D6. Eigenvalue / Eigenvector
 
 > 변환을 적용해도 방향은 유지되고 크기만 바뀌는 특별한 방향은 무엇인가?
 
 반복 변환, 안정성, 스펙트럼 분석의 기반.
+
+<br>
 
 ## D7. SVD
 
@@ -361,11 +397,17 @@ representation learning을 이해하는 중요한 기반.
 
 # 6. Phase E — Probability & Information: LLM이 왜 확률분포를 출력하는가
 
+<br>
+
 ## E1. Probability foundation
 비율 → 가능성 → 확률로 연결.
 
+<br>
+
 ## E2. Random Variable / Distribution
 한 값만 예측하는 대신 가능한 결과 전체에 값이 어떻게 분포하는지 본다.
+
+<br>
 
 ## E3. Expectation / Variance
 - expectation: 분포의 중심
@@ -373,11 +415,15 @@ representation learning을 이해하는 중요한 기반.
 
 제곱을 다시 여기서 만난다.
 
+<br>
+
 ## E4. Conditional Probability
 
 > 어떤 정보가 주어졌을 때 가능성이 어떻게 바뀌는가?
 
 LLM의 next-token prediction과 자연스럽게 연결된다.
+
+<br>
 
 ## E5. Logit → Softmax → Probability
 
@@ -402,12 +448,16 @@ sampling
 - 왜 합을 1로 만드는가?
 - score와 probability는 왜 다른가?
 
+<br>
+
 ## E6. Entropy / Cross Entropy / KL
 연결:
 - training objective
 - uncertainty
 - model distribution vs target distribution
 - distillation
+
+<br>
 
 ## E7. Sampling
 - temperature
@@ -446,6 +496,8 @@ Backward
   ▼
 Optimizer
 ~~~
+
+<br>
 
 ## 핵심 노드
 
@@ -498,6 +550,8 @@ Gradient를 계산하는 것과 parameter를 업데이트하는 것은 별개의
 
 # 8. Phase G — Transformer Core
 
+<br>
+
 ## G1. Tokenization
 
 ~~~text
@@ -510,6 +564,8 @@ Token ID
 
 1차시의 ID는 수량이 아니라 식별자라는 내용이 다시 등장한다.
 
+<br>
+
 ## G2. Embedding
 
 ~~~text
@@ -521,11 +577,15 @@ High-dimensional vector
 
 좌표/벡터 공간과 연결.
 
+<br>
+
 ## G3. Position
 - positional encoding
 - RoPE
 
 순서 정보가 왜 필요한가?
+
+<br>
 
 ## G4. Q / K / V
 
@@ -537,6 +597,8 @@ Hidden state X
 ~~~
 
 행렬/선형변환이 그대로 구현된다.
+
+<br>
 
 ## G5. Attention
 
@@ -559,6 +621,8 @@ softmax
 → 정보의 weighted combination
 ~~~
 
+<br>
+
 ## G6. MHA / MQA / GQA
 
 Head를 왜 여러 개 두는가?
@@ -569,8 +633,12 @@ KV head를 줄이면 무엇을 잃고 무엇을 얻는가?
 - memory bandwidth
 - serving throughput
 
+<br>
+
 ## G7. MLP / SwiGLU
 Attention 뒤의 representation transformation.
+
+<br>
 
 ## G8. Residual + RMSNorm
 Deep Learning 단계의 수학을 Transformer block 안에서 재해석.
@@ -581,6 +649,8 @@ Deep Learning 단계의 수학을 Transformer block 안에서 재해석.
 
 기본 Transformer 이해 후 확장한다.
 
+<br>
+
 ## Attention 계열
 - MHA / MQA / GQA
 - MLA
@@ -589,19 +659,27 @@ Deep Learning 단계의 수학을 Transformer block 안에서 재해석.
 - sparse attention
 - hybrid attention
 
+<br>
+
 ## Position 계열
 - RoPE
 - scaling / long-context extension
 
+<br>
+
 ## FFN 계열
 - SwiGLU
 - gated MLP
+
+<br>
 
 ## MoE
 - router
 - experts
 - top-k routing
 - expert parallelism
+
+<br>
 
 ## Recurrent / Linear Attention
 - state 기반 attention
@@ -638,29 +716,43 @@ Batch
        Response
 ~~~
 
+<br>
+
 ## I1. Prefill vs Decode
 - Prefill: 큰 matrix compute 중심
 - Decode: 작은 step 반복 + KV read 중심
 
 이 차이를 arithmetic intensity와 memory traffic으로 연결.
 
+<br>
+
 ## I2. Continuous Batching
 요청 전체가 아니라 iteration/token budget 기준으로 섞이는 이유.
+
+<br>
 
 ## I3. KV Cache
 - K/V가 무엇인지
 - 왜 저장하는지
 - token/context/heads/dtype가 capacity에 어떻게 반영되는지
 
+<br>
+
 ## I4. Paged Attention / Block Allocation
 연속 메모리 문제를 block/page 관리로 바꾸는 이유.
+
+<br>
 
 ## I5. Chunked Prefill
 긴 prompt를 왜 chunk로 나누는가?
 latency/throughput/memory/scheduling tradeoff.
 
+<br>
+
 ## I6. Prefix Caching
 동일 prefix 계산을 왜 재사용할 수 있는가?
+
+<br>
 
 ## I7. Speculative Decoding
 - draft
@@ -670,6 +762,8 @@ latency/throughput/memory/scheduling tradeoff.
 
 확률과 serving throughput이 만나는 영역.
 
+<br>
+
 ## I8. Scheduler
 - waiting/running
 - max-num-seqs
@@ -677,6 +771,8 @@ latency/throughput/memory/scheduling tradeoff.
 - preemption
 - fairness
 - throughput vs latency
+
+<br>
 
 ## I9. PD Disaggregation
 - Prefill/Decode 자원 특성 분리
@@ -691,6 +787,8 @@ latency/throughput/memory/scheduling tradeoff.
 
 PyTorch 연산이 GPU에서 실제로 어떻게 실행되는지 내려간다.
 
+<br>
+
 ## J1. GPU Physical Hierarchy
 
 ~~~text
@@ -702,6 +800,8 @@ GPU
          ├─ registers
          └─ shared memory
 ~~~
+
+<br>
 
 ## J2. CUDA Execution Model
 
@@ -717,6 +817,8 @@ Warp
 Thread
 ~~~
 
+<br>
+
 ## J3. Memory Hierarchy
 
 ~~~text
@@ -731,8 +833,12 @@ HBM
 
 latency, capacity, bandwidth의 차이를 구분한다.
 
+<br>
+
 ## J4. GEMM / Tensor Core
 Transformer의 대부분을 차지하는 matrix multiplication이 실제 hardware에서 어떻게 실행되는가.
+
+<br>
 
 ## J5. Compute-bound vs Memory-bound
 
@@ -746,11 +852,17 @@ Transformer의 대부분을 차지하는 matrix multiplication이 실제 hardwar
 - KV cache
 - quantization
 
+<br>
+
 ## J6. Arithmetic Intensity / Roofline
 FLOPs와 memory traffic의 관계로 bottleneck을 분석.
 
+<br>
+
 ## J7. Kernel Fusion / FlashAttention
 중간 tensor를 HBM에 쓰고 읽는 일을 줄이면 왜 빨라지는가?
+
+<br>
 
 ## J8. CUDA Graph / Compilation
 kernel launch 및 runtime overhead를 줄이고 실행 경로를 고정하는 이유.
@@ -760,6 +872,8 @@ kernel launch 및 runtime overhead를 줄이고 실행 경로를 고정하는 �
 # 12. Phase K — Distributed Inference
 
 한 GPU의 한계를 넘어갈 때 시작된다.
+
+<br>
 
 ## K1. Tensor Parallel
 
@@ -776,14 +890,22 @@ XW
 Collective communication
 ~~~
 
+<br>
+
 ## K2. Pipeline Parallel
 layer를 stage로 분리.
+
+<br>
 
 ## K3. Data Parallel / Replica
 model replica와 request distribution.
 
+<br>
+
 ## K4. Expert Parallel
 MoE expert를 GPU/node에 분산.
+
+<br>
 
 ## K5. Collectives
 - AllReduce
@@ -792,6 +914,8 @@ MoE expert를 GPU/node에 분산.
 - AllToAll
 
 어떤 parallelism에서 왜 어떤 collective가 필요한지 연결.
+
+<br>
 
 ## K6. Topology
 
@@ -811,11 +935,17 @@ IB / RoCE
 Remote GPU
 ~~~
 
+<br>
+
 ## K7. RDMA / GPUDirect RDMA
 CPU bounce 없이 GPU memory 간 data path를 단축하는 이유.
 
+<br>
+
 ## K8. NCCL
 Collective algorithm과 실제 topology/fabric의 매핑.
+
+<br>
 
 ## K9. Scaling Efficiency
 
@@ -843,6 +973,8 @@ Actual scale-out
 
 최종적으로 모델과 GPU를 서비스 시스템 안에 넣는다.
 
+<br>
+
 ## Request Lifecycle
 
 ~~~text
@@ -860,6 +992,8 @@ GPU
   ↓
 Streamed Response
 ~~~
+
+<br>
 
 ## 주요 주제
 - API semantics / streaming / cancellation
@@ -1120,6 +1254,8 @@ X
 즉 최종 목표는 **수학을 공부하는 것 자체가 아니라, 정보 변환의 근원을 끝까지 추적하는 능력**이다.
 
 ---
+
+<br>
 
 ## 한 문장 원칙
 

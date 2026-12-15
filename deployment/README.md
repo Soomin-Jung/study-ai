@@ -21,7 +21,7 @@ PDD는 prefill의 compute-heavy 작업과 decode의 bandwidth-sensitive 작업�
 
 실험은 workload 분포, model revision, dtype, GPU topology, token budget, concurrency를 고정하고 바꾼 변수만 기록한다. TTFT·ITL·E2E·SLO goodput·통신·HBM·전력과 오류를 측정한다.
 
-
+<br>
 
 ## 심화 교재
 

@@ -14,11 +14,15 @@
 | DCP | decode context/KV 처리 축 | partial attention과 reduction, 그룹 제약 |
 | PDD | prefill/decode 단계 | 전송, handoff, 독립 queue |
 
+<br>
+
 ## TP의 행렬 유도
 
 Y=XW에서 W를 출력 열 방향으로 p개 분할하면 W=[W1,...,Wp], Yi=XWi. concat(Yi)가 원래 Y다. 입력 행 방향 분할이면 X=[X1,...,Xp], W를 대응 행으로 분할해 Y=sum(XiWi)를 얻는다. 따라서 후자의 결과에는 reduction이 필요하다. 실제 FFN/QKV는 연속 layer 사이에서 shard를 유지해 불필요한 gather를 줄인다.
 
 ring all-reduce에서 메시지 S bytes, p ranks라면 rank당 통신량은 이상적인 ring 모델에서 2(p-1)S/p. 실제 시간은 단계별 latency, link bandwidth, topology, overlap에 좌우된다. [TP와 inference cost](../llm/attention/00b-tp-and-llm-inference-cost-from-first-principles.md).
+
+<br>
 
 ## DCP와 online softmax 결합
 
@@ -31,6 +35,8 @@ o=u/l
 ~~~
 
 local max를 이용한 안정적 결합은 정확한 softmax attention의 수학적 형태다. 실제 DCP의 collective, KV sharding/replication, TP 그룹 제약은 엔진 및 모델별로 검증한다.
+
+<br>
 
 ## PDD, transfer, offload
 

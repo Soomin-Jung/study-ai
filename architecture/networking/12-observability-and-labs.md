@@ -4,6 +4,8 @@
 
 업데이트: 2026-09-02
 
+<br>
+
 ## 1. 목표
 
 다음 가정을 직접 반증 가능한 실험으로 바꾼다.
@@ -13,6 +15,8 @@
 - EndpointSlice에서 Pod를 빼면 existing stream도 끊기는가?
 - L7 router가 고른 Pod로 실제 packet이 가는가?
 - Agentic → router → vLLM 경로가 Responses field/event를 보존하는가?
+
+<br>
 
 ## 2. 먼저 환경을 고정한다
 
@@ -31,6 +35,8 @@ vLLM version and model
 ```
 
 같은 `Service` YAML도 dataplane implementation에 따라 관측 command와 rule shape가 다르다.
+
+<br>
 
 ## 3. Service → EndpointSlice 확인
 
@@ -57,6 +63,8 @@ kubectl get endpointslice \
   --watch -o wide
 ```
 
+<br>
+
 ## 4. kube-proxy/conntrack 확인
 
 iptables mode node에서 대표적으로 다음을 본다. root 권한과 cluster 정책을 지킨다.
@@ -76,6 +84,8 @@ tcpdump -nn -i any 'tcp port 8000'
 ```
 
 민감한 prompt/body가 capture에 남을 수 있으므로 synthetic payload만 사용하고 pcap 보존 정책을 정한다.
+
+<br>
 
 ## 5. keep-alive가 만드는 stickiness 실험
 
@@ -104,6 +114,8 @@ backend가 응답 header 또는 body에 자신의 Pod UID를 넣는 test endpoin
 | TCP connections | A가 가장 많고 B/C가 적음 |
 | Service backend selections | TCP connection 생성 수에 가까움 |
 | Pod load uniformity | connection lifetime/request cost에 따라 달라짐 |
+
+<br>
 
 ## 6. Endpoint condition/removal과 drain 실험
 
@@ -140,6 +152,8 @@ t5 Pod process exit
 
 이 실험은 “readiness=false면 endpoint가 즉시 사라진다”와 “EndpointSlice membership에서 제거되면 기존 connection도 즉시 이동한다”라는 서로 다른 오해를 각각 검증한다.
 
+<br>
+
 ## 7. SSE fragmentation proxy test
 
 test proxy가 upstream byte stream을 다음 mode로 변환하게 한다.
@@ -152,6 +166,8 @@ test proxy가 upstream byte stream을 다음 mode로 변환하게 한다.
 - terminal event 직전 disconnect
 
 client parser가 동일 semantic event sequence를 만드는지 golden result와 비교한다. TCP packet capture의 segment 수가 아니라 **decoded event sequence**가 assertion 대상이다.
+
+<br>
 
 ## 8. Responses end-to-end fidelity matrix
 
@@ -177,6 +193,8 @@ D. Client -> Gateway -> Agentic -> model router -> vLLM
 
 body equality는 JSON key order/whitespace가 아니라 semantic JSON과 required raw extension preservation을 본다. 반대로 byte-transparent proxy를 계약으로 삼았다면 raw-body hash도 별도로 측정한다.
 
+<br>
+
 ## 9. Router 선택권 검증
 
 router log에 `decision_id`, selected Pod UID/IP, model, cache/load score를 남기고 backend가 받은 request에 같은 decision ID를 연결한다.
@@ -186,6 +204,8 @@ router_selected_endpoint == actual_backend_endpoint
 ```
 
 이 equality가 깨지면 중간 ClusterIP/DNS/pool이 selection을 다시 수행한 것이다. prompt/raw text는 log에 남기지 않고 hash, token count, cache hit length 같은 최소 정보만 사용한다.
+
+<br>
 
 ## 10. 필수 metric
 
@@ -216,6 +236,8 @@ router_selected_endpoint == actual_backend_endpoint
 - DB transaction/failure
 - partial stream 뒤 retry attempt
 - tool round와 idempotency conflict
+
+<br>
 
 ## 11. 장애 주입 gate
 

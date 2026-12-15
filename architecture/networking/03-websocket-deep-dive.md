@@ -4,6 +4,8 @@
 
 업데이트: 2026-09-02
 
+<br>
+
 ## 1. WebSocket이 필요한 경우
 
 SSE가 하나의 HTTP response에서 server → client event를 흘리는 방식이라면 WebSocket은 connection을 유지하며 양쪽이 독립적으로 message를 보낼 수 있는 full-duplex channel이다.
@@ -17,6 +19,8 @@ LLM/agent workload에서 가능한 이점은 다음과 같다.
 - prewarm과 `previous_response_id` 기반 delta continuation
 
 하지만 “WebSocket이라서 더 stateful하다”가 아니라, **application protocol이 connection 위에 stateful operation contract를 구현할 수 있다**가 정확하다.
+
+<br>
 
 ## 2. Handshake
 
@@ -37,6 +41,8 @@ sequenceDiagram
 
 HTTP/2에서는 classic `Connection: Upgrade`가 아니라 [RFC 8441 extended CONNECT](https://www.rfc-editor.org/rfc/rfc8441.html) 지원이 필요하다. 모든 client/proxy/backend 조합이 이를 지원한다고 가정하지 않는다. 실제 배포에서는 edge 구간을 H1 WebSocket으로 유지하거나 제품의 H2 WebSocket 지원을 명시적으로 검증한다.
 
+<br>
+
 ## 3. Frame과 message
 
 WebSocket은 text/binary data frame, continuation frame, ping, pong, close control frame을 정의한다.
@@ -48,6 +54,8 @@ WebSocket은 text/binary data frame, continuation frame, ping, pong, close contr
 - close handshake와 비정상 TCP close를 구분한다.
 
 SDK/runtime의 WebSocket library가 frame 재조립을 맡더라도 application은 JSON message type, operation ID, sequence를 검증해야 한다.
+
+<br>
 
 ## 4. Multiplexing은 application 책임일 수 있다
 
@@ -71,6 +79,8 @@ server event도 같은 operation/response identity로 연결해야 한다. 그�
 - cancel scope
 - backpressure가 한 operation만 막는지 connection 전체를 막는지
 
+<br>
+
 ## 5. WebSocket이 보장하지 않는 것
 
 | 오해 | 실제 |
@@ -80,6 +90,8 @@ server event도 같은 operation/response identity로 연결해야 한다. 그�
 | ping 성공이면 model generation이 정상이다 | transport peer가 응답한다는 뜻일 뿐이다 |
 | full-duplex라서 무조건 SSE보다 빠르다 | handshake amortization과 payload/implementation에 따라 다르다 |
 | WebSocket connection이 유지되면 backend Pod도 바꿀 수 있다 | 일반 proxy/L4 path에서는 connection이 선택한 backend에 고정된다 |
+
+<br>
 
 ## 6. Gateway와 Kubernetes 영향
 
@@ -99,6 +111,8 @@ Client -- WebSocket --> Agentic API -- HTTP/SSE --> model router --> vLLM
 
 따라서 downstream lmstack/router/vLLM이 client-facing WebSocket을 직접 구현할 필요는 없다. 다만 Agentic API가 disconnect, cancel, response state를 두 transport 사이에서 정확히 중계해야 한다.
 
+<br>
+
 ## 7. Reconnect와 state machine
 
 production reconnect에는 다음 상태가 필요하다.
@@ -112,6 +126,8 @@ production reconnect에는 다음 상태가 필요하다.
 7. replay 가능한 event retention 범위
 
 재연결 client는 “마지막으로 받은 event”와 “마지막으로 server가 commit한 command”의 차이를 해소해야 한다. 단순히 마지막 JSON을 재전송하면 중복 operation이 될 수 있다.
+
+<br>
 
 ## 8. 운영 체크리스트
 

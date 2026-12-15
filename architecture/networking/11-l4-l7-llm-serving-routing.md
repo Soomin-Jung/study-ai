@@ -4,6 +4,8 @@
 
 업데이트: 2026-09-02
 
+<br>
+
 ## 1. L4와 L7이 보는 정보
 
 | 계층/구성요소 | 볼 수 있는 대표 정보 | 할 수 있는 선택 | 볼 수 없는 정보의 예 |
@@ -15,6 +17,8 @@
 | inference-aware router | prompt tokens, queue/load, KV metadata | exact engine/Pod | durable state의 correctness를 대신하지 않음 |
 
 Kubernetes Gateway API `HTTPRoute`의 표준 match는 path, header, method, query parameter 등을 다룬다. LLM JSON body의 `model`이나 prompt prefix를 기준으로 고르려면 inference extension 또는 application router가 필요하다. [Gateway API HTTP routing](https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/)을 참고한다.
+
+<br>
 
 ## 2. Path routing과 model routing은 다른 결정이다
 
@@ -41,6 +45,8 @@ path = /v1/responses
 
 이 관심사 분리의 장점은 model name에 `-resp`, `-chat` 같은 protocol concern을 강제로 넣지 않아도 된다는 것이다. 다만 기존 provider wrapper가 model alias를 protocol selection에 사용한다면 migration 기간에는 명시적 alias contract가 필요할 수 있다.
 
+<br>
+
 ## 3. “Service 수준 routing은 의미가 없다”의 정확한 범위
 
 이 문장은 목적에 따라 판정이 달라진다.
@@ -56,6 +62,8 @@ path = /v1/responses
 따라서 정확한 문장은 다음이다.
 
 > Service-level model routing은 유효하지만, multi-replica ClusterIP 뒤의 **Pod/engine-level cache-aware routing은 의미를 잃는다.**
+
+<br>
 
 ## 4. 왜 KV-aware router 뒤의 ClusterIP가 문제인가
 
@@ -76,6 +84,8 @@ Pod A 선택을 보존하려면 request destination이 Pod A의 routable address
 
 Kubernetes Gateway API Inference Extension도 일반 HTTP load balancing과 달리 model server의 queue, KV cache 같은 inference signal을 고려하는 Endpoint Picker 구조를 정의한다. [Gateway API Inference Extension](https://gateway-api-inference-extension.sigs.k8s.io/)을 참고한다.
 
+<br>
+
 ## 5. Direct Pod routing의 대가
 
 Pod IP direct routing은 kube-proxy의 마지막 선택을 제거하지만 router가 다음 책임을 인수한다.
@@ -92,6 +102,8 @@ Pod IP direct routing은 kube-proxy의 마지막 선택을 제거하지만 route
 
 즉 “Service를 없애면 KV-aware가 된다”가 아니다. **정확한 endpoint selection과 lifecycle control을 application routing plane으로 옮기는 것**이다.
 
+<br>
+
 ## 6. Persistent connection이 routing signal을 무력화하는 경우
 
 router가 request마다 Pod를 다시 계산해도 HTTP client pool이 destination을 Service VIP 하나로만 알고 있으면 동일 TCP connection을 재사용한다. 반대로 destination key를 Pod IP로 분리하면 Pod별 pool을 유지할 수 있다.
@@ -104,6 +116,8 @@ router가 request마다 Pod를 다시 계산해도 HTTP client pool이 destinati
 | Pod별 HTTP/2 connection | router가 stream을 어느 Pod connection에 넣을지 결정 가능 |
 
 Pod별 pool에서도 stale connection eviction, maximum age, GOAWAY/close 처리가 필요하다.
+
+<br>
 
 ## 7. Agentic state와 KV affinity의 관계
 
@@ -118,6 +132,8 @@ performance locality
 ```
 
 두 계층을 분리하면 KV miss가 correctness failure가 아니라 latency/cost degradation이 된다. stable conversation ID나 prompt cache key는 affinity hint로 사용할 수 있지만, response ID는 turn마다 바뀔 수 있어 stable session key로 부적합할 수 있다.
+
+<br>
 
 ## 8. P/D Cell의 이중 routing
 
@@ -140,6 +156,8 @@ Agentic tier가 `previous_response_id`를 제거하고 reconstructed body를 보
 - SSE event/status/error를 client-facing path까지 보존
 
 즉 **state reconstruction은 P/D protocol compatibility를 대신하지 않는다.** global router가 opaque forwarding을 해도 cell-local router가 Chat/Completions 전용 `max_tokens` logic이면 Responses P/D는 깨질 수 있다.
+
+<br>
 
 ## 9. 권고 serving topology
 
@@ -167,6 +185,8 @@ Client
 ```
 
 edge Gateway, authentication, Agentic DB를 모두 뒤집을 필요는 없다. **router→inference backend edge만 Service VIP에서 direct endpoint discovery로 바꾸는 단계적 migration**이 가능하다.
+
+<br>
 
 ## 10. 설계 검증 질문
 

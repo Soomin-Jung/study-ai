@@ -4,6 +4,8 @@
 
 업데이트: 2026-09-02
 
+<br>
+
 ## 용어집
 
 | 용어 | 의미 |
@@ -27,6 +29,8 @@
 | terminal event | operation이 completed/failed/cancelled임을 확정하는 마지막 application event |
 | WebSocket | HTTP handshake 뒤 사용하는 full-duplex message-oriented protocol |
 
+<br>
+
 ## HTTP와 streaming
 
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
@@ -37,6 +41,8 @@
 - [RFC 6455: The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455.html)
 - [RFC 8441: Bootstrapping WebSockets with HTTP/2](https://www.rfc-editor.org/rfc/rfc8441.html)
 
+<br>
+
 ## Kubernetes networking
 
 - [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/)
@@ -46,6 +52,8 @@
 - [Topology Aware Routing](https://kubernetes.io/docs/concepts/services-networking/topology-aware-routing/)
 - [Gateway API HTTP routing](https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/)
 - [Gateway API Inference Extension](https://gateway-api-inference-extension.sigs.k8s.io/)
+
+<br>
 
 ## LLM serving/router source references
 

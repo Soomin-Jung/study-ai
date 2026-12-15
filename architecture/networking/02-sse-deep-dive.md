@@ -4,6 +4,8 @@
 
 업데이트: 2026-09-02
 
+<br>
+
 ## 1. SSE의 정확한 위치
 
 SSE는 `text/event-stream` media type의 UTF-8 text를 HTTP response content로 전달하는 형식이다. browser `EventSource` API는 통상 GET으로 연결하지만, LLM API/SDK는 POST request의 response body를 같은 event-stream 형식으로 직접 parse하기도 한다.
@@ -19,6 +21,8 @@ SSE는 `text/event-stream` media type의 UTF-8 text를 HTTP response content로 
 | replay 안전성 | resource semantics에 의존 | generation/tool POST replay는 위험 가능 |
 
 “SSE는 자동 reconnect된다”는 문장은 browser EventSource 동작에는 맞을 수 있지만, **LLM POST stream이 안전하게 이어진다는 뜻은 아니다.**
+
+<br>
 
 ## 2. Event grammar
 
@@ -40,6 +44,8 @@ data: {"sequence_number":7}
 - `:`로 시작하는 line은 comment이며 heartbeat에 쓰일 수 있다.
 
 LLM vendor가 JSON payload 안의 `type`만 사용하고 SSE `event:` field를 생략할 수도 있다. client는 해당 API contract를 기준으로 parse한다.
+
+<br>
 
 ## 3. 올바른 incremental parser
 
@@ -68,6 +74,8 @@ flowchart TD
     J --> S["Responses state machine"]
 ```
 
+<br>
+
 ## 4. Responses streaming은 token stream 이상이다
 
 Responses 계열 SSE에는 text 외에도 item lifecycle이 있다.
@@ -93,6 +101,8 @@ reasoning, function/custom tool call, tool argument delta, usage, error도 별�
 
 proxy/router가 byte stream을 재해석하지 않더라도 **event order, status, content type, final delimiter, disconnect**를 그대로 보존하는지 검증해야 한다.
 
+<br>
+
 ## 5. Flush와 buffering
 
 server가 event를 생성한 시각과 client가 event를 보는 시각 사이에는 여러 buffer가 있다.
@@ -116,6 +126,8 @@ server가 event를 생성한 시각과 client가 event를 보는 시각 사이�
 - terminal event
 - connection close
 
+<br>
+
 ## 6. Disconnect, cancel, resume
 
 SSE는 server → client channel이다. client가 추가 input/tool result/cancel을 보내려면 보통 별도 HTTP request를 사용한다.
@@ -136,6 +148,8 @@ resume도 자동 보장이 아니다. 안전한 resume에는 최소한 다음이
 - duplicate event 적용을 막는 idempotent reducer
 - tool side effect와 generation replay 정책
 
+<br>
+
 ## 7. Heartbeat
 
 긴 prefill/reasoning 동안 application delta가 없으면 proxy idle timeout이 connection을 끊을 수 있다. SSE comment heartbeat는 connection activity를 만들 수 있다.
@@ -153,6 +167,8 @@ resume도 자동 보장이 아니다. 안전한 resume에는 최소한 다음이
 - operation이 terminal event까지 완료될 것임
 
 heartbeat metric과 operation progress metric을 분리한다.
+
+<br>
 
 ## 8. LLM SSE conformance test
 
