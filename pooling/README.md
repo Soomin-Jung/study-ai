@@ -29,3 +29,10 @@ flowchart LR
 ~~~
 
 Pooling 연산, 모델 architecture, retrieval 알고리즘, API 명칭은 다른 층의 개념이다. 이 구분을 유지한다.
+
+<br>
+
+## 심화
+
+- [임베딩 모델의 표현과 학습](08-embedding-models.md)
+- [Reranking과 순위 손실](09-ranking-losses.md)

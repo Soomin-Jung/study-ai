@@ -34,3 +34,5 @@
 - [확률의 구조와 조건부 확률](06-probability-from-events.md) — Bayes, chain rule, likelihood
 - [Softmax와 cross entropy의 유도](07-softmax-cross-entropy.md) — 정규화, gradient, 안정성
 - [선형대수의 정보 변환과 행렬 분해](08-linear-maps-and-rank.md) — rank, projection, SVD, LoRA
+
+- [선형대수 입문](linear-algebra/README.md) — 스칼라, 벡터, 행렬곱, 고유값과 공간 변환

@@ -30,3 +30,7 @@ PDD는 prefill의 compute-heavy 작업과 decode의 bandwidth-sensitive 작업�
 - [Parallelism과 fabric](optimization/05-parallelism-and-fabric.md)
 - [분산 축과 KV 이동의 계산](parallelism-and-kv.md)
 - [실험 설계](optimization/07-observability-and-experiment-design.md)
+
+<br>
+
+[KV 전송과 offloading](kv-transfer-and-offload.md)

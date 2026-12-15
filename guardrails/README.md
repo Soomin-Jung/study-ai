@@ -23,3 +23,7 @@ flowchart TD
 검증: multilingual·long context, input/output/tool path, adversarial 테스트, precision/recall, false positive/negative, calibration, p95 latency, timeout, fail-open/closed 정책, audit 데이터 최소화. 실제 기업 내부 정책 및 구성은 여기에 게시하지 않는다.
 
 공식 자료: [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails), [OWASP GenAI Security Project](https://genai.owasp.org/).
+
+<br>
+
+[정책 판정과 분류 모델](policy-classification.md)

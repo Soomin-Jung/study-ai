@@ -29,3 +29,7 @@ W는 입력 특징을 혼합하고 b는 기준 위치를 이동한다. 비선형
 | 행동 선택 | 기대 손실 최소화 또는 기대 보상 최대화 | [Decision](../decision/README.md) |
 
 추가 학습 항목: 일반화, regularization, optimizer, initialization, gradient flow, scaling law, post-training, RL/MDP. 아직 독립 심화 장으로 모두 검증된 것은 아니다.
+
+<br>
+
+[표현 학습과 신경망](learning-and-representation.md)
