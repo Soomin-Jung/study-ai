@@ -45,3 +45,9 @@ flowchart TD
 ## 범위
 
 이 저장소는 공개 학술·기술 지식의 정본이다. 실제 운영 계약, 내부 환경, 장애 및 프로젝트 기록은 [temp](https://github.com/Soomin-Jung/temp)에 둔다. 교재의 완성도와 최신성은 별도로 관리하며, 검증하지 않은 모델 스펙과 버전별 사실은 확정하지 않는다.
+
+<br>
+
+## 원전 논문
+
+[논문 리뷰](papers/README.md) — Transformer부터 RMSNorm, SBERT, ColBERT, CLIP, FlashAttention, PagedAttention, DistServe까지.
