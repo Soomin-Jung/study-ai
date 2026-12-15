@@ -1,0 +1,67 @@
+{
+  "source": "Soomin-Jung/temp",
+  "source_commit": "a700045beb4162728e56a5bf89cfdbcf4eb4cf35",
+  "migrated": [
+    {
+      "source": "study/llm-serving-optimization/00-mental-model.md",
+      "target": "deployment/optimization/00-mental-model.md"
+    },
+    {
+      "source": "study/llm-serving-optimization/01-scheduler-token-budget.md",
+      "target": "deployment/optimization/01-scheduler-token-budget.md"
+    },
+    {
+      "source": "study/llm-serving-optimization/02-cache-state-capacity.md",
+      "target": "deployment/optimization/02-cache-state-capacity.md"
+    },
+    {
+      "source": "study/llm-serving-optimization/03-cuda-graphs-and-compilation.md",
+      "target": "deployment/optimization/03-cuda-graphs-and-compilation.md"
+    },
+    {
+      "source": "study/llm-serving-optimization/04-prefill-decode-optimization.md",
+      "target": "deployment/optimization/04-prefill-decode-optimization.md"
+    },
+    {
+      "source": "study/llm-serving-optimization/05-parallelism-and-fabric.md",
+      "target": "deployment/optimization/05-parallelism-and-fabric.md"
+    },
+    {
+      "source": "study/llm-serving-optimization/06-model-architecture-playbook.md",
+      "target": "deployment/optimization/06-model-architecture-playbook.md"
+    },
+    {
+      "source": "study/llm-serving-optimization/07-observability-and-experiment-design.md",
+      "target": "deployment/optimization/07-observability-and-experiment-design.md"
+    },
+    {
+      "source": "study/llm-serving-optimization/08-production-tuning-runbook.md",
+      "target": "deployment/optimization/08-production-tuning-runbook.md"
+    },
+    {
+      "source": "study/llm-serving-optimization/99-glossary-and-references.md",
+      "target": "deployment/optimization/99-glossary-and-references.md"
+    },
+    {
+      "source": "study/llm-serving-optimization/README.md",
+      "target": "deployment/optimization/README.md"
+    },
+    {
+      "source": "study/speculative-decoding/00-foundations-and-method-lineage.md",
+      "target": "inference/speculative-decoding/00-foundations-and-method-lineage.md"
+    },
+    {
+      "source": "study/speculative-decoding/01-vllm-method-taxonomy-and-selection.md",
+      "target": "inference/speculative-decoding/01-vllm-method-taxonomy-and-selection.md"
+    },
+    {
+      "source": "study/speculative-decoding/02-vllm-token-budget-and-slot-topology.md",
+      "target": "inference/speculative-decoding/02-vllm-token-budget-and-slot-topology.md"
+    },
+    {
+      "source": "study/speculative-decoding/README.md",
+      "target": "inference/speculative-decoding/README.md"
+    }
+  ],
+  "retained": []
+}
