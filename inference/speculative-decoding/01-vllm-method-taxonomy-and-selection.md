@@ -1,6 +1,5 @@
 # vLLM Speculative Decoding Method Taxonomy & Selection Guide
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/speculative-decoding/01-vllm-method-taxonomy-and-selection.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-09-03  
 분류: `study/speculative-decoding`  
@@ -147,7 +146,8 @@ cheap proposer
 ```math
 cost per committed token
 approx
-rac{T_{draft} + T_{verify}}
+
+rac{T_{draft} + T_{verify}}
 {E[committed tokens per cycle]}
 ```
 
@@ -1865,7 +1865,7 @@ https://github.com/vllm-project/vllm/tree/v0.28.0/docs/features/speculative_deco
 - [Speculative Decoding: 전통 SD, MTP, DFlash, DSpark의 구조적 차이](00-foundations-and-method-lineage.md)
 - [vLLM Speculative Decoding Token Budget Deep Dive](02-vllm-token-budget-and-slot-topology.md)
 - [Scheduler Budget, Speculative Decoding & CUDA Graph](../../deployment/optimization/01-scheduler-token-budget.md)
-- [DeepSeek-V4 MTP / DSpark](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/05-mtp-dspark-and-speculative-decoding.md)
+- [DeepSeek-V4 MTP / DSpark](../../models/deepseek-v4/05-mtp-dspark-and-speculative-decoding.md)
 
 ---
 

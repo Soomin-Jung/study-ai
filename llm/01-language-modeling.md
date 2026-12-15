@@ -1,6 +1,5 @@
 # 01. 언어 모델의 수학: 문장에서 확률까지
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/01-language-modeling.md) · 원전 및 수치 재검증 전.
 
 [목차](README.md) · [수학 교재](../mathematics/README.md)
 

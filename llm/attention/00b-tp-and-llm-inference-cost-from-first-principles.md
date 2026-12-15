@@ -1,9 +1,8 @@
 # 00b. LLM 물리적 비용을 처음부터 계산하기 — GEMM, FFN, Attention, KV Cache와 Tensor Parallelism
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/00b-tp-and-llm-inference-cost-from-first-principles.md) · 원전 및 수치 재검증 전.
 
 > 대상: LLM 추론 시스템 배포 엔지니어, 행렬곱 및 분산 추론의 기초부터 학습할 독자  
-> 위치: [00a 행렬·GEMM·QKV 입문](00a-matrix-gemm-to-qkv-from-zero.md) 다음, [종합 마스터 노트](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/LLM-serving-hardware-attention-master-notes.md)의 13~16장 앞  
+> 위치: [00a 행렬·GEMM·QKV 입문](00a-matrix-gemm-to-qkv-from-zero.md) 다음, [종합 마스터 노트](LLM-serving-hardware-attention-master-notes.md)의 13~16장 앞  
 > 목적: **TP=1에서 실제로 무엇을 계산하는지 → TP=N에서 어느 축을 나누는지 → KV와 통신을 몇 Byte로 세는지 → GPU 사양에서 어떤 한계를 만나는지** 이해한다.  
 > 모델 예시: PR #27 원고의 Qwen3.8-27B 텍스트 추론, Full/Gated Attention 16층과 GDN 48층.  
 > 범위 제한: GDN의 recurrent 수식·상태 샤딩/통신 최적화는 후속 심화 과정. 여기서는 **Full Attention과 모든 층의 Dense FFN**을 확실히 이해한다.
@@ -648,7 +647,7 @@ I_{\mathrm{ideal}}=\frac{2Ndm}{b(Nd+dm+Nm)}
 
 ## 12. 발표에 적용하는 순서와 후속 학습
 
-이 내용의 **발표용 1회차**는 [슬라이드·발표자 흐름](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/presentation-session-01-hardware-attention-kv-cache.md)에서 별도로 관리한다. 이번 발표는 “**연산량·데이터 이동량이 왜 나오는가, TP가 그 둘을 어떻게 교환하는가**”까지 완결한다.
+이 내용의 **발표용 1회차**는 [슬라이드·발표자 흐름](presentation-session-01-hardware-attention-kv-cache.md)에서 별도로 관리한다. 이번 발표는 “**연산량·데이터 이동량이 왜 나오는가, TP가 그 둘을 어떻게 교환하는가**”까지 완결한다.
 
 **후속 주제:** Gated DeltaNet의 recurrence / state update / Conv State / Chunked Scan, P/D Disaggregation, FlashAttention/PagedAttention/CUDA Graph 및 CP 상세는 **이번 회차의 필수 범위에서 제외**한다. 도입의 Qwen 전체 64층 구조는 소개하되, 계산의 일관성을 위해 **Full Attention + 모든 Dense FFN + 명시된 일부 GDN Projection**만 정량화하고 생략 범위를 표기한다.
 
@@ -656,7 +655,7 @@ I_{\mathrm{ideal}}=\frac{2Ndm}{b(Nd+dm+Nm)}
 
 ## 참고·근거
 
-1. PR #27 종합 노트: [LLM-serving-hardware-attention-master-notes.md](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/LLM-serving-hardware-attention-master-notes.md), 2·4~7·12~15장 (Qwen Config 및 170K 부분 FLOP 회계).
+1. PR #27 종합 노트: [LLM-serving-hardware-attention-master-notes.md](LLM-serving-hardware-attention-master-notes.md), 2·4~7·12~15장 (Qwen Config 및 170K 부분 FLOP 회계).
 2. 초심자용 수학·Attention 원고: [00a-matrix-gemm-to-qkv-from-zero.md](00a-matrix-gemm-to-qkv-from-zero.md).
 3. vLLM 공식 Linear API: https://docs.vllm.ai/en/stable/api/vllm/model_executor/layers/linear/ (ColumnParallelLinear, RowParallelLinear, QKVParallelLinear; Row Parallel의 reduce_results 및 KV Head replication 가능성).
 4. NVIDIA Megatron/NeMo TP 개요: https://docs.nvidia.com/nemo-framework/user-guide/25.04/nemotoolkit/features/parallelisms.html .

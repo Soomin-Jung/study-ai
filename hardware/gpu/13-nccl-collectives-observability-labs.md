@@ -1,6 +1,5 @@
 # 13. NCCL, 집단통신과 GPU network 관측 실습
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/gpu-architecture/13-nccl-collectives-observability-labs.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-18  
 선행 문서: [InfiniBand·RoCE와 GPU network 하드웨어](12-infiniband-roce-and-hardware.md)  

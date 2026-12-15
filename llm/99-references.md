@@ -1,6 +1,5 @@
 # 99. 논문 지도와 용어집
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/99-references.md) · 원전 및 수치 재검증 전.
 
 [목차](README.md) · [전체 기술 계보](00-lineage.md)
 
@@ -42,4 +41,4 @@ B: 구현체/엔진의 공식 report 또는 독립 재현.
 C: 해설, survey, 비교 사이트. 탐색용으로 사용하고 A/B로 검증.
 D: 추정, 예시, 가설. 실측 및 공개 fact와 명시적으로 구별.
 
-논문 링크는 대표 원전의 출발점이다. 본 모듈은 모든 paper revision의 전문/ablation/code를 감사한 결과가 아니며, 최신 현황은 [날짜별 기록](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/notes/2026-12-16-frontier.md)에서 분리한다.
+논문 링크는 대표 원전의 출발점이다. 본 모듈은 모든 paper revision의 전문/ablation/code를 감사한 결과가 아니며, 최신 현황은 날짜별 기록에서 분리한다.

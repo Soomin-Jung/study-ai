@@ -1,6 +1,5 @@
 # Speculative Decoding: 전통 SD, MTP, DFlash, DSpark의 구조적 차이
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/speculative-decoding/00-foundations-and-method-lineage.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-18
 분류: `study/speculative-decoding`
@@ -22,8 +21,8 @@ Speculative Decoding(SD)은 흔히 "작은 모델이 미리 생성하고 큰 모
 모델별 checkpoint 구조와 vLLM 버전별 구현 차이는 다음 문서에서 별도로 다룬다.
 
 - [vLLM SD Token Budget Deep Dive — MBT, scheduled tokens, method별 draft slots](02-vllm-token-budget-and-slot-topology.md)
-- [DeepSeek-V4 DSpark checkpoint와 vLLM 구현](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/notes/2026-08-18-dspark-checkpoint-and-vllm-implementation.md)
-- [vLLM 0.27.x DeepGEMM SM90 CUDA IMA 분석](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/notes/2026-08-18-vllm-0.27-deepgemm-sm90-cuda-ima.md)
+- DeepSeek-V4 DSpark checkpoint와 vLLM 구현
+- vLLM 0.27.x DeepGEMM SM90 CUDA IMA 분석
 
 ---
 

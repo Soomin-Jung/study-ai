@@ -38,4 +38,4 @@ t_{\mathrm{transfer}}\ge \frac{B_{\mathrm{moved}}}{W_{\mathrm{effective}}}
 
 요청 ID, layer와 block 위치, dtype, shape, position, cache version, transfer completion을 일치시킨다. Decode가 준비되지 않은 상태를 읽지 않도록 완료 조건을 관리하고, 요청 취소·실패 시 양쪽의 block과 참조를 해제한다. KV cache를 공유할 때 tenant와 모델 revision, adapter, template 및 prefix 동일성도 고려한다.
 
-원전: [Mooncake (2024)](https://arxiv.org/abs/2407.00079), [DistServe](https://arxiv.org/abs/2401.09670), [NIXL](https://github.com/ai-dynamo/nixl), [vLLM engine arguments](https://docs.vllm.ai/en/latest/configuration/engine_args/). 버전별 동작과 실제 운영 검증은 temp에 분리한다.
+원전: [Mooncake (2024)](https://arxiv.org/abs/2407.00079), [DistServe](https://arxiv.org/abs/2401.09670), [NIXL](https://github.com/ai-dynamo/nixl), [vLLM engine arguments](https://docs.vllm.ai/en/latest/configuration/engine_args/). 버전별 동작과 실제 운영 검증은 운영 기록에 분리한다.

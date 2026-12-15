@@ -1,6 +1,5 @@
 # 08. Source-Code Architecture Reconstruction
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/glm-5.2/08-source-code-architecture-reconstruction.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-25  
 목적: 논문의 box diagram이 아니라 **current GLM-5.2 `config.json`과 Transformers source에서 실제 forward path를 복원**한다.

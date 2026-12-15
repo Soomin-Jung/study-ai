@@ -1,6 +1,5 @@
 # 04. Prefill과 Decode를 따로 최적화하는 법
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/04-prefill-decode-optimization.md) · 원전 및 수치 재검증 전.
 
 <br>
 

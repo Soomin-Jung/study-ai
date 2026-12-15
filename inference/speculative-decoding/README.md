@@ -1,6 +1,5 @@
 # Speculative Decoding Study
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/speculative-decoding/README.md) · 원전 및 수치 재검증 전.
 
 Speculative decoding을 **알고리즘 → vLLM runtime → scheduler/MBT → 모델별 구현** 순서로 정리한다.
 
@@ -38,10 +37,10 @@ Speculative decoding을 **알고리즘 → vLLM runtime → scheduler/MBT → �
 
 ## 모델별 구현
 
-- [DeepSeek-V4 MTP / DSpark](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/05-mtp-dspark-and-speculative-decoding.md)
-- [DeepSeek-V4 DSpark checkpoint와 vLLM 구현](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/notes/2026-08-18-dspark-checkpoint-and-vllm-implementation.md)
-- [GLM-5.2 MTP & Speculative Decoding](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/glm-5.2/05-mtp-and-speculative-decoding.md)
-- [Kimi-K3 Post-Training / MTP / Speculative Decoding](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3/07-posttraining-agentic-rl-and-speculative.md)
+- [DeepSeek-V4 MTP / DSpark](../../models/deepseek-v4/05-mtp-dspark-and-speculative-decoding.md)
+- DeepSeek-V4 DSpark checkpoint와 vLLM 구현
+- [GLM-5.2 MTP & Speculative Decoding](../../models/glm-5.2/05-mtp-and-speculative-decoding.md)
+- [Kimi-K3 Post-Training / MTP / Speculative Decoding](../../models/kimi-k3/07-posttraining-agentic-rl-and-speculative.md)
 
 <br>
 

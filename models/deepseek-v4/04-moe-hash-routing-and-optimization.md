@@ -1,6 +1,5 @@
 # 04. DeepSeekMoE, Hash Routing, Muon & FP4
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/04-moe-hash-routing-and-optimization.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-25
 
@@ -317,7 +316,7 @@ CUDA architecture compatibility
 
 특히 H100에서 framework version 변경 시 DeepGEMM/SM90 kernel path가 바뀌어 CUDA IMA가 발생했던 실제 기록은 이 디렉터리의 runtime 문서를 같이 본다.
 
-- [vLLM 0.27.x DeepGEMM SM90 CUDA IMA](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/notes/2026-08-18-vllm-0.27-deepgemm-sm90-cuda-ima.md)
+- vLLM 0.27.x DeepGEMM SM90 CUDA IMA
 
 ---
 

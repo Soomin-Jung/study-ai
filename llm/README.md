@@ -1,6 +1,5 @@
 # LLM — From Probability to Intelligence
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/README.md) · 원전 및 수치 재검증 전.
 
 언어 모델은 무엇을 학습하고, 왜 지금의 구조가 되었는가? 통계적 언어 모델에서 출발하여 현대의 hybrid sequence mixer, MoE, recurrent depth, reasoning, 분산 추론까지 연결하는 교재다.
 
@@ -18,17 +17,17 @@
 | [05 — 실제 GPU와 Serving](05-serving.md) | 모델 수식은 어떤 GPU 비용과 서비스 지표로 나타나는가? |
 | [06 — 구현 및 검증](06-labs.md) | 작은 언어 모델을 직접 구현하고 논문을 검증하는 방법은? |
 | [99 — 원전 및 학습 지도](99-references.md) | 어떤 순서로 논문을 읽는가? |
-| [2026-12-16 공개 연구 스냅샷](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/notes/2026-12-16-frontier.md) | 최근 모델의 설계 조합과 남은 검증은? |
+| 2026-12-16 공개 연구 스냅샷 | 최근 모델의 설계 조합과 남은 검증은? |
 
 <br>
 
 ## 기존 교재와 연결
 
 - [AI Mathematics](../mathematics/README.md): 미적분, 활성화, 선형대수, 확률, 정규화.
-- [Attention Architecture](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/attention/README.md): MHA/GQA/MLA, DeltaNet/GDN/KDA, hybrid/sparse.
+- [Attention Architecture](attention/README.md): MHA/GQA/MLA, DeltaNet/GDN/KDA, hybrid/sparse.
 - [VLM](../vlm/README.md): 이미지와 언어의 결합.
-- [GPU Architecture](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/gpu-architecture/README.md), [Serving Optimization](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/README.md), [Speculative Decoding](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/speculative-decoding/README.md).
-- [Qwen4](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/qwen4-35b-a3b/README.md), [DeepSeek V4](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/README.md), [Kimi K3](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3/README.md), [GLM-5.2](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/glm-5.2/README.md): 모델별 구체적 분석.
+- [GPU Architecture](../hardware/gpu/README.md), [Serving Optimization](../deployment/optimization/README.md), [Speculative Decoding](../inference/speculative-decoding/README.md).
+- [Qwen4](../models/qwen4-35b-a3b/README.md), [DeepSeek V4](../models/deepseek-v4/README.md), [Kimi K3](../models/kimi-k3/README.md), [GLM-5.2](../models/glm-5.2/README.md): 모델별 구체적 분석.
 
 이 모듈은 공통 원리와 기술 계보를 소유한다. 모델별 checkpoint 정보는 models/가, 엔진별 version audit는 vllm/이 소유한다. 최신 연구는 날짜가 있는 notes/로 관리한다. 공개되지 않은 architecture를 추측하지 않으며 최신 release와 최신 아이디어의 발명 시점을 구분한다.
 

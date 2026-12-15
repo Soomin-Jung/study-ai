@@ -1,6 +1,5 @@
 # vLLM Speculative Decoding Token Budget Deep Dive
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/speculative-decoding/02-vllm-token-budget-and-slot-topology.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-09-03  
 분류: `study/speculative-decoding`  
@@ -1690,5 +1689,5 @@ v0.28은 두 영역을 별도 runtime budget으로 관리하면서 실제 reques
 
 - [Speculative Decoding: 전통 SD, MTP, DFlash, DSpark의 구조적 차이](00-foundations-and-method-lineage.md)
 - [Scheduler Budget, Speculative Decoding & CUDA Graph](../../deployment/optimization/01-scheduler-token-budget.md)
-- [DeepSeek-V4: MTP, DSpark & Speculative Decoding](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/05-mtp-dspark-and-speculative-decoding.md)
-- [DeepSeek-V4 DSpark checkpoint와 vLLM 구현](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/notes/2026-08-18-dspark-checkpoint-and-vllm-implementation.md)
+- [DeepSeek-V4: MTP, DSpark & Speculative Decoding](../../models/deepseek-v4/05-mtp-dspark-and-speculative-decoding.md)
+- DeepSeek-V4 DSpark checkpoint와 vLLM 구현

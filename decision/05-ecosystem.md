@@ -1,6 +1,5 @@
 # 05 — 2026-12-16 기술 동향: 제품과 실행 방식
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/decision-models/05-ecosystem.md) · 원전 및 수치 재검증 전.
 
 [목차](README.md) · [다음](06-serving.md)
 

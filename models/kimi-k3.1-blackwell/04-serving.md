@@ -1,6 +1,5 @@
 # 04. 분산 추론과 vLLM — 어느 경계를 어떻게 분할하는가
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3.1-blackwell/04-serving.md) · 원전 및 수치 재검증 전.
 
 [이전](03-cost-memory.md) · [목차](README.md) · [다음](05-lab.md)
 

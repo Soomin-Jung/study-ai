@@ -1,6 +1,5 @@
 # 02 — 신경망은 어떻게 판단 점수를 배우는가
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/decision-models/02-neural-classification.md) · 원전 및 수치 재검증 전.
 
 [목차](README.md) · [다음](03-architectures.md)
 

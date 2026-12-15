@@ -1,6 +1,5 @@
 # 05. Native Multimodal 계보: Kimi-VL → K2.5 → MoonViT-V2 → K3
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/kimi-k3/05-native-multimodal-lineage.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-19  
 상위 문서: [Kimi K3 Study Guide](README.md)

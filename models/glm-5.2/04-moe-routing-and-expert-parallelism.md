@@ -1,6 +1,5 @@
 # 04. MoE Routing & Expert Parallelism
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/glm-5.2/04-moe-routing-and-expert-parallelism.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-25  
 기준: GLM-5.2 current config + Transformers `GlmMoeDsaMoE`

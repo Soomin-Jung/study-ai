@@ -1,6 +1,5 @@
 # 07. Chip Design / EDA Agent Relevance
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/glm-5.2/07-chip-design-eda-agent-relevance.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-25  
 목적: `왜 최근 RTL/EDA agent 검증에서 GLM-5.2가 자주 보이는가?`를 evidence와 architecture 관점에서 분리해 분석한다.

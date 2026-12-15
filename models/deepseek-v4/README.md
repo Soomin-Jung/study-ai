@@ -1,6 +1,5 @@
 # DeepSeek-V4 — Architecture, Training & Serving Deep Dive
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/README.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-25 KST  
 분류: `models/deepseek-v4`  
@@ -82,8 +81,8 @@ flowchart TB
 
 아래 문서는 architecture deep-dive와 별개로 실제 runtime 장애/호환성 기록으로 유지한다.
 
-- [DSpark checkpoint와 vLLM 구현 차이](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/notes/2026-08-18-dspark-checkpoint-and-vllm-implementation.md)
-- [vLLM 0.27.x DeepGEMM SM90 CUDA IMA 분석](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/notes/2026-08-18-vllm-0.27-deepgemm-sm90-cuda-ima.md)
+- DSpark checkpoint와 vLLM 구현 차이
+- vLLM 0.27.x DeepGEMM SM90 CUDA IMA 분석
 
 배포 판단에서는 항상 아래 층을 분리한다.
 

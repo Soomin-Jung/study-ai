@@ -1,8 +1,7 @@
 # 05. 모델 수학에서 GPU 시스템까지
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/05-serving.md) · 원전 및 수치 재검증 전.
 
-[목차](README.md) · [GPU Architecture](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/gpu-architecture/README.md) · [Serving Optimization](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/README.md)
+[목차](README.md) · [GPU Architecture](../hardware/gpu/README.md) · [Serving Optimization](../deployment/optimization/README.md)
 
 <br>
 
@@ -42,7 +41,7 @@ Prefill은 긴 prompt의 큰 GEMM 및 attention을 처리한다. Decode는 매 s
 
 Continuous batching은 요청이 종료될 때까지 고정 batch를 유지하는 대신 step 단위로 작업을 합친다. Chunked prefill은 긴 prompt를 나눠 decode의 tail latency 간섭을 줄일 수 있다.
 
-Speculative decoding은 draft가 후보 token을 제안하고 target이 검증한다. exact sampling 계열은 적절한 acceptance/rejection으로 target distribution을 유지할 수 있다. 속도는 acceptance rate, draft/verify cost, batch와 scheduler에 의존한다. [상세 교재](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/speculative-decoding/README.md).
+Speculative decoding은 draft가 후보 token을 제안하고 target이 검증한다. exact sampling 계열은 적절한 acceptance/rejection으로 target distribution을 유지할 수 있다. 속도는 acceptance rate, draft/verify cost, batch와 scheduler에 의존한다. [상세 교재](../inference/speculative-decoding/README.md).
 
 <br>
 
@@ -84,4 +83,4 @@ P/D 분리는 workload별 자원 allocation과 interference를 줄일 수 있으
 5. TTFT/ITL/E2E p50/p95/p99, failures, throughput, goodput을 산출한다.
 6. 동일 GPU 수 또는 동일 비용 기준에서 비교한다.
 
-[Serving optimization](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm-serving-optimization/README.md)과 [vLLM source audits](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/vllm/README.md)로 실제 구현까지 내려간다.
+[Serving optimization](../deployment/optimization/README.md)과 vLLM source audits로 실제 구현까지 내려간다.

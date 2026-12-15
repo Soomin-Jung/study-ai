@@ -1,6 +1,5 @@
 # 00. 언어 모델의 발전 계보
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/00-lineage.md) · 원전 및 수치 재검증 전.
 
 [목차](README.md) · [다음: 언어 모델의 수학](01-language-modeling.md)
 
@@ -48,7 +47,7 @@
 | 2025 | [DeepSeek-R1](https://arxiv.org/abs/2501.12948), [Kimi Linear](https://arxiv.org/abs/2510.26692) | reasoning RL, hybrid linear attention |
 | 2026 | [Qwen4](https://github.com/QwenLM/Qwen4), [GLM-5.4](https://z.ai/blog/glm-5.4), [Kimi K3.1](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), [DeepSeek V4.1](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) | hybrid state + sparse lookup, depth reuse, cache sharing |
 
-표는 대표 이정표이며 모든 아이디어의 최초 발명자를 주장하지 않는다. 예: MoE는 1991년 [Adaptive Mixtures of Local Experts](https://doi.org/10.1162/neco.1991.3.1.79)까지 거슬러 올라간다. BPE는 원래 데이터 압축 알고리즘으로 1994년 Gage가 설명했다. 2026년 최신 스냅샷은 [별도 문서](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/llm/notes/2026-12-16-frontier.md).
+표는 대표 이정표이며 모든 아이디어의 최초 발명자를 주장하지 않는다. 예: MoE는 1991년 [Adaptive Mixtures of Local Experts](https://doi.org/10.1162/neco.1991.3.1.79)까지 거슬러 올라간다. BPE는 원래 데이터 압축 알고리즘으로 1994년 Gage가 설명했다. 2026년 최신 스냅샷은 별도 문서.
 
 <br>
 

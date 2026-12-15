@@ -1,6 +1,5 @@
 # 07. LLM Serving 병목 진단: GPU 구조와 vLLM 지표 연결
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/gpu-architecture/07-llm-serving-bottleneck-diagnosis.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-18  
 선행 문서: [GPU 메트릭과 관측 도구](06-metrics-and-observability.md)  

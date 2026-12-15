@@ -1,6 +1,5 @@
 # 08. DeepSeek-V4 Systems & Serving
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/08-systems-and-serving.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-25
 
@@ -233,7 +232,7 @@ cache layout failure?
 
 기존 H100 SM90 DeepGEMM IMA 사례는:
 
-- [2026-08-18-vllm-0.27-deepgemm-sm90-cuda-ima.md](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/models/deepseek-v4/notes/2026-08-18-vllm-0.27-deepgemm-sm90-cuda-ima.md)
+- 2026-08-18-vllm-0.27-deepgemm-sm90-cuda-ima.md
 
 참고.
 

@@ -1,6 +1,5 @@
 # 08. GPU 구조와 병목을 확인하는 실습
 
-> 이관 원본: [temp](https://github.com/Soomin-Jung/temp/blob/a700045beb4162728e56a5bf89cfdbcf4eb4cf35/study/gpu-architecture/08-hands-on-labs.md) · 원전 및 수치 재검증 전.
 
 작성일: 2026-08-18  
 분류: `study/gpu-architecture`  
