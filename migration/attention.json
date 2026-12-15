@@ -1,0 +1,67 @@
+{
+  "source": "Soomin-Jung/temp",
+  "source_commit": "a700045beb4162728e56a5bf89cfdbcf4eb4cf35",
+  "migrated": [
+    {
+      "source": "study/attention/00-foundations.md",
+      "target": "llm/attention/00-foundations.md"
+    },
+    {
+      "source": "study/attention/00a-matrix-gemm-to-qkv-from-zero.md",
+      "target": "llm/attention/00a-matrix-gemm-to-qkv-from-zero.md"
+    },
+    {
+      "source": "study/attention/00b-tp-and-llm-inference-cost-from-first-principles.md",
+      "target": "llm/attention/00b-tp-and-llm-inference-cost-from-first-principles.md"
+    },
+    {
+      "source": "study/attention/00c-gpu-memory-weight-kv-tiling-from-zero.md",
+      "target": "llm/attention/00c-gpu-memory-weight-kv-tiling-from-zero.md"
+    },
+    {
+      "source": "study/attention/01-full-attention.md",
+      "target": "llm/attention/01-full-attention.md"
+    },
+    {
+      "source": "study/attention/02-mla-low-rank-attention.md",
+      "target": "llm/attention/02-mla-low-rank-attention.md"
+    },
+    {
+      "source": "study/attention/03-linear-recurrent-attention.md",
+      "target": "llm/attention/03-linear-recurrent-attention.md"
+    },
+    {
+      "source": "study/attention/04-local-sparse-compressed-hybrid.md",
+      "target": "llm/attention/04-local-sparse-compressed-hybrid.md"
+    },
+    {
+      "source": "study/attention/10-kimi-k3.md",
+      "target": "llm/attention/10-kimi-k3.md"
+    },
+    {
+      "source": "study/attention/11-qwen.md",
+      "target": "llm/attention/11-qwen.md"
+    },
+    {
+      "source": "study/attention/12-deepseek.md",
+      "target": "llm/attention/12-deepseek.md"
+    },
+    {
+      "source": "study/attention/13-other-major-models.md",
+      "target": "llm/attention/13-other-major-models.md"
+    },
+    {
+      "source": "study/attention/90-serving-engineer-view.md",
+      "target": "llm/attention/90-serving-engineer-view.md"
+    },
+    {
+      "source": "study/attention/99-papers-and-glossary.md",
+      "target": "llm/attention/99-papers-and-glossary.md"
+    },
+    {
+      "source": "study/attention/README.md",
+      "target": "llm/attention/README.md"
+    }
+  ],
+  "retained": []
+}
