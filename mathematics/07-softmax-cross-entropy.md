@@ -55,6 +55,14 @@ exp(1000)은 일반적인 FP64 범위를 넘는다. m=max z를 빼면 모든 exp
 
 안정적인 log-softmax를 직접 계산하면 overflow/underflow 문제를 줄인다. 모델 weight가 FP8이어도 reduction/accumulator dtype은 구현에 따라 다르다.
 
+여기서도 계산 순서가 영향을 준다. $z=(10^{20},10^{20})$이면 두 확률은 정확히 절반이다. 그런데 64비트 부동소수점에서 $m+\ln2$는 $m$으로 반올림될 수 있다. 이 값을 빼면 로그 확률이 둘 다 0으로 계산된다. 먼저 중심을 옮긴 뒤 다음 식으로 계산하면 큰 수에 작은 보정량을 더했다 빼는 과정이 사라진다.
+
+~~~math
+\ln p_i=(z_i-m)-\ln\sum_j e^{z_j-m}.
+~~~
+
+같은 예에서 첫 괄호는 0, 둘째 항은 $\ln2$라서 두 로그 확률이 $-\ln2$로 복원된다. 모든 점수가 유한하고 후보가 하나 이상이라는 가정에서 최댓값에 대응하는 항이 1이라 분모가 0이 되지 않는다. 모든 후보가 마스킹되어 점수가 전부 음의 무한대라면 이 계산의 전제가 깨진다.
+
 Target q가 확률분포이면 H(q,p)=-Σq_i ln p_i. KL(q||p)=H(q,p)-H(q). target이 고정되면 cross entropy 최소화와 KL 최소화가 동치다. KL은 일반적인 거리(metric)가 아니며 비대칭이다.
 
 연결: [Bi-encoder](../pooling/02-bi-encoder.md), [CLIP](../pooling/04-vision-embedding.md), [분산 online softmax](../deployment/parallelism-and-kv.md), [LLM 학습](../llm/04-training-and-reasoning.md).

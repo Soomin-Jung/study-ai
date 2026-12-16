@@ -57,7 +57,7 @@ LayerNorm은 일반적인 Transformer에서 token마다 hidden feature 통계를
 r=\sqrt{\frac1n\sum_i x_i^2+\epsilon},\quad y_i=\gamma_i\frac{x_i}{r}
 ~~~
 
-평균 제곱은 분산과 평균 제곱의 합이다. RMSNorm은 입력 중심화를 생략하고 RMS로 scale을 조절한다. ε를 무시하면 양의 c에 대해 (cx)/RMS(cx)=x/RMS(x)이며, 공통 덧셈에는 불변이 아니다. [1,2,3]의 RMS=√(14/3)≈2.160, 출력≈[0.463,0.926,1.389]. 방향은 γ 적용 전 유지되지만 중심은 0이 아니다. 평균 제거를 생략해도 모델이 학습될 수 있다는 경험적 가설과 계산 단순화가 배경이다. 언제나 LN보다 우월하다는 의미는 아니다.
+제곱의 평균 $\frac1n\sum_i x_i^2$은 분산과 평균의 제곱 $\mu^2$을 더한 값이다. RMSNorm은 입력 중심화를 생략하고 RMS로 scale을 조절한다. 입력이 영벡터가 아니고 ε를 무시하면 양의 c에 대해 (cx)/RMS(cx)=x/RMS(x)이며, 공통 덧셈에는 불변이 아니다. [1,2,3]의 RMS=√(14/3)≈2.160, 출력≈[0.463,0.926,1.389]. 방향은 γ 적용 전 유지되지만 중심은 0이 아니다. 평균 제거를 생략해도 모델이 학습될 수 있다는 경험적 가설과 계산 단순화가 배경이다. 언제나 LN보다 우월하다는 의미는 아니다.
 
 원전: [Batch Normalization (2015)](https://proceedings.mlr.press/v37/ioffe15.html), [Layer Normalization (2016)](https://arxiv.org/abs/1607.06450), [RMSNorm (2019)](https://arxiv.org/abs/1910.07467), [Group Normalization (2018)](https://arxiv.org/abs/1803.08494). [활성화](../activations/README.md) · [최적화](../optimization/README.md).
 

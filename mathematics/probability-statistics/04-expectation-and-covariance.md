@@ -40,6 +40,15 @@ X=[1,2,3], Y=[2,4,6]의 평균은 각각 2와 4다. 같은 위치의 편차 곱�
 \operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)
 ~~~
 
+$U=X-E[X]$, $V=Y-E[Y]$로 두고 둘 다 유한한 이차 모멘트를 갖는다고 하자. $E[(V-tU)^2]\ge0$은 모든 실수 $t$에 대해 성립한다. 이를 전개하면 $\operatorname{Var}(Y)-2t\operatorname{Cov}(X,Y)+t^2\operatorname{Var}(X)$이다. $\operatorname{Var}(X)>0$이면 완전제곱을 만들어 최솟값을 주는 기울기를 얻는다.
+
+~~~math
+t_*=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)},\qquad
+\operatorname{Var}(Y)-\frac{\operatorname{Cov}(X,Y)^2}{\operatorname{Var}(X)}\ge0.
+~~~
+
+두 분산이 모두 양수이면 두 번째 부등식에서 상관계수의 절댓값이 1 이하임을 얻는다. 첫 식은 평균제곱오차를 최소화하는 직선 $E[Y]+t_*(X-E[X])$의 기울기다. 같은 기울기에서 절편을 더 바꾸면 평균이 0인 잔차에 상수를 더하므로 오차가 그 상수의 제곱만큼 늘어난다. 관측값에 같은 가중치를 주면 [최소제곱 회귀](../linear-algebra/07-linear-systems.md)가 된다.
+
 편차의 합을 제곱하여 전개하면 교차항이 생긴다. 독립이면 공분산이 0이다(유한 이차 모멘트 가정). 같은 요청의 prefill과 decode 지연은 서로 의존할 수 있으므로 분산도 무조건 단순 합이 아니다. PCA는 여러 특징의 공분산 행렬을 이용해 분산이 큰 방향을 찾는다. [SVD와 PCA](../linear-algebra/05-svd-and-pca.md).
 
 <br>

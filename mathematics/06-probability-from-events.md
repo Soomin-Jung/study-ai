@@ -46,7 +46,7 @@ P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}
 P(x_1,\ldots,x_T)=P(x_1)\prod_{t=2}^{T}P(x_t\mid x_{1:t-1})
 ~~~
 
-독립성 가정은 필요하지 않다. Autoregressive LM은 오른쪽 conditional distribution을 근사한다. greedy로 얻은 각 단계의 국소 최대값이 전체 시퀀스 확률의 전역 최대값을 보장하지 않는다.
+각 조건부 확률을 비율로 쓸 때는 앞부분의 확률이 양수여야 한다. 각 항을 결합확률과 직전 접두사 확률의 몫으로 쓰면 이웃한 분자와 분모가 지워지고 전체 결합확률만 남는다. 독립성 가정은 필요하지 않다. Autoregressive LM은 오른쪽 conditional distribution을 근사한다. greedy로 얻은 각 단계의 국소 최대값이 전체 시퀀스 확률의 전역 최대값을 보장하지 않는다.
 
 예: 첫 token A 확률 .6, B .4. A 다음 최선의 token 확률 .5, B 다음 최선의 token 확률 .95. greedy 경로 joint=.3, 다른 경로 joint=.38. 탐색과 모델 확률은 별개 문제다.
 

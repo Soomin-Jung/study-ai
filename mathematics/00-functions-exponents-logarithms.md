@@ -27,7 +27,7 @@
 
 매 단계에 2를 더하면 1, 3, 5, 7, ...이다. 매 단계에 2를 곱하면 1, 2, 4, 8, ...이다. 첫 번째는 단계별 증가량이 일정하고 두 번째는 단계별 상대 증가율이 일정하다.
 
-정수 n에 대해 b^n은 b를 n번 곱하는 것에서 출발한다. b>0일 때 실수 지수로 연속 확장한다. 음의 지수 b^(-n)=1/b^n, 분수 지수 b^(1/n)는 양의 n제곱근이다.
+양의 정수 n에 대해 b^n은 b를 n번 곱하는 것에서 출발한다. b>0일 때 실수 지수로 연속 확장한다. 음의 지수 b^(-n)=1/b^n, 분수 지수 b^(1/n)는 양의 n제곱근이다.
 
 ~~~math
 b^{u+v}=b^u b^v
@@ -106,8 +106,8 @@ p_i=\frac{e^{z_i}}{\sum_j e^{z_j}},\quad
 import math
 z = [1000., 1001., 999.]
 m = max(z)
-lse = m + math.log(sum(math.exp(t-m) for t in z))
-logp = [t-lse for t in z]
+log_scale = math.log(sum(math.exp(t-m) for t in z))
+logp = [(t-m)-log_scale for t in z]
 p = [math.exp(t) for t in logp]
 assert abs(sum(p)-1) < 1e-12
 print(p, -logp[1])
