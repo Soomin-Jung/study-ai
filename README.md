@@ -17,6 +17,8 @@ flowchart TD
   V --> I
   R --> I
   H --> I
+  S[Computer systems and OS] --> I
+  S --> O
   I --> O[Deployment optimization]
   H --> O
   O --> P[Platform architecture]
@@ -39,6 +41,7 @@ flowchart TD
 | [Inference](inference/README.md) | 한 요청의 텐서와 상태가 엔진 안에서 어떻게 움직이는가? |
 | [Deployment](deployment/README.md) | 자원 분할, 캐시, 전송과 SLO를 어떻게 최적화하는가? |
 | [Architecture](architecture/README.md) | 요청의 전체 생애주기와 제어면을 어떻게 설계하는가? |
+| [Computer Systems & OS](systems/README.md) | CPU, Linux, NUMA, fabric과 자원 격리는 어떻게 연결되는가? |
 | [Hardware](hardware/README.md) | 실제 연산과 데이터 이동은 어디서 일어나는가? |
 | [Models](models/README.md) | 일반 원리를 실제 모델의 shape·코드·비용으로 어떻게 검증하는가? |
 

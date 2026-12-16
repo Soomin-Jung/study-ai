@@ -16,3 +16,4 @@
 | PDD·TP·PP·EP·DCP | [Deployment](../deployment/README.md) | 분산 추론 |
 | API·routing·accounting | [Architecture](../architecture/README.md) | 요청 전체 경로 |
 | HBM·SM·RDMA·NVSwitch | [Hardware](../hardware/README.md) | 연산·전송 한계 |
+| CPU ISA·NUMA·PCIe·cgroup | [Computer Systems & OS](../systems/README.md) | 호스트 성능·물리 배치 |

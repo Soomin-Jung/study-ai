@@ -10,6 +10,7 @@ Inference Serving Optimization(추론 서빙 최적화)은 모델 품질을 허�
 
 | 장 | 내용 |
 |---|---|
+| [00. 컴퓨터 시스템과 OS](../../systems/README.md) | CPU ISA, NUMA, PCIe/NVLink, Linux, cgroup, 드라이버 |
 | [01. 모델과 자원 회계](01-resource-accounting.md) | 활성 parameter, FLOPs, roofline, prefill/decode |
 | [02. 수치 표현과 양자화](02-model-precision.md) | FP32/BF16/FP16/FP8/FP4/INT, W/A/accumulator, scale |
 | [03. KV cache와 상태](03-kv-state.md) | GQA/MLA/recurrent, dtype, block, capacity |
@@ -35,6 +36,7 @@ flowchart TD
  M --> S["State: KV / recurrent / encoder"]
  Q --> H["GPU memory and compute"]
  S --> H
+ S0["Host: CPU, NUMA, OS and fabric"] --> P
  H --> P["TP / PP / DP / EP / CP placement"]
  P --> C["Collectives and transfers"]
  W --> B["Scheduler: tokens, sequences, admission"]

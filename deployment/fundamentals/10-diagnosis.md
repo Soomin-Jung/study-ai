@@ -54,3 +54,5 @@ TP/EP group은 동기화 경계에서 늦은 rank를 기다릴 수 있다. 평�
 동일 checkpoint, 동일 입력 길이·출력 제한, cache warm/cold, 동일 부하를 유지한 상태에서 하나의 제약만 바꾼다. 예를 들어 MBT 변경 전후에는 scheduled work, iteration latency, TTFT/ITL, queue, KV 및 실제 graph 실행 경로를 함께 비교한다. 개선 효과가 특정 부하에서만 나타나면 해당 범위를 기록한다.
 
 [관측과 실험 심화](../optimization/07-observability-and-experiment-design.md) · [운영 튜닝](../optimization/08-production-tuning-runbook.md).
+
+호스트 원인에 대한 별도 관측: [시스템 메트릭과 병목](../../systems/09-observability.md) · [CPU/GPU/NIC 배치](../../systems/10-serving-placement.md).
