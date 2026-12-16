@@ -49,5 +49,5 @@ f가 거리(m), x가 시간(s)이면 f′의 단위는 m/s다. 입력과 출력�
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 극한과 연속](00-limits-and-continuity.md) · [상위 목차](README.md) · [다음: 미분 공식 유도](04-derivative-rules.md)
+[이전: 극한과 연속](00-limits-and-continuity.md) · [상위 목차](README.md) · [다음: 연쇄법칙](02-chain-rule.md)
 <!-- lesson-nav:end -->

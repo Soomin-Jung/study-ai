@@ -10,8 +10,8 @@
 
 1. [극한과 연속](00-limits-and-continuity.md)
 2. [미분](01-derivative.md)
-3. [미분 공식 유도](04-derivative-rules.md)
-4. [연쇄법칙](02-chain-rule.md)
+3. [연쇄법칙](02-chain-rule.md)
+4. [미분 공식 유도](04-derivative-rules.md)
 5. [적분](03-integral.md)
 6. [자연상수와 지수·로그의 미적분](06-exp-log-calculus.md)
 7. [적분 계산과 급수](07-series-and-integration.md)

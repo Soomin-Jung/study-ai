@@ -26,8 +26,8 @@
     "calculus": [
       "00-limits-and-continuity.md",
       "01-derivative.md",
-      "04-derivative-rules.md",
       "02-chain-rule.md",
+      "04-derivative-rules.md",
       "03-integral.md",
       "06-exp-log-calculus.md",
       "07-series-and-integration.md",

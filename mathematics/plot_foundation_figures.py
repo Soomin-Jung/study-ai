@@ -24,10 +24,10 @@ for name,base in [("exp2",2),("exp-half",.5)]:
     plt.scatter(np.arange(-3,4),base**np.arange(-3,4,dtype=float))
     save("foundation-"+name,"Exponent x","Output")
 for name,base in [("log2",2),("log-half",.5),("log10",10),("ln",np.e)]:
-    x=np.linspace(.0001,100 if base==10 else 8,10001)
+    x=np.linspace(.0001,12 if base==10 else 8,10001)
     plt.plot(x,np.log(x)/np.log(base))
     plt.scatter([1,base],[0,1])
-    plt.ylim(-3.5,5 if base==.5 else 3.5)
+    plt.ylim((-2,1.3) if base==10 else (-3.5,5 if base==.5 else 3.5))
     save("foundation-"+name,"Argument x","Exponent")
 x=np.linspace(.5,4,601)
 plt.plot(x,1/x)

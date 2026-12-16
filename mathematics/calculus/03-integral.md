@@ -39,5 +39,5 @@ GELU(Gaussian Error Linear Unit, 가우시안 오차 선형 유닛)의 Φ(x)는 
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 연쇄법칙](02-chain-rule.md) · [상위 목차](README.md) · [다음: 자연상수와 지수·로그의 미적분](06-exp-log-calculus.md)
+[이전: 미분 공식 유도](04-derivative-rules.md) · [상위 목차](README.md) · [다음: 자연상수와 지수·로그의 미적분](06-exp-log-calculus.md)
 <!-- lesson-nav:end -->

@@ -26,7 +26,7 @@ A/B=b^u/b^v=b^(u-v)이므로 log_b(A/B)=log_b A-log_b B다. A^r=(b^u)^r=b^(ur)�
 | log_b(1/A) | -log_b A | log₂(1/8)=-3 |
 | log_b√A | (1/2) log_b A | log₂√16=2 |
 
-log_b(A+B)는 일반적으로 log_b A+log_b B가 아니다. 예: log₂(2+2)=2인데 이 예에서는 우연히 1+1=2로 같다. A=2, B=4라면 log₂6≈2.585와 1+2=3이 달라 반례가 된다.
+log_b(A+B)는 일반적으로 log_b A+log_b B가 아니다. 예: A=2, B=4이면 log₂(2+4)=log₂6≈2.585이지만 log₂2+log₂4=1+2=3이다. 따라서 합에는 곱의 로그 법칙을 적용할 수 없다.
 
 <br>
 
