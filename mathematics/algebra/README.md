@@ -10,6 +10,8 @@
 
 1. [문자와 식](01-variables-and-expressions.md)
 2. [다항식과 방정식](02-polynomials-and-equations.md)
+   - [분모와 근호가 있는 식의 해집합](02a-domain-and-sign.md)
+   - [연립일차방정식](02b-systems.md)
 3. [함수, 정의역, 합성과 역함수](03-functions-and-inverses.md)
 4. [거듭제곱과 근호](04-powers-and-roots.md)
 5. [지수함수와 성장률](05-exponential-growth.md)

@@ -80,6 +80,8 @@
     "algebra": [
       "01-variables-and-expressions.md",
       "02-polynomials-and-equations.md",
+      "02a-domain-and-sign.md",
+      "02b-systems.md",
       "03-functions-and-inverses.md",
       "04-powers-and-roots.md",
       "05-exponential-growth.md",
