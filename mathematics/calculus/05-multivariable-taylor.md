@@ -1,0 +1,41 @@
+# 다변수 미분, Jacobian, Hessian과 Taylor 근사
+
+[수학 목차](../README.md)
+
+<br>
+
+## 벡터 입력과 벡터 출력
+
+f(x,y)=(x²+y,xy)의 출력 두 개를 각각 두 입력으로 미분하면 Jacobian(야코비 행렬) J가 된다. 행은 출력, 열은 입력이다.
+
+~~~math
+J=\begin{bmatrix}2x&1\\y&x\end{bmatrix}
+~~~
+
+(2,3)에서 J=[[4,1],[3,2]]. 작은 변화 (0.01,-0.02)는 출력 변화 Jδ=(0.02,-0.01)로 근사한다. 실제 첫 변화는 0.0201, 둘째는 -0.0102다. 버린 이차 항이 차이를 만든다.
+
+합성 g(f(x))의 Jacobian은 J_g J_f다. scalar loss를 역방향으로 전달할 때는 column gradient 관례에서 J_fᵀ∇_f L을 계산한다. 전체 Jacobian을 명시적으로 만들 필요 없이 vector-Jacobian product를 계산할 수 있는 이유다.
+
+<br>
+
+## Taylor 근사는 왜 곡률을 포함하는가
+
+일차 미분은 접선의 기울기다. 기울기 자체의 변화까지 반영하면 이차 근사가 된다. 충분히 매끄러운 함수에서
+
+~~~math
+L(w+\delta)\approx L(w)+\nabla L(w)^T\delta+\frac12\delta^TH(w)\delta
+~~~
+
+Hessian(헤세 행렬) H_ij=∂²L/(∂w_i∂w_j)다. 1/2는 일차 기울기 변화가 이동 과정에서 누적되는 적분 계수다. L(a,b)=a²+3b²에서는 H=diag(2,6)이며 이차 근사가 정확하다.
+
+![곡률이 다른 방향의 손실 등고선](../assets/math-review-contour.svg)
+
+등고선에서 같은 손실을 갖는 점들이 타원에 놓인다. b 방향 곡률이 크므로 같은 거리 이동에서 손실이 더 빨리 변한다.
+
+<br>
+
+## 최솟값과 정지점
+
+한 점에서 ∇L=0은 내부의 미분 가능한 국소 최솟값에 필요한 조건이지 충분조건은 아니다. H가 양의 정부호(모든 0이 아닌 v에 vᵀHv>0)이면 충분히 매끄러운 정지점에서 엄격한 국소 최솟값이다. H에 양·음 고유값이 함께 있으면 안장점일 수 있다. 고유값 0이 있으면 이차 항만으로 결정되지 않을 수 있다. 전역 최적성은 convexity(볼록성) 등의 추가 조건이 필요하다.
+
+참고: [Mathematics for Machine Learning, Vector Calculus](https://mml-book.github.io/) · [최적화](../optimization/README.md).
