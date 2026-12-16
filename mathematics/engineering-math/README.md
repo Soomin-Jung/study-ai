@@ -4,6 +4,15 @@
 
 <br>
 
+## 읽는 순서
+
+1. [복소수와 회전](01-complex-and-rotation.md)
+2. [푸리에 분석과 표본화](02-fourier-and-sampling.md)
+3. [미분방정식](03-differential-equations.md)
+4. [수치해석과 정밀도](04-numerical-precision.md)
+
+<br>
+
 ## 복소수, 회전과 푸리에
 
 실수에서 x²=-1의 해는 없다. i²=-1로 정의하여 a+bi 형태의 수 체계를 확장하면 평면에서 크기와 회전을 표현할 수 있다. Euler formula(오일러 공식) e^(iθ)=cosθ+i sinθ는 복소 지수와 삼각함수를 연결한다. 곱셈은 위상 각도를 더하고 크기를 곱한다.
@@ -31,3 +40,9 @@ X_k=\sum_{n=0}^{N-1}x_n e^{-2\pi i kn/N}
 Condition number(조건수)는 입력의 작은 상대 오차가 출력에서 얼마나 증폭될 수 있는지 나타낸다. 가역 행렬 A의 2-norm 조건수는 σ_max/σ_min이다. 작은 singular value는 역변환에서 오차를 크게 확대할 수 있다. 이는 계산 알고리즘 자체의 안정성과 구분한다.
 
 [선형대수와 rank](../08-linear-maps-and-rank.md) · [수치 정밀도와 GPU](../../hardware/gpu/05-numerical-precision-and-tensor-cores.md) · [recurrent attention](../../llm/attention/03-linear-recurrent-attention.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](../README.md) · [다음: 복소수와 회전](01-complex-and-rotation.md)
+<!-- lesson-nav:end -->

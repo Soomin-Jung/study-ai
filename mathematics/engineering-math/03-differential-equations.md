@@ -29,3 +29,9 @@ x_{n+1}=e^{Ah}x_n+\left(\int_0^h e^{A\tau}B\,d\tau\right)u_n
 이다. 행렬 지수 e^(Ah)는 멱급수로 정의된다. A가 가역일 때 적분 항을 A⁻¹(e^(Ah)-I)B로 쓸 수 있다. 가역이 아니면 원래 적분 식이 유효하다. 실제 Mamba 등은 입력에 의존하는 선택적 상태 업데이트 등 추가 구조를 포함하므로 이 선형 시불변 예와 동일하지 않다.
 
 [순환 어텐션](../../llm/attention/03-linear-recurrent-attention.md) · [고유값](../linear-algebra/03-eigen.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 푸리에 분석과 표본화](02-fourier-and-sampling.md) · [상위 목차](README.md) · [다음: 수치해석과 정밀도](04-numerical-precision.md)
+<!-- lesson-nav:end -->

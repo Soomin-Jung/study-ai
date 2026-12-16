@@ -48,7 +48,7 @@ R^T R=I이므로 norm이 보존된다. 서로 다른 위치의 두 회전은 R(m
 
 <br>
 
-## 5. 검증 실습
+## 5. 투영과 특잇값 계산 예
 
 ~~~python
 import torch
@@ -60,3 +60,15 @@ print(torch.linalg.svdvals(A))
 ~~~
 
 참고: [RoFormer](https://arxiv.org/abs/2104.09864), [LoRA](https://arxiv.org/abs/2106.09685), [Mathematics for Machine Learning](https://mml-book.github.io/).
+
+<br>
+
+## 영벡터와 투영의 조건
+
+cosine similarity는 두 벡터의 길이가 모두 0이 아니어야 정의된다. 투영 proj_b 역시 b≠0이어야 한다. [기저와 역행렬](linear-algebra/04-basis-and-inverse.md), [SVD 유도](linear-algebra/05-svd-and-pca.md)에서 필요한 개념을 이어 읽는다. RoPE의 R(m), R(n)은 각 위치에 대응하는 회전각(예: mω, nω)을 약식 표기한 것이다.
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 활성화 함수와 FFN](02-activations.md) · [수학 목차](README.md) · [다음: 확률과 정규화](04-probability-normalization.md)
+<!-- lesson-nav:end -->

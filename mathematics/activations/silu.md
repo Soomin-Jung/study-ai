@@ -16,7 +16,7 @@
 f(x)=x\sigma(x),\quad f'(x)=\sigma(x)+x\sigma(x)(1-\sigma(x))
 ~~~
 
-x는 활성화 함수에 들어오는 실수 점수다. f(x)는 출력, f′(x)는 입력 변화에 대한 출력 변화율이다.
+x는 함수 입력인 실수 점수다. 출력과 도함수는 서로 다른 수량이다.
 
 ![silu의 이론 함수 그래프](../assets/activation-silu.svg)
 
@@ -28,6 +28,17 @@ x는 활성화 함수에 들어오는 실수 점수다. f(x)는 출력, f′(x)�
 
 x=-1이면 약 -0.269, x=1이면 약 0.731. 음수 일부에서 도함수가 음수이며 단조 증가 함수는 아니다.
 
-활성화 함수는 행렬 변환 사이에 놓여 비선형 관계를 표현한다. 구체적인 모델에서의 선택은 학습 결과와 kernel 구현, 정밀도에 의존한다.
 
 원전: [논문](https://arxiv.org/abs/1710.05941). [비선형성의 공통 원리](../02-activations.md) · [게이트 구조](gated-ffn.md).
+
+<br>
+
+## 부호와 도함수
+
+σ(x)>0이므로 유한 x의 출력 부호는 x와 같다. f′=σ(x)[1+x(1-σ(x))]에서 x=-2면 괄호가 음수가 되어 도함수가 음수다. x=0에서 f′=0.5이고 x→∞에서 f′→1이다. Swish의 β가 변하면 gate의 기울기도 변한다. 원전 SiLU: [Elfwing et al.](https://arxiv.org/abs/1702.03118).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: GELU](gelu.md) · [상위 목차](README.md) · [다음: GLU와 SwiGLU](gated-ffn.md)
+<!-- lesson-nav:end -->

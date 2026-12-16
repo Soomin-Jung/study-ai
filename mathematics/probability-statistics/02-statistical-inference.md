@@ -33,3 +33,9 @@
 동일 workload, warmup, 측정 구간, arrival rate를 유지한다. 여러 독립 실행 단위로 통계량과 변동성을 계산한다. 연속 요청을 무조건 IID로 취급하지 않는다. A/B 성능 차이와 실용적 크기, 측정 불확실성을 구분한다.
 
 참고: [NIST Engineering Statistics Handbook](https://www.itl.nist.gov/div898/handbook/). [메트릭](../../deployment/fundamentals/09-metrics.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 확률변수와 분포](01-random-variables.md) · [상위 목차](README.md) · [다음: 정보이론](03-information-theory.md)
+<!-- lesson-nav:end -->

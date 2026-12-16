@@ -15,3 +15,11 @@
 - [GLU, SwiGLU 및 FFN 게이트](gated-ffn.md)
 
 함수 비교에서는 출력뿐 아니라 도함수, 포화, 부호, 학습 목표 및 연산 비용을 같이 해석한다.
+
+[미분 공식 유도](../calculus/04-derivative-rules.md) · [정규분포](../probability-statistics/01-random-variables.md). 표기된 목록의 순서가 각 장의 하단 이동 순서다.
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](../README.md) · [다음: 계단 함수](step.md)
+<!-- lesson-nav:end -->

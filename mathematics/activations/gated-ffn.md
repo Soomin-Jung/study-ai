@@ -32,3 +32,15 @@ flowchart LR
 기존 FFN이 d→4d→d이면 weight는 약 8d²개다. SwiGLU는 3개의 projection을 갖는다. gate/up/down의 중간 차원 h를 8d/3 근처로 잡으면 3dh≈8d²가 되어 parameter budget을 맞출 수 있다. 실제 모델은 정렬 조건에 따라 차원을 다르게 고른다.
 
 원전: [GLU Variants Improve Transformer, Shazeer (2020)](https://arxiv.org/abs/2002.05202). 이 논문은 Transformer FFN에서 게이트 변형을 비교한다. 현재 모델의 실제 품질 차이는 별도 실험으로 판단해야 한다.
+
+<br>
+
+## 두 갈래의 gradient와 연산량
+
+m=g⊙u에서 scalar loss L의 각 성분 gradient는 ∂L/∂g_i=(∂L/∂m_i)u_i, ∂L/∂u_i=(∂L/∂m_i)g_i다. 두 projection이 각각 학습되므로 gate와 value가 상호작용한다. bias 없는 row-vector 관례에서 B개 토큰, hidden d, 중간 h이면 3개 행렬의 GEMM FLOPs는 multiply-add=2 기준 약 6Bdh다. activation과 곱셈은 별도 비용이다. 원래 GLU의 sigmoid gate와 SiLU gate를 구별한다. [연쇄법칙](../calculus/02-chain-rule.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: SiLU](silu.md) · [상위 목차](README.md)
+<!-- lesson-nav:end -->

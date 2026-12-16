@@ -28,7 +28,7 @@ p_i=\frac{\exp(z_i)}{\sum_j\exp(z_j)}
 L=-\sum_i y_i\ln p_i
 ~~~
 
-정답 index k일 때 L=-ln p_k=-z_k+lnΣexp(z_j). likelihood는 0~1이고 log는 음수 또는 0이므로 negative log-likelihood는 0 이상이다.
+정답 index k일 때 L=-ln p_k=-z_k+lnΣexp(z_j). 이 이산 categorical likelihood는 0~1이고 log는 음수 또는 0이므로 negative log-likelihood는 0 이상이다. 연속 확률밀도 likelihood에는 같은 범위 제한이 없다.
 
 <br>
 
@@ -58,3 +58,17 @@ exp(1000)은 일반적인 FP64 범위를 넘는다. m=max z를 빼면 모든 exp
 Target q가 확률분포이면 H(q,p)=-Σq_i ln p_i. KL(q||p)=H(q,p)-H(q). target이 고정되면 cross entropy 최소화와 KL 최소화가 동치다. KL은 일반적인 거리(metric)가 아니며 비대칭이다.
 
 연결: [Bi-encoder](../pooling/02-bi-encoder.md), [CLIP](../pooling/04-vision-embedding.md), [분산 online softmax](../deployment/parallelism-and-kv.md), [LLM 학습](../llm/04-training-and-reasoning.md).
+
+<br>
+
+## Softmax Jacobian의 유도
+
+S=Σ exp(z_i)라고 쓰면 ∂p_i/∂z_j=(δ_ij exp(z_i)S-exp(z_i)exp(z_j))/S²=p_i(δ_ij-p_j)다. δ_ij는 두 index가 같을 때만 1이다. y가 합 1인 고정 target 분포이면 L=-Σ y_i ln p_i이므로 ∂L/∂z_j=-Σ y_i(δ_ij-p_j)=p_j-y_j다. z/T를 사용하면 z에 대한 미분에 1/T가 추가된다.
+
+Perplexity(퍼플렉서티)는 평균 negative log-likelihood가 nat 단위일 때 exp(mean loss)다. 비교 시 tokenizer, 데이터와 평균 대상이 같아야 한다. [정보이론](probability-statistics/03-information-theory.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 조건부 확률](06-probability-from-events.md) · [수학 목차](README.md) · [다음: Rank와 LoRA](08-linear-maps-and-rank.md)
+<!-- lesson-nav:end -->

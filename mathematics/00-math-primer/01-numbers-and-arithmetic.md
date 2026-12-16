@@ -41,3 +41,15 @@
 분산은 편차를 제곱하여 음수와 양수의 상쇄를 피한다. 표준편차는 그 결과의 제곱근을 취해 원래의 단위로 돌아온다. 이는 [정규화](../04-probability-normalization.md)에서 다시 사용된다.
 
 참고: [OpenStax Prealgebra](https://openstax.org/details/books/prealgebra-2e).
+
+<br>
+
+## 계산의 순서와 음수
+
+괄호 → 거듭제곱 → 곱셈·나눗셈 → 덧셈·뺄셈 순으로 계산한다. 같은 우선순위의 이항 곱셈·나눗셈과 덧셈·뺄셈은 왼쪽부터다. 2+3×4=14, (2+3)×4=20이다. -2²는 일반 수학 표기에서 -(2²)=-4이며 (-2)²=4다. 유리수는 분모가 0이 아닌 정수 비율이다. [수량과 단위](../05-numbers-units-growth.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](README.md) · [다음: 수학 기호](02-notation.md)
+<!-- lesson-nav:end -->

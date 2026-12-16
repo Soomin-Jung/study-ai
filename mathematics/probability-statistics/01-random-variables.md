@@ -40,3 +40,9 @@ X가 0,1을 각각 확률 1-p,p로 취하면 E[X]=p, E[X²]=p다. μ=E[X]라 하
 분포 선택은 가정이다. 실제 latency에 긴 꼬리, burst, mixture가 존재할 수 있으며 정규분포를 무조건 적용하지 않는다. 언어 모델의 다음 토큰은 유한 vocabulary의 categorical 분포를 사용한다.
 
 [조건부 확률](../06-probability-from-events.md) · [통계적 추정](02-statistical-inference.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](README.md) · [다음: 통계적 추정](02-statistical-inference.md)
+<!-- lesson-nav:end -->

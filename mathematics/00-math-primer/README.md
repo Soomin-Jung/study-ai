@@ -1,15 +1,24 @@
 # 수학을 읽는 법
 
-[수학 목차](../README.md) · [함수와 로그](../00-functions-exponents-logarithms.md)
+[수학 목차](../README.md)
 
-수식은 압축된 문장이다. 처음에는 계산을 잘하는 것보다 무엇을 입력하고 무엇을 구하는 문장인지 읽는 것이 중요하다.
+숫자와 기호에서 그래프, 등식의 변형, 각도와 회전까지 이어간다.
 
-| 순서 | 문서 |
-|---|---|
-| 1 | [수, 사칙연산, 분수와 비율](01-numbers-and-arithmetic.md) |
-| 2 | [수학 기호와 식 읽기](02-notation.md) |
-| 3 | [그리스 문자 사전](03-greek-letters.md) |
-| 4 | [함수, 좌표와 그래프](04-functions-and-graphs.md) |
-| 5 | [등식, 전개와 증명](05-equations-and-proof.md) |
+<br>
 
-이후 [지수·로그](../00-functions-exponents-logarithms.md), [미적분](../calculus/README.md), [선형대수](../03-linear-algebra.md), [확률](../06-probability-from-events.md)로 이어진다.
+## 읽는 순서
+
+1. [수와 사칙연산](01-numbers-and-arithmetic.md)
+2. [수학 기호](02-notation.md)
+3. [그리스 문자](03-greek-letters.md)
+4. [함수와 그래프](04-functions-and-graphs.md)
+5. [등식과 증명](05-equations-and-proof.md)
+6. [삼각함수](06-trigonometry.md)
+
+[함수·지수·로그](../00-functions-exponents-logarithms.md) · [단위와 성장률](../05-numbers-units-growth.md)
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](../README.md) · [다음: 수와 사칙연산](01-numbers-and-arithmetic.md)
+<!-- lesson-nav:end -->

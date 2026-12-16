@@ -19,8 +19,8 @@
 
 | 함수 | 정의 | 음수 처리 | 핵심 특성 |
 |---|---|---|---|
-| Sigmoid | $1/(1+e^{-x})$ | 양의 작은 값 | 0~1, 양쪽 포화 |
-| Tanh | $2\sigma(2x)-1$ | 음수 | -1~1, 양쪽 포화 |
+| Sigmoid | $1/(1+e^{-x})$ | 양의 작은 값 | (0,1), 양쪽 포화 |
+| Tanh | $2\sigma(2x)-1$ | 음수 | (-1,1), 양쪽 포화 |
 | ReLU | $\max(0,x)$ | 완전 제거 | 양수에서 기울기 1 |
 | Leaky ReLU | $\max(\alpha x,x)$ (0<α<1) | 작은 기울기 | 음수 gradient 유지 |
 | GELU | $x\Phi(x)$ | 일부 통과 | smooth, 확률적 gating 해석 |
@@ -124,4 +124,14 @@ assert y.shape == (4, 8)
 
 GEMM은 대량의 곱-합을 수행하고 activation은 대체로 element-wise, normalization은 reduction을 포함한다. SiLU/SwiGLU를 별도 kernel로 실행하면 중간 tensor를 HBM에서 읽고 쓸 수 있다. fused activation-multiply 또는 GEMM epilogue는 memory traffic/kernel launch를 줄일 수 있다. 실제 성능은 dtype, tensor shape, kernel/backend에 의존한다. FLOPs 수만으로 latency 우열을 결정하지 않는다.
 
-**자기 점검:** sigmoid와 SiLU의 gradient 차이, GELU에서 CDF를 곱하는 의미, SwiGLU가 두 개의 up/gate projection을 사용하는 이유, parameter 예산과 GPU 연산량 관계를 직접 설명하라.
+<br>
+
+## 미분 가능한 영역과 함수의 한계
+
+각 함수의 출력과 기울기를 독립적으로 보려면 [활성화 함수 사전](activations/README.md)을 사용한다. Sigmoid와 tanh의 값은 유한 입력에서 각각 (0,1), (-1,1)의 열린 구간에 있다. GELU와 SiLU는 음수 일부를 남기지만 단조 증가 함수는 아니다. 근사 GELU의 출력과 미분은 exact GELU와 다를 수 있다. Feed-Forward Network(순전파 신경망, FFN)과 Gated Linear Unit(게이트 선형 유닛, GLU)은 여러 projection을 결합한 구조다. [GLU의 shape와 비용](activations/gated-ffn.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 미분과 최적화](01-functions-calculus.md) · [수학 목차](README.md) · [다음: 벡터·행렬·공간](03-linear-algebra.md)
+<!-- lesson-nav:end -->

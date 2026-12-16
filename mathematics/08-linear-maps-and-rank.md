@@ -27,7 +27,7 @@ A가 [[1,2],[2,4]]이면 두 행/열이 독립적이지 않아 rank=1이다. 서
 A=U\Sigma V^T
 ~~~
 
-SVD는 입력 좌표를 V 방향으로 회전하고, singular values로 각 방향을 확대/축소하고, U 방향으로 출력한다. rank r 근사 A_r은 큰 singular value r개만 남긴다. Frobenius norm 및 spectral norm에서 최적 rank-r 근사의 성질은 Eckart–Young–Mirsky theorem으로 정당화된다. 신경망의 task loss가 Frobenius error와 같은 것은 아니다.
+SVD는 Vᵀ로 입력의 직교 좌표를 구하고, singular values로 각 방향을 확대/축소하고, U로 출력 방향을 구성한다. rank r 근사 A_r은 큰 singular value r개만 남긴다. Frobenius norm 및 spectral norm에서 최적 rank-r 근사의 성질은 Eckart–Young–Mirsky theorem으로 정당화된다. 신경망의 task loss가 Frobenius error와 같은 것은 아니다.
 
 <br>
 
@@ -38,3 +38,15 @@ W∈R^(d_out×d_in)에 직접 update를 학습하면 d_out×d_in개의 parameter
 예: 4096×4096, r=16. 전체 16,777,216개, adapter 131,072개로 128배 차이다. adapter 병합은 W'=W+scale·BA이며 원본 W 자체를 rank-r로 바꾸는 것이 아니다. dtype/quantization과 저장 형식에 따라 merge 비용·오차가 달라진다.
 
 원전: [LoRA, Hu et al.](https://arxiv.org/abs/2106.09685). 연결: [MLA](../llm/attention/02-mla-low-rank-attention.md), [Pooling](../pooling/01-representation-pooling.md), [TP](../deployment/parallelism-and-kv.md).
+
+<br>
+
+## 랭크의 범위와 파라미터 회계
+
+m×n 행렬의 rank는 최대 min(m,n)이다. rank(BA)≤min(rank(B),rank(A))≤r이므로 LoRA update의 rank는 r 이하이지만 합 W+BA의 rank가 r 이하가 되는 것은 아니다. 저랭크의 자유도와 실제 저장 parameter 수도 구분한다. SVD에서 U,V의 직교변환에는 반사도 포함될 수 있다. [SVD 유도와 PCA](linear-algebra/05-svd-and-pca.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: Softmax와 교차 엔트로피](07-softmax-cross-entropy.md) · [수학 목차](README.md)
+<!-- lesson-nav:end -->

@@ -34,3 +34,15 @@ flowchart LR
 ![벡터의 성분과 길이](../assets/vector-length.svg)
 
 비전에서 픽셀 값과 위치, 검색에서 임베딩의 방향, 추론에서 hidden state의 크기를 각각 해석할 수 있다. [Pooling과 cosine](../../pooling/02-bi-encoder.md).
+
+<br>
+
+## 축의 의미와 노름
+
+벡터 [3,4]의 L1 norm은 |3|+|4|=7, L2 norm은 5, L∞ norm은 max(|3|,|4|)=4다. 목적에 따라 길이의 정의를 바꿀 수 있다. 단위벡터 x/||x||는 x≠0에서만 정의된다. Reshape는 전체 element 수를 보존하는 배열 shape 변경이고 transpose는 축을 교환한다. 같은 메모리의 해석인지 실제 복사인지는 stride와 구현에 달려 있다.
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](README.md) · [다음: 행렬곱](02-matrix-as-map.md)
+<!-- lesson-nav:end -->

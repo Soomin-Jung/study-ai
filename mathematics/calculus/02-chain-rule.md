@@ -43,3 +43,15 @@ z=wx+b, L=(z-y)²/2. x=2,w=1,b=0,y=5이면 z=2, L=4.5다. dL/dz=z-y=-3, dz/dw=x=
 역전파(Backpropagation)는 계산 그래프에서 이러한 국소 미분을 역방향으로 전달하고 여러 경로에서 모인 기여를 합한다. 경사하강법은 역전파로 얻은 gradient를 사용해 파라미터를 이동하는 별개의 과정이다.
 
 [최적화](../optimization/README.md).
+
+<br>
+
+## 여러 경로가 만나면 더한다
+
+L=(a+b)², a=w, b=2w라면 dL/dw=2(a+b)×1+2(a+b)×2=6(a+b)=18w다. 두 경로가 같은 w에 의존하므로 gradient 기여를 합한다. w=1이면 L=9, gradient=18이다. 계산 그래프의 forward 값과 backward 값은 다르며, Jacobian 및 vector-Jacobian product는 [다변수 미분](05-multivariable-taylor.md)에서 연결한다.
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 미분](01-derivative.md) · [상위 목차](README.md) · [다음: 적분](03-integral.md)
+<!-- lesson-nav:end -->

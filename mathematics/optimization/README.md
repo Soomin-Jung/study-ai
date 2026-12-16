@@ -4,6 +4,13 @@
 
 <br>
 
+## 읽는 순서
+
+1. [경사하강법과 AdamW](01-gradient-and-adam.md)
+2. [Muon](02-muon.md)
+
+<br>
+
 ## 경사하강법은 왜 음의 gradient 방향인가
 
 현재 파라미터 θ에서 작은 이동 δ를 하면 L(θ+δ)≈L(θ)+∇Lᵀδ다. 같은 길이의 δ 중 내적을 가장 작게 만드는 방향은 -∇L 방향이다. 따라서 작은 양의 학습률 η를 사용해 θ←θ-η∇L로 이동한다. 이 근사는 국소적이며 큰 step의 성공을 보장하지 않는다.
@@ -36,8 +43,14 @@ m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\quad
 v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2
 ~~~
 
-초기값 0 때문에 처음 평균이 작게 추정되므로 m̂=m/(1-β₁ᵗ), v̂=v/(1-β₂ᵗ)로 보정한다. 업데이트는 η m̂/(√v̂+ε)를 뺀다. 자주 큰 gradient를 보이는 좌표의 이동을 상대적으로 줄인다. 이는 Hessian 역행렬을 계산하는 방법과 같지 않다.
+초기값 0 때문에 처음 평균이 작게 추정되므로 m̂=m/(1-β₁ᵗ), v̂=v/(1-β₂ᵗ)로 보정한다. 업데이트는 η m̂/(√v̂+ε)를 뺀다. 최근 gradient의 크기에 따라 좌표별 업데이트를 조절한다. 큰 gradient의 이동량이 언제나 더 작다는 의미는 아니다. 이는 Hessian 역행렬을 계산하는 방법과 같지 않다.
 
 AdamW는 adaptive gradient 처리와 별개로 weight decay를 적용한다. L2 penalty를 loss에 넣고 Adam으로 최적화하는 것과 일반적으로 같지 않다. Weight decay, initialization, gradient clipping, learning-rate schedule은 서로 다른 제어 수단이다.
 
 원전: [Adam (2014)](https://arxiv.org/abs/1412.6980), [AdamW (2017 preprint / 2019 ICLR)](https://arxiv.org/abs/1711.05101). [활성화](../activations/README.md) · [정규화](../normalization/README.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](../README.md) · [다음: 경사하강법과 AdamW](01-gradient-and-adam.md)
+<!-- lesson-nav:end -->

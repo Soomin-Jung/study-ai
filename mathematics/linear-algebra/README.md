@@ -1,12 +1,27 @@
 # 선형대수 (Linear Algebra)
 
-[수학 목차](../README.md) · [기호](../00-math-primer/02-notation.md)
+[수학 목차](../README.md)
 
-- [스칼라, 벡터, 행렬, 텐서](01-tensor-and-matrix.md)
-- [행렬곱과 공간 변환](02-matrix-as-map.md)
-- [내적과 projection](../03-linear-algebra.md)
-- [Rank, SVD, LoRA](../08-linear-maps-and-rank.md)
-- [고유값과 고유벡터](03-eigen.md)
-- [GEMM과 QKV의 실제 연산](../../llm/attention/00a-matrix-gemm-to-qkv-from-zero.md)
+수 배열의 의미에서 행렬곱, 기저, 역행렬, 고유값과 특잇값 분해까지 이어간다. 기저를 이해한 후 고유값을 읽는다.
 
-각 문서는 숫자 배열이 어떤 공간 변환을 나타내며 정보가 어떻게 보존되는지 설명한다.
+<br>
+
+## 읽는 순서
+
+1. [스칼라·벡터·행렬](01-tensor-and-matrix.md)
+2. [행렬곱](02-matrix-as-map.md)
+3. [기저와 역행렬](04-basis-and-inverse.md)
+4. [고유값](03-eigen.md)
+5. [SVD와 PCA](05-svd-and-pca.md)
+
+<br>
+
+## 관련 교재
+
+[내적과 투영](../03-linear-algebra.md) · [Rank와 LoRA](../08-linear-maps-and-rank.md) · [GEMM과 QKV](../../llm/attention/00a-matrix-gemm-to-qkv-from-zero.md)
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](../README.md) · [다음: 스칼라·벡터·행렬](01-tensor-and-matrix.md)
+<!-- lesson-nav:end -->

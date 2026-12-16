@@ -16,7 +16,7 @@
 f(x)=\max(0,x),\quad f'(x)=\begin{cases}0&x<0\\1&x>0\end{cases}
 ~~~
 
-x는 활성화 함수에 들어오는 실수 점수다. f(x)는 출력, f′(x)는 입력 변화에 대한 출력 변화율이다.
+x는 함수 입력인 실수 점수다. 출력과 도함수는 서로 다른 수량이다.
 
 ![relu의 이론 함수 그래프](../assets/activation-relu.svg)
 
@@ -28,6 +28,17 @@ x는 활성화 함수에 들어오는 실수 점수다. f(x)는 출력, f′(x)�
 
 x=-2이면 0, x=2이면 2다. x=0에서는 일반적 의미의 미분이 없으며 구현이 선택한 값을 사용한다.
 
-활성화 함수는 행렬 변환 사이에 놓여 비선형 관계를 표현한다. 구체적인 모델에서의 선택은 학습 결과와 kernel 구현, 정밀도에 의존한다.
 
 원전: [논문](https://proceedings.mlr.press/v15/glorot11a.html). [비선형성의 공통 원리](../02-activations.md) · [게이트 구조](gated-ffn.md).
+
+<br>
+
+## 절단과 선형 구간
+
+ReLU는 음수 구간과 양수 구간 각각에서 선형이지만 전체 함수는 선형이 아니다. f(-1)+f(1)=1이나 f(0)=0이기 때문이다. x=0의 왼쪽 기울기 0과 오른쪽 기울기 1이 다르다. convex subgradient는 [0,1]이고 라이브러리는 그중 값을 선택할 수 있다. 양수에서 도함수가 1이어도 weight 행렬과 전체 계산 그래프 때문에 gradient 소실이 완전히 사라지는 것은 아니다.
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: Tanh](tanh.md) · [상위 목차](README.md) · [다음: Leaky ReLU](leaky-relu.md)
+<!-- lesson-nav:end -->

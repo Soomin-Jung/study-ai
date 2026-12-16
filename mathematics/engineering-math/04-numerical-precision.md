@@ -35,3 +35,9 @@ Overflow는 최대 유한 표현 범위를 넘는 현상, underflow는 매우 �
 Log-sum-exp에서 최대값을 빼는 방법, variance의 안정적인 누적, 높은 정밀도의 accumulation은 연산 오차를 줄이는 예다. 양자화는 표현을 의도적으로 제한하는 별도 과정이다. FP8 weight라고 accumulator까지 FP8이라고 단정하지 않는다.
 
 공식: [PyTorch numerical accuracy](https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html) · [모델 dtype](../../deployment/fundamentals/02-model-precision.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 미분방정식](03-differential-equations.md) · [상위 목차](README.md)
+<!-- lesson-nav:end -->

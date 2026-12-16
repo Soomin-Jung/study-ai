@@ -34,3 +34,9 @@ x_n=\frac1N\sum_{k=0}^{N-1}X_k e^{2\pi i kn/N}
 전기 channel의 주파수 응답은 어떤 주파수 성분이 감쇠하는지 설명한다. 데이터의 bit/s와 물리 주파수 대역 Hz는 서로 다른 단위지만 modulation과 channel 제약으로 연결된다. 이미지의 고주파는 급격한 공간적 변화, 저주파는 완만한 변화를 나타낼 수 있다. RoPE는 푸리에 변환 그 자체가 아니라 회전과 위상의 표현을 이용한다.
 
 [전기 신호와 링크](../../hardware/interconnect/01-signals-and-links.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 복소수와 회전](01-complex-and-rotation.md) · [상위 목차](README.md) · [다음: 미분방정식](03-differential-equations.md)
+<!-- lesson-nav:end -->

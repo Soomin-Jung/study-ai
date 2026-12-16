@@ -29,3 +29,9 @@ r²=Σx_i²/n+ε이므로 ∂r/∂x_j=x_j/(nr)다. z_i=x_i/r에서 몫의 미분
 v=mean(x²)-mean(x)²는 정확한 수학식이지만 큰 공통 평균에 작은 편차가 있으면 가까운 두 큰 값의 차에서 오차가 커질 수 있다. 두 pass로 중심화한 뒤 제곱을 합하거나 Welford 계열 누적을 사용하면 이런 상쇄 문제를 줄일 수 있다. 실제 GPU kernel은 dtype, reduction 순서 및 parallel merge를 고려한다.
 
 L2 normalization x/||x||는 0벡터에서 정의되지 않는다. epsilon 또는 clamp를 사용한 구현은 순수 수학식과 다르다. [수치 정밀도](../engineering-math/04-numerical-precision.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](README.md)
+<!-- lesson-nav:end -->

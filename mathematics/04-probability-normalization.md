@@ -64,7 +64,7 @@ RMSNorm의 대표 논문: [Zhang & Sennrich 2019](https://arxiv.org/abs/1910.074
 
 <br>
 
-## 6. 실습
+## 6. 계산 예
 
 ~~~python
 import torch
@@ -78,3 +78,15 @@ print(x / x.square().mean().sqrt())
 ~~~
 
 정규화는 GPU에서 reduction과 element-wise 계산을 요구한다. softmax의 안정적인 online 계산과 tiling은 FlashAttention을 이해하기 위한 선수 개념이다. [FlashAttention](https://arxiv.org/abs/2205.14135). 모델 내부의 softmax와 사용자 sampling temperature의 적용 위치를 구분한다.
+
+<br>
+
+## 통계적 추정과 정보량
+
+위 분산은 주어진 벡터의 통계량이다. 모집단 분산을 표본으로 추정하는 n-1 분모와 목적이 다르다. KL의 비음수성은 [정보이론](probability-statistics/03-information-theory.md), 표본과 분위수는 [통계적 추정](probability-statistics/02-statistical-inference.md), 정규화의 미분은 [정규화 통계량과 미분](normalization/01-statistics-and-gradients.md)에서 전개한다.
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 벡터·행렬·공간](03-linear-algebra.md) · [수학 목차](README.md) · [다음: 단위와 성장률](05-numbers-units-growth.md)
+<!-- lesson-nav:end -->

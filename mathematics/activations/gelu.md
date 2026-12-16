@@ -16,7 +16,7 @@
 f(x)=x\Phi(x),\quad f'(x)=\Phi(x)+x\phi(x)
 ~~~
 
-x는 활성화 함수에 들어오는 실수 점수다. f(x)는 출력, f′(x)는 입력 변화에 대한 출력 변화율이다.
+x는 함수 입력인 실수 점수다. 출력과 도함수는 서로 다른 수량이다.
 
 ![gelu의 이론 함수 그래프](../assets/activation-gelu.svg)
 
@@ -28,6 +28,22 @@ x는 활성화 함수에 들어오는 실수 점수다. f(x)는 출력, f′(x)�
 
 x=-1이면 약 -0.159, x=1이면 약 0.841. Φ는 누적분포, φ는 정규밀도다. 음수 일부도 통과한다.
 
-활성화 함수는 행렬 변환 사이에 놓여 비선형 관계를 표현한다. 구체적인 모델에서의 선택은 학습 결과와 kernel 구현, 정밀도에 의존한다.
 
 원전: [논문](https://arxiv.org/abs/1606.08415). [비선형성의 공통 원리](../02-activations.md) · [게이트 구조](gated-ffn.md).
+
+<br>
+
+## 밀도와 누적확률을 연결한다
+
+~~~math
+\phi(x)=\frac{e^{-x^2/2}}{\sqrt{2\pi}},\quad
+\Phi(x)=\int_{-\infty}^{x}\phi(t)\,dt
+~~~
+
+φ(파이)는 밀도, Φ(대문자 파이)는 누적확률이다. 곱의 미분과 기본정리에서 GELU′=Φ+xφ가 나온다. x=0에서 f=0, f′=0.5이며 x=-2에서는 도함수가 음수다. exact CDF와 tanh 근사식은 서로 다른 수치 구현이다. [정규분포](../probability-statistics/01-random-variables.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: ELU](elu.md) · [상위 목차](README.md) · [다음: SiLU](silu.md)
+<!-- lesson-nav:end -->

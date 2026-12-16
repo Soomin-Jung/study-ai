@@ -36,3 +36,9 @@ e^{i\theta}(x+iy)
 위치 m에 있는 query q를 R(mω), 위치 n의 key k를 R(nω)로 회전하면 내적은 qᵀR(mω)ᵀR(nω)k=qᵀR((n-m)ω)k다. R은 해당 각도의 회전행렬, ω는 성분쌍의 위치당 각도다. 상대 위치 차가 나타나는 이유다. 실제 RoPE는 여러 주파수 쌍과 모델별 scaling을 사용한다. 물리 신호의 Hz와 위치당 각도 단위를 혼동하지 않는다.
 
 원전: [RoFormer](https://arxiv.org/abs/2104.09864).
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](README.md) · [다음: 푸리에 분석과 표본화](02-fourier-and-sampling.md)
+<!-- lesson-nav:end -->

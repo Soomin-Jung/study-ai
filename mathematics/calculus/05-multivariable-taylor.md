@@ -39,3 +39,9 @@ Hessian(헤세 행렬) H_ij=∂²L/(∂w_i∂w_j)다. 1/2는 일차 기울기 �
 한 점에서 ∇L=0은 내부의 미분 가능한 국소 최솟값에 필요한 조건이지 충분조건은 아니다. H가 양의 정부호(모든 0이 아닌 v에 vᵀHv>0)이면 충분히 매끄러운 정지점에서 엄격한 국소 최솟값이다. H에 양·음 고유값이 함께 있으면 안장점일 수 있다. 고유값 0이 있으면 이차 항만으로 결정되지 않을 수 있다. 전역 최적성은 convexity(볼록성) 등의 추가 조건이 필요하다.
 
 참고: [Mathematics for Machine Learning, Vector Calculus](https://mml-book.github.io/) · [최적화](../optimization/README.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 미분 공식 유도](04-derivative-rules.md) · [상위 목차](README.md)
+<!-- lesson-nav:end -->

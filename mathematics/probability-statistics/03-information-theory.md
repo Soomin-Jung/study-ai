@@ -37,3 +37,9 @@ D_{\rm KL}(p\|q)=\sum_i p_i\ln(p_i/q_i)=H(p,q)-H(p)
 Total Variation Distance(총변동거리, TV)는 유한 분포에서 1/2 Σ|p_i-q_i|다. min(p_i,q_i)=(p_i+q_i-|p_i-q_i|)/2를 더하면 Σ min(p,q)=1-TV다. 표준 speculative sampling에서 draft 수락 규칙 min(1,p_i/q_i)의 기대값이 바로 이 겹침 질량이다. 따라서 TV는 SD의 기대 수락률과 직접 연결된다. KL과 TV는 서로 같은 양이 아니다.
 
 [정확한 speculative sampling](../../inference/speculative-decoding/03-exact-sampling.md). [Shannon, A Mathematical Theory of Communication](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 통계적 추정](02-statistical-inference.md) · [상위 목차](README.md)
+<!-- lesson-nav:end -->

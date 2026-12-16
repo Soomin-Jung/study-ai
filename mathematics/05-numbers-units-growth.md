@@ -47,3 +47,17 @@ Dense attention score의 행렬 크기가 T×T인 이유는 query와 key의 모�
 3. 입력 길이가 4배면 full dense attention의 pair 수는 약 16배(정확한 causal pair 수의 비는 길이에 따라 조금 다름), token당 일정 크기의 KV 상태는 4배가 된다.
 
 후속: [추론 엔진](../inference/engine-lifecycle.md), [분산 KV](../deployment/parallelism-and-kv.md).
+
+<br>
+
+## 비트와 바이트, 이론과 실측
+
+1 byte=8 bits다. 400 Gb/s를 50 GB/s로 바꾸는 것은 단위 변환이며, 실제 payload가 50 GB/s로 흐른다는 보장은 아니다. 6 GiB는 6×2³⁰ bytes, 50 GB/s는 50×10⁹ bytes/s로 기준이 다르다. link encoding, packet overhead와 경합은 별도다. [물리 경로의 비용](../hardware/interconnect/08-path-budget.md).
+
+Big-O는 점근적 상한이다. O(n²)이라고 반드시 정확히 n² 비율로 증가하는 것은 아니다. Θ(n²)는 일정 상수 범위 안의 양방향 성장 차수를 나타낸다.
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 확률과 정규화](04-probability-normalization.md) · [수학 목차](README.md) · [다음: 조건부 확률](06-probability-from-events.md)
+<!-- lesson-nav:end -->

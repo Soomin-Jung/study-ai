@@ -59,3 +59,15 @@ P(x_1,\ldots,x_T)=P(x_1)\prod_{t=2}^{T}P(x_t\mid x_{1:t-1})
 행동 a의 비용 L(a,y)가 상태 y에 따라 다를 때 최적 행동은 조건부 기대 비용을 최소화한다. 이는 최대 확률 상태를 선택하는 것과 항상 같지 않다.
 
 후속: [Softmax와 CE](07-softmax-cross-entropy.md), [LLM language modeling](../llm/01-language-modeling.md), [Decision theory](../decision/01-decision-theory.md).
+
+<br>
+
+## 독립과 배반은 다르다
+
+독립이면 P(A∩B)=P(A)P(B)다. 배반이면 A∩B=∅이다. 확률이 모두 양수인 배반 사건은 독립일 수 없다. P(A∪B)=P(A)+P(B)-P(A∩B)에서 겹친 영역을 한 번 빼는 이유는 두 번 더했기 때문이다. Bayes 식에는 P(B)>0이 필요하다. P(B)=P(B|A)P(A)+P(B|Aᶜ)P(Aᶜ)는 전체확률 법칙이다(조건부 확률이 정의되는 경우). [확률변수와 분포](probability-statistics/01-random-variables.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 단위와 성장률](05-numbers-units-growth.md) · [수학 목차](README.md) · [다음: Softmax와 교차 엔트로피](07-softmax-cross-entropy.md)
+<!-- lesson-nav:end -->

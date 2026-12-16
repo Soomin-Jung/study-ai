@@ -34,8 +34,16 @@
 
 σ(x)=(1+e^(-x))^(-1)에 역수와 연쇄법칙을 적용하면 σ'=e^(-x)/(1+e^(-x))²=σ(1-σ)다. SiLU=xσ(x)는 곱의 법칙으로 σ+xσ'가 된다. GELU=xΦ(x)는 Φ가 정규밀도의 적분이므로 Φ'=φ이고, GELU'=Φ+xφ다. [활성화 함수](../activations/README.md).
 
+<br>
+
 ## 미분 불가능한 점
 
 |x|에서 x=0의 오른쪽 차분은 1, 왼쪽은 -1이다. 두 극한이 달라 도함수가 없다. ReLU도 마찬가지다. 자동미분 라이브러리는 특정 값을 선택할 수 있지만 그것이 고전적 도함수가 새로 존재한다는 뜻은 아니다.
 
 참고: [OpenStax Calculus](https://openstax.org/details/books/calculus-volume-1).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 적분](03-integral.md) · [상위 목차](README.md) · [다음: 다변수 미분과 Taylor](05-multivariable-taylor.md)
+<!-- lesson-nav:end -->

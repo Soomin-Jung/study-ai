@@ -60,7 +60,7 @@ Jacobian J의 원소 J_ij=∂y_i/∂x_j는 벡터 함수의 국소 선형 근사
 
 <br>
 
-## 작은 실습
+## 자동미분 계산 예
 
 ~~~python
 import torch
@@ -74,3 +74,15 @@ print(w.detach() - 0.1*w.grad)  # [1.6, .4]
 자동미분은 forward 계산에 대응하는 연쇄법칙을 실행한다. gradient 계산과 optimizer의 update는 별개의 단계다.
 
 다음: [활성화 함수](02-activations.md). 참고: [Dive into Deep Learning: calculus](https://d2l.ai/chapter_preliminaries/calculus.html), [PyTorch autograd](https://pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html).
+
+<br>
+
+## 선수 개념과 수식의 연결
+
+이 장의 도함수와 Hessian은 [미분 공식 유도](calculus/04-derivative-rules.md), [다변수 Taylor 근사](calculus/05-multivariable-taylor.md)에서 단계별로 다룬다. 위 손실 예제에서 L(2,1)=4+3=7, L(1.6,0.4)=2.56+0.48=3.04다. η의 단위 및 크기는 parameter와 loss의 스케일에 의존한다. 자동미분이 학습률 선택을 대신하는 것은 아니다.
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 함수·지수·로그](00-functions-exponents-logarithms.md) · [수학 목차](README.md) · [다음: 활성화 함수와 FFN](02-activations.md)
+<!-- lesson-nav:end -->

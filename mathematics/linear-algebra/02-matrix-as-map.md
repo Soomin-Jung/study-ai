@@ -39,3 +39,15 @@ flowchart LR
 선형변환을 여러 번 이어도 전체는 선형변환이다. Bias를 추가한 affine 변환도 마찬가지로 affine으로 합칠 수 있다. 그러므로 신경망에는 [비선형 활성화](../activations/README.md)나 attention 등의 비선형 연산이 필요하다.
 
 [TP 분할의 원리](../../deployment/parallelism-and-kv.md) · [GPU GEMM](../../hardware/cuda/05-gemm-tiling.md).
+
+<br>
+
+## 원소 단위의 일반화
+
+A∈R^(m×k), B∈R^(k×n)에서 C=AB라 하면 C_ij=Σ_{r=1}^k A_ir B_rj이다. i와 j는 남는 축, r은 합산되는 공통 축이다. m×n개 출력에 각각 k번 곱셈과 k-1번 덧셈이 필요하므로 일반 dense 연산의 scalar FLOP 수는 mn(2k-1), multiply-add를 2로 세는 근사는 2mnk이다. element-wise product는 공통 축을 합산하지 않는다. [기저와 역행렬](04-basis-and-inverse.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 스칼라·벡터·행렬](01-tensor-and-matrix.md) · [상위 목차](README.md) · [다음: 기저와 역행렬](04-basis-and-inverse.md)
+<!-- lesson-nav:end -->

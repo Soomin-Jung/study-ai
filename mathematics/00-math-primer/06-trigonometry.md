@@ -35,3 +35,9 @@
 θ=π/2이면 (x,y)→(-y,x)다. 길이는 그대로다. 이 회전은 위치 임베딩의 기초다. 시간 t(초), 주파수 f(Hz), 위상 φ(rad)일 때 sin(2πft+φ)는 초당 f번 반복한다. 주파수와 각주파수 ω=2πf를 구분한다.
 
 [회전과 RoPE](../03-linear-algebra.md) · [푸리에 분석](../engineering-math/02-fourier-and-sampling.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 등식과 증명](05-equations-and-proof.md) · [상위 목차](README.md)
+<!-- lesson-nav:end -->

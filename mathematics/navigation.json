@@ -1,0 +1,67 @@
+{
+  "entry": "00-math-primer/README.md",
+  "groups": {
+    "": [
+      "00-functions-exponents-logarithms.md",
+      "01-functions-calculus.md",
+      "02-activations.md",
+      "03-linear-algebra.md",
+      "04-probability-normalization.md",
+      "05-numbers-units-growth.md",
+      "06-probability-from-events.md",
+      "07-softmax-cross-entropy.md",
+      "08-linear-maps-and-rank.md"
+    ],
+    "00-math-primer": [
+      "01-numbers-and-arithmetic.md",
+      "02-notation.md",
+      "03-greek-letters.md",
+      "04-functions-and-graphs.md",
+      "05-equations-and-proof.md",
+      "06-trigonometry.md"
+    ],
+    "calculus": [
+      "01-derivative.md",
+      "02-chain-rule.md",
+      "03-integral.md",
+      "04-derivative-rules.md",
+      "05-multivariable-taylor.md"
+    ],
+    "linear-algebra": [
+      "01-tensor-and-matrix.md",
+      "02-matrix-as-map.md",
+      "04-basis-and-inverse.md",
+      "03-eigen.md",
+      "05-svd-and-pca.md"
+    ],
+    "probability-statistics": [
+      "01-random-variables.md",
+      "02-statistical-inference.md",
+      "03-information-theory.md"
+    ],
+    "activations": [
+      "step.md",
+      "sigmoid.md",
+      "tanh.md",
+      "relu.md",
+      "leaky-relu.md",
+      "elu.md",
+      "gelu.md",
+      "silu.md",
+      "gated-ffn.md"
+    ],
+    "normalization": [
+      "01-statistics-and-gradients.md"
+    ],
+    "optimization": [
+      "01-gradient-and-adam.md",
+      "02-muon.md"
+    ],
+    "engineering-math": [
+      "01-complex-and-rotation.md",
+      "02-fourier-and-sampling.md",
+      "03-differential-equations.md",
+      "04-numerical-precision.md"
+    ]
+  }
+}

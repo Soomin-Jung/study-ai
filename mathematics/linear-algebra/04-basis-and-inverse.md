@@ -32,3 +32,9 @@ A^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix},
 열이 일부 방향만 나타내는 직사각 Q이면 QQᵀ는 그 부분공간의 직교 투영이다. 모든 x를 복원하지 않고 해당 공간에 가장 가까운 벡터를 만든다.
 
 [내적과 투영](../03-linear-algebra.md) · [고유값](03-eigen.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 행렬곱](02-matrix-as-map.md) · [상위 목차](README.md) · [다음: 고유값](03-eigen.md)
+<!-- lesson-nav:end -->

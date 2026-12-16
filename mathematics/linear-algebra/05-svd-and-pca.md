@@ -33,3 +33,9 @@ N개의 중심화된 데이터가 행으로 쌓인 X∈R^(N×d)에서 표본 공
 PCA는 분산이 큰 방향을 보존하며 반드시 분류에 중요한 방향을 보존하는 것은 아니다. LoRA는 pretrained weight에 저랭크 update를 학습하는 방법이지 PCA 또는 SVD 압축 그 자체가 아니다.
 
 참고: [Mathematics for Machine Learning, Matrix Decompositions](https://mml-book.github.io/).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 고유값](03-eigen.md) · [상위 목차](README.md)
+<!-- lesson-nav:end -->

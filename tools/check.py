@@ -45,7 +45,50 @@ for p in ROOT.rglob("*.svg"):
         ET.parse(p)
     except ET.ParseError as e:
         errors.append(f"{p.relative_to(ROOT)}: invalid SVG XML: {e}")
+# Learning navigation: declared per subject, complete Markdown coverage.
+nav_count = 0
+for manifest in ROOT.glob("*/navigation.json"):
+    subject = manifest.parent
+    config = json.loads(manifest.read_text(encoding="utf-8"))
+    declared = set()
+
+    def check_navigation(page, expected):
+        global nav_count
+        if page in declared:
+            errors.append(f"{page.relative_to(ROOT)}: duplicate navigation declaration")
+            return
+        declared.add(page)
+        if not page.exists():
+            errors.append(f"{page.relative_to(ROOT)}: navigation page absent")
+            return
+        content = page.read_text(encoding="utf-8")
+        blocks = re.findall(
+            r"<!-- lesson-nav:start -->\s*(.*?)\s*<!-- lesson-nav:end -->",
+            content, re.S,
+        )
+        if len(blocks) != 1 or not content.rstrip().endswith("<!-- lesson-nav:end -->"):
+            errors.append(f"{page.relative_to(ROOT)}: expected one footer navigation block")
+            return
+        actual = re.findall(r"\[[^\]]+\]\(([^)\s]+)\)", blocks[0])
+        if actual != expected:
+            errors.append(f"{page.relative_to(ROOT)}: navigation {actual!r} != {expected!r}")
+            return
+        nav_count += 1
+
+    check_navigation(subject / "README.md", ["../README.md", config["entry"]])
+    for directory, lessons in config["groups"].items():
+        folder = subject / directory
+        if directory:
+            check_navigation(folder / "README.md", ["../README.md", lessons[0]])
+        for i, name in enumerate(lessons):
+            expected = ([lessons[i-1]] if i else []) + ["README.md"]
+            if i + 1 < len(lessons):
+                expected.append(lessons[i+1])
+            check_navigation(folder / name, expected)
+    for page in sorted(set(subject.rglob("*.md")) - declared):
+        errors.append(f"{page.relative_to(ROOT)}: not in navigation manifest")
+
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {count} relative references; SVG XML checked")
+print(f"OK: {count} relative references; SVG XML checked; {nav_count} lesson navigation footers checked")

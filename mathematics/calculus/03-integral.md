@@ -29,3 +29,15 @@ v(t)=2t라면 위치 변화 함수 F(t)=t²를 생각할 수 있다. F′(t)=2t�
 연속 확률분포는 개별 점에 확률을 직접 할당하기보다 확률밀도를 사용한다. 예를 들어 밀도 f(x)가 있을 때 구간 [a,b]의 확률은 ∫ₐᵇ f(x)dx다. 밀도 자체가 1보다 클 수 있지만 전체 면적은 1이다.
 
 GELU(Gaussian Error Linear Unit, 가우시안 오차 선형 유닛)의 Φ(x)는 표준정규분포의 누적분포함수이며, 밀도를 -∞부터 x까지 적분해 얻는다. [활성화 함수](../02-activations.md), [공학수학](../engineering-math/README.md).
+
+<br>
+
+## 구간과 부정적분
+
+위 리만합은 Δt=(b-a)/n인 균등 분할과 각 구간 안의 표본점 t_i를 가정한다. 정적분은 구간에 대한 값이고 부정적분은 도함수가 같은 함수들의 집합을 +C로 표현한다. v(t)=2t에서 ∫v(t)dt=t²+C다. 전송률 B(t)의 단위가 byte/s이면 ∫B(t)dt는 byte로 계산된다. [물리 경로](../../hardware/interconnect/08-path-budget.md).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 연쇄법칙](02-chain-rule.md) · [상위 목차](README.md) · [다음: 미분 공식 유도](04-derivative-rules.md)
+<!-- lesson-nav:end -->

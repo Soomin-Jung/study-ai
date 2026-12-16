@@ -25,3 +25,9 @@ Adam은 m_t와 v_t의 EMA(gradient 제곱)를 각각 계산하고 초기 편향�
 AdamW는 weight decay를 gradient의 adaptive scaling과 분리하여 θ←(1-ηλ)θ-ηm̂/(√v̂+ε) 형태로 적용한다. λ는 decay 계수다. 구현마다 순서와 옵션이 다를 수 있다. loss에 L2 penalty를 넣으면 adaptive gradient 처리의 대상이 되어 일반적으로 동일하지 않다.
 
 원전: [Adam](https://arxiv.org/abs/1412.6980), [AdamW](https://arxiv.org/abs/1711.05101).
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](README.md) · [다음: Muon](02-muon.md)
+<!-- lesson-nav:end -->

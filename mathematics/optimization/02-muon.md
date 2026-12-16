@@ -27,3 +27,9 @@ X_{k+1}=\frac32 X_k-\frac12 X_kX_k^TX_k
 실제 Muon은 빠른 유한 반복을 위한 별도 계수의 quintic polynomial을 사용하므로 위 cubic 식과 정확히 같지 않다. 원 구현의 계수와 scaling은 실험적으로 선택되었으며 모든 특잇값이 정확히 1로 수렴한다고 주장하지 않는다. 실제 업데이트에 weight decay, momentum/Nesterov, matrix aspect-ratio scaling 및 다른 parameter용 optimizer가 결합될 수 있다.
 
 공식 근거: [Keller Jordan, Muon](https://kellerjordan.github.io/posts/muon/), [PyTorch Muon](https://docs.pytorch.org/docs/main/generated/torch.optim.Muon.html).
+
+<br>
+
+<!-- lesson-nav:start -->
+[이전: 경사하강법과 AdamW](01-gradient-and-adam.md) · [상위 목차](README.md)
+<!-- lesson-nav:end -->
