@@ -18,15 +18,38 @@
 
 <br>
 
-## 지수와 로그
+## 라디안이 삼각함수의 도함수에 들어가는 이유
 
-자연지수 e^x는 도함수가 자신인 함수로 정의할 수 있다. 역함수 y=ln x에 대해 e^y=x를 미분하면 e^y y'=1, 따라서 y'=1/x(x>0)다. 밑 b의 지수는 b^x=e^(x ln b)이므로 연쇄법칙에서 (b^x)'=b^x ln b다.
+$0<h<\pi/2$에서 반지름 1인 원의 중심과 호의 두 끝을 이은 삼각형은 부채꼴 안에 있다. 시작점의 접선과 끝 반지름의 연장선으로 만든 삼각형은 부채꼴을 포함한다. 밑변을 시작 반지름으로 놓으면 두 높이는 $\sin h,\tan h$다. 부채꼴의 넓이는 원 전체 넓이 $\pi$의 $h/(2\pi)$배다. 따라서
 
 ~~~math
-(\sin x)'=\cos x,\qquad(\cos x)'=-\sin x
+\frac{\sin h}{2}\le\frac h2\le\frac{\tan h}2
+\quad\Longrightarrow\quad
+\cos h\le\frac{\sin h}h\le1.
 ~~~
 
-각도 x를 라디안으로 두고 sin(x+h)=sin x cos h+cos x sin h에 대입한다. h→0에서 sin h/h→1, (cos h-1)/h→0이므로 첫 식이 나온다. 이 극한은 단위원의 기하학으로 정당화할 수 있다.
+$|\sin h|\le |h|$이고 $1-\cos h=\sin^2 h/(1+\cos h)$이므로 원점 근방에서 $0\le1-\cos h\le h^2$다. 사인의 홀대칭과 코사인의 짝대칭으로 음수 쪽도 같은 경계를 얻는다. 따라서 $\sin h/h$는 1로, $(\cos h-1)/h$는 0으로 간다.
+
+[덧셈정리](../geometry/02-unit-circle-and-identities.md)로 차분을 두 항으로 나누면
+
+~~~math
+\begin{aligned}
+\frac{\sin(x+h)-\sin x}h
+&=\sin x\frac{\cos h-1}h+\cos x\frac{\sin h}h,\\
+\frac{\cos(x+h)-\cos x}h
+&=\cos x\frac{\cos h-1}h-\sin x\frac{\sin h}h.
+\end{aligned}
+~~~
+
+따라서 도함수는 차례로 $\cos x,-\sin x$다. 몫의 미분에서 탄젠트의 도함수는 $(\cos^2x+\sin^2x)/\cos^2 x=1/\cos^2x$이고 분모가 0인 점은 제외한다. 거꾸로 $\sin x$의 원시함수는 $-\cos x$, $\cos x$의 원시함수는 $\sin x$다. 각 식에 임의의 상수를 더해도 된다.
+
+각도가 도 단위 $d$라면 입력을 $\pi d/180$으로 바꿔야 한다. 연쇄법칙에 따라 $\sin(\pi d/180)$의 도함수에는 $\pi/180$이 곱해진다. 라디안은 처음 넓이 비교에서 바로 계수가 1이 되는 단위다.
+
+<br>
+
+## 지수함수의 미분을 사용하는 순서
+
+아래 응용에서는 $(e^x)'=e^x$를 미리 사용한다. 이 성질은 초기값까지 지정해야 함수를 결정한다. [적분](03-integral.md)을 거쳐 [자연로그와 역함수의 미분](06-exp-log-calculus.md)에서 이 공식을 전제하지 않고 증명한다.
 
 <br>
 
