@@ -2,6 +2,14 @@
 
 [홈](../README.md) · [Inference](../inference/README.md) · [Hardware](../hardware/README.md) · [Architecture](../architecture/README.md)
 
+<br>
+
+## 배포 최적화 개론
+
+[모델부터 GPU, Scheduler, 메트릭까지 이어지는 통합 개론](fundamentals/README.md) — 13개 장으로 구성한 입문·설계 교재. 기존 세부 교재는 심화 경로로 연결한다.
+
+<br>
+
 최적화의 목적은 단순 GPU utilization 최대화가 아니라 정해진 SLO, 비용, capacity, 안정성 아래 goodput을 높이는 것이다.
 
 | 기법 | 분할/변환 대상 | 대표 trade-off |
