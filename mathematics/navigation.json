@@ -31,7 +31,8 @@
       "03-integral.md",
       "06-exp-log-calculus.md",
       "07-series-and-integration.md",
-      "05-multivariable-taylor.md"
+      "05-multivariable-taylor.md",
+      "08-derivative-graph-atlas.md"
     ],
     "linear-algebra": [
       "01-tensor-and-matrix.md",
@@ -40,7 +41,8 @@
       "07-linear-systems.md",
       "04-basis-and-inverse.md",
       "03-eigen.md",
-      "05-svd-and-pca.md"
+      "05-svd-and-pca.md",
+      "08-transformations-and-geometry.md"
     ],
     "probability-statistics": [
       "00-counting-and-events.md",
@@ -48,7 +50,8 @@
       "04-expectation-and-covariance.md",
       "02-statistical-inference.md",
       "05-likelihood-and-sampling.md",
-      "03-information-theory.md"
+      "03-information-theory.md",
+      "06-distribution-parameters.md"
     ],
     "activations": [
       "step.md",

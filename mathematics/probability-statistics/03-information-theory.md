@@ -41,5 +41,5 @@ Total Variation Distance(총변동거리, TV)는 유한 분포에서 1/2 Σ|p_i-
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 우도, 표본화와 추정](05-likelihood-and-sampling.md) · [상위 목차](README.md)
+[이전: 우도, 표본화와 추정](05-likelihood-and-sampling.md) · [상위 목차](README.md) · [다음: 분포의 모양과 매개변수](06-distribution-parameters.md)
 <!-- lesson-nav:end -->

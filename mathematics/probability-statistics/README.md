@@ -14,6 +14,7 @@
 4. [통계적 추정](02-statistical-inference.md)
 5. [우도, 표본화와 추정](05-likelihood-and-sampling.md)
 6. [정보이론](03-information-theory.md)
+7. [분포의 모양과 매개변수](06-distribution-parameters.md)
 
 <br>
 

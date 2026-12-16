@@ -16,6 +16,7 @@
 6. [자연상수와 지수·로그의 미적분](06-exp-log-calculus.md)
 7. [적분 계산과 급수](07-series-and-integration.md)
 8. [다변수 미분과 Taylor](05-multivariable-taylor.md)
+9. [함수의 모양과 도함수 읽기](08-derivative-graph-atlas.md)
 
 <br>
 

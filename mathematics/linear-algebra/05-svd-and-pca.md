@@ -37,5 +37,5 @@ PCA는 분산이 큰 방향을 보존하며 반드시 분류에 중요한 방향
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 고유값](03-eigen.md) · [상위 목차](README.md)
+[이전: 고유값](03-eigen.md) · [상위 목차](README.md) · [다음: 선형변환의 기하학적 의미](08-transformations-and-geometry.md)
 <!-- lesson-nav:end -->

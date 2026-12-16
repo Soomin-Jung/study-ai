@@ -15,6 +15,7 @@
 5. [기저와 역행렬](04-basis-and-inverse.md)
 6. [고유값](03-eigen.md)
 7. [SVD와 PCA](05-svd-and-pca.md)
+8. [선형변환의 기하학적 의미](08-transformations-and-geometry.md)
 
 <br>
 
