@@ -1,11 +1,33 @@
-# Speculative Decoding Study
+# Speculative Decoding (추측적 디코딩, SD)
 
+[Inference](../README.md) · [LLM](../../llm/README.md) · [GPU Kernel](../../hardware/cuda/README.md)
+
+큰 모델의 자기회귀 실행을 줄이면서 목표 모델의 출력 의미를 보존하는 추론 최적화다. 후보 생성, 검증 규칙, GPU 실행 비용은 서로 다른 연구 문제다.
+
+<br>
+
+## 기초 수학과 발전 계보
+
+| 교재 | 내용 |
+|---|---|
+| [논문 지도](10-paper-map.md) | 2022년 원전에서 2026년 12월까지의 연구 흐름 |
+| [정확 샘플링](03-exact-sampling.md) | 확률비, rejection, residual, TV 항등식의 유도 |
+| [수락 길이와 비용](04-acceptance-and-cost.md) | prefix survival, 기대값, GPU 병목과 속도 손익 |
+| [초기 연구](05-early-methods.md) | Classic, SpecInfer, Medusa, Hydra, LayerSkip, Lookahead |
+| [EAGLE 계보](06-eagle-family.md) | feature-level draft, dynamic tree, training-time test |
+| [MTP와 병렬 Drafter](07-mtp-and-parallel.md) | native MTP, P-EAGLE, DFlash, marginal vs joint |
+| [DSpark](08-dspark.md) | low-rank Markov/RNN head, confidence, adaptive verification |
+| [2026년 최신 연구](09-frontier-2026.md) | DFlash2, xPress, VAT, Wavefront, pipeline overlap |
+
+<br>
+
+## 기존 심화 교재
 
 Speculative decoding을 **알고리즘 → vLLM runtime → scheduler/MBT → 모델별 구현** 순서로 정리한다.
 
 <br>
 
-## 읽는 순서
+### 실행 및 방법론
 
 1. [전통 SD, MTP, DFlash, DSpark의 구조적 차이](00-foundations-and-method-lineage.md)
    - proposer와 target verification의 기본 구조
@@ -38,7 +60,7 @@ Speculative decoding을 **알고리즘 → vLLM runtime → scheduler/MBT → �
 ## 모델별 구현
 
 - [DeepSeek-V4 MTP / DSpark](../../models/deepseek-v4/05-mtp-dspark-and-speculative-decoding.md)
-- DeepSeek-V4 DSpark checkpoint와 vLLM 구현
+- DeepSeek-V4 DSpark checkpoint의 구현은 모델별 문서를 참고한다.
 - [GLM-5.2 MTP & Speculative Decoding](../../models/glm-5.2/05-mtp-and-speculative-decoding.md)
 - [Kimi-K3 Post-Training / MTP / Speculative Decoding](../../models/kimi-k3/07-posttraining-agentic-rl-and-speculative.md)
 
