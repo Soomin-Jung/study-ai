@@ -1,0 +1,27 @@
+# 대수, 함수, 지수와 로그
+
+[수학 목차](../README.md)
+
+문자 계산부터 시작하여 방정식, 함수, 지수, 로그의 정의와 법칙을 차례대로 전개한다. 로그를 이미 안다고 가정하지 않는다.
+
+<br>
+
+## 읽는 순서
+
+1. [문자와 식](01-variables-and-expressions.md)
+2. [다항식과 방정식](02-polynomials-and-equations.md)
+3. [함수, 정의역, 합성과 역함수](03-functions-and-inverses.md)
+4. [거듭제곱과 근호](04-powers-and-roots.md)
+5. [지수함수와 성장률](05-exponential-growth.md)
+6. [로그의 정의와 그래프](06-logarithms.md)
+7. [로그 법칙과 방정식](07-log-laws-and-equations.md)
+8. [이진 로그, 상용로그, 자연로그](08-log-bases-and-e.md)
+9. [로그의 실제 사용: 확률, AI, 시스템](09-logarithms-in-ai.md)
+
+참고: [OpenStax Algebra and Trigonometry 2e](https://openstax.org/details/books/algebra-and-trigonometry-2e). 각 장의 계산은 설명용으로 직접 전개하였다.
+
+<br>
+
+<!-- lesson-nav:start -->
+[상위 목차](../README.md) · [다음: 문자와 식](01-variables-and-expressions.md)
+<!-- lesson-nav:end -->

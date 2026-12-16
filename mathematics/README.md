@@ -10,8 +10,8 @@
 
 | 순서 | 분야 | 읽는 내용 |
 |---|---|---|
-| 1 | [수학을 읽는 법](00-math-primer/README.md) | 수, 기호, 그리스 문자, 그래프, 등식, 삼각함수 |
-| 2 | [함수·지수·로그](00-functions-exponents-logarithms.md) | 역함수, 지수 성장, 정보량의 근원 |
+| 1 | [수학을 읽는 법](00-math-primer/README.md) | 수, 자릿값, 분수, 기호, 그리스 문자, 그래프, 등식, 수열, 삼각함수 |
+| 2 | [대수, 함수, 지수와 로그](algebra/README.md) | 문자 계산, 방정식, 역함수, 지수법칙, 로그 법칙, 밑 2·10·e |
 | 3 | [선형대수](linear-algebra/README.md) | 행렬곱, 기저, 역행렬, 고유값, SVD, PCA |
 | 4 | [미적분](calculus/README.md) | 변화율, 연쇄법칙, 적분, 미분 공식, Taylor 근사 |
 | 5 | [확률과 통계](probability-statistics/README.md) | 확률변수, 분포, 추정, 신뢰구간, 정보이론 |

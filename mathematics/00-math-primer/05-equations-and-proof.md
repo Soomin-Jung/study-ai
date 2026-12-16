@@ -44,8 +44,11 @@ AI 논문의 수식을 읽을 때도 정의역, 근사, 독립성, 정규화 여
 
 x=2이면 x²=4지만 역은 성립하지 않는다. x=2는 x²=4의 충분조건, x²=4는 x=2의 필요조건이다. x²=4와 |x|=2는 동치다. 양변을 x로 나눌 때 x=0인 해가 사라질 수 있다. 근사식 ≈은 오차 범위와 가정을 확인한다.
 
+
+문자와 식의 계산, 방정식과 부등식은 [문자와 식](../algebra/01-variables-and-expressions.md)에서 이어진다.
+
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 함수와 그래프](04-functions-and-graphs.md) · [상위 목차](README.md) · [다음: 삼각함수](06-trigonometry.md)
+[이전: 함수와 그래프](04-functions-and-graphs.md) · [상위 목차](README.md) · [다음: 수열과 급수](09-sequences-and-series.md)
 <!-- lesson-nav:end -->

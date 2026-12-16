@@ -43,5 +43,5 @@ Hessian(헤세 행렬) H_ij=∂²L/(∂w_i∂w_j)다. 1/2는 일차 기울기 �
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 미분 공식 유도](04-derivative-rules.md) · [상위 목차](README.md)
+[이전: 적분 계산과 급수](07-series-and-integration.md) · [상위 목차](README.md)
 <!-- lesson-nav:end -->

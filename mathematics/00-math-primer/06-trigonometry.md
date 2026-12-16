@@ -39,5 +39,5 @@
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 등식과 증명](05-equations-and-proof.md) · [상위 목차](README.md)
+[이전: 수열과 급수](09-sequences-and-series.md) · [상위 목차](README.md)
 <!-- lesson-nav:end -->

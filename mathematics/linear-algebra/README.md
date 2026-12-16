@@ -9,10 +9,12 @@
 ## 읽는 순서
 
 1. [스칼라·벡터·행렬](01-tensor-and-matrix.md)
-2. [행렬곱](02-matrix-as-map.md)
-3. [기저와 역행렬](04-basis-and-inverse.md)
-4. [고유값](03-eigen.md)
-5. [SVD와 PCA](05-svd-and-pca.md)
+2. [벡터의 연산과 내적](06-vector-operations.md)
+3. [행렬곱](02-matrix-as-map.md)
+4. [연립방정식과 행렬](07-linear-systems.md)
+5. [기저와 역행렬](04-basis-and-inverse.md)
+6. [고유값](03-eigen.md)
+7. [SVD와 PCA](05-svd-and-pca.md)
 
 <br>
 

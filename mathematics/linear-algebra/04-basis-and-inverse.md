@@ -36,5 +36,5 @@ A^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix},
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 행렬곱](02-matrix-as-map.md) · [상위 목차](README.md) · [다음: 고유값](03-eigen.md)
+[이전: 연립방정식과 행렬](07-linear-systems.md) · [상위 목차](README.md) · [다음: 고유값](03-eigen.md)
 <!-- lesson-nav:end -->

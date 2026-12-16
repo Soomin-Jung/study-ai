@@ -38,7 +38,7 @@ f(x+h)\approx f(x)+f'(x)h
 
 미분은 작은 변화에 대한 일차 근사를 제공한다. 손실 함수의 미분 부호가 양수라면 작은 음의 변화가 손실을 줄일 수 있다. 이 성질이 경사하강법의 출발점이다. 미분값이 0이라는 사실은 최소점이라는 충분조건이 아니다. 최대점이나 평평한 지점일 수도 있다.
 
-참고: [Dive into Deep Learning: Calculus](https://en-v2.d2l.ai/chapter_preliminaries/calculus.html). [다음: 연쇄법칙](02-chain-rule.md).
+참고: [Dive into Deep Learning: Calculus](https://en-v2.d2l.ai/chapter_preliminaries/calculus.html). [연쇄법칙](02-chain-rule.md).
 
 <br>
 
@@ -49,5 +49,5 @@ f가 거리(m), x가 시간(s)이면 f′의 단위는 m/s다. 입력과 출력�
 <br>
 
 <!-- lesson-nav:start -->
-[상위 목차](README.md) · [다음: 연쇄법칙](02-chain-rule.md)
+[이전: 극한과 연속](00-limits-and-continuity.md) · [상위 목차](README.md) · [다음: 미분 공식 유도](04-derivative-rules.md)
 <!-- lesson-nav:end -->

@@ -49,5 +49,5 @@ A∈R^(m×k), B∈R^(k×n)에서 C=AB라 하면 C_ij=Σ_{r=1}^k A_ir B_rj이다.
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 스칼라·벡터·행렬](01-tensor-and-matrix.md) · [상위 목차](README.md) · [다음: 기저와 역행렬](04-basis-and-inverse.md)
+[이전: 벡터의 연산과 내적](06-vector-operations.md) · [상위 목차](README.md) · [다음: 연립방정식과 행렬](07-linear-systems.md)
 <!-- lesson-nav:end -->

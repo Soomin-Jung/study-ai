@@ -75,5 +75,5 @@ W\in\mathbb{R}^{3\times2},\quad x\in\mathbb{R}^2,\quad Wx\in\mathbb{R}^3
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 수와 사칙연산](01-numbers-and-arithmetic.md) · [상위 목차](README.md) · [다음: 그리스 문자](03-greek-letters.md)
+[이전: 분수·비율·단위](08-fractions-and-ratios.md) · [상위 목차](README.md) · [다음: 그리스 문자](03-greek-letters.md)
 <!-- lesson-nav:end -->

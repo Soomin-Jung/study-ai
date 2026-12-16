@@ -8,9 +8,12 @@
 
 ## 읽는 순서
 
-1. [확률변수와 분포](01-random-variables.md)
-2. [통계적 추정](02-statistical-inference.md)
-3. [정보이론](03-information-theory.md)
+1. [경우의 수와 확률의 기초](00-counting-and-events.md)
+2. [확률변수와 분포](01-random-variables.md)
+3. [평균·분산·공분산](04-expectation-and-covariance.md)
+4. [통계적 추정](02-statistical-inference.md)
+5. [우도, 표본화와 추정](05-likelihood-and-sampling.md)
+6. [정보이론](03-information-theory.md)
 
 <br>
 
@@ -49,5 +52,5 @@ p95 latency는 누적비율 95%에 해당하는 분위수이며 표본 계산 �
 <br>
 
 <!-- lesson-nav:start -->
-[상위 목차](../README.md) · [다음: 확률변수와 분포](01-random-variables.md)
+[상위 목차](../README.md) · [다음: 경우의 수와 확률](00-counting-and-events.md)
 <!-- lesson-nav:end -->

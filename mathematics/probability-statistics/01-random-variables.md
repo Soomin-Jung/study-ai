@@ -44,5 +44,5 @@ X가 0,1을 각각 확률 1-p,p로 취하면 E[X]=p, E[X²]=p다. μ=E[X]라 하
 <br>
 
 <!-- lesson-nav:start -->
-[상위 목차](README.md) · [다음: 통계적 추정](02-statistical-inference.md)
+[이전: 경우의 수와 확률의 기초](00-counting-and-events.md) · [상위 목차](README.md) · [다음: 평균·분산·공분산](04-expectation-and-covariance.md)
 <!-- lesson-nav:end -->

@@ -37,5 +37,5 @@
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 확률변수와 분포](01-random-variables.md) · [상위 목차](README.md) · [다음: 정보이론](03-information-theory.md)
+[이전: 평균·분산·공분산](04-expectation-and-covariance.md) · [상위 목차](README.md) · [다음: 우도, 표본화와 추정](05-likelihood-and-sampling.md)
 <!-- lesson-nav:end -->

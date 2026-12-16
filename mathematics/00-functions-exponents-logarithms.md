@@ -1,6 +1,8 @@
 # 00. 함수, 지수, 로그: 변화와 역변환
 
-[수학 목차](README.md) · [미분](01-functions-calculus.md) · [확률](04-probability-normalization.md)
+[수학 목차](README.md) · [기초부터 배우는 대수·지수·로그](algebra/README.md)
+
+이 장은 AI 응용을 중심으로 한 요약이다. 로그의 정의, 지수법칙, 밑 2·10·e 및 계산 방법을 처음 배우는 경우 [로그 교재](algebra/06-logarithms.md)와 [로그 법칙](algebra/07-log-laws-and-equations.md), [로그의 밑](algebra/08-log-bases-and-e.md)을 순서대로 읽는다.
 
 <br>
 

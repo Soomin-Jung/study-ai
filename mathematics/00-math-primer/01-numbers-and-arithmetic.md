@@ -1,6 +1,6 @@
 # 수, 사칙연산, 분수와 비율
 
-[목차](README.md) · [다음: 기호](02-notation.md)
+[목차](README.md) · [수학 목차](../README.md)
 
 <br>
 
@@ -48,8 +48,15 @@
 
 괄호 → 거듭제곱 → 곱셈·나눗셈 → 덧셈·뺄셈 순으로 계산한다. 같은 우선순위의 이항 곱셈·나눗셈과 덧셈·뺄셈은 왼쪽부터다. 2+3×4=14, (2+3)×4=20이다. -2²는 일반 수학 표기에서 -(2²)=-4이며 (-2)²=4다. 유리수는 분모가 0이 아닌 정수 비율이다. [수량과 단위](../05-numbers-units-growth.md).
 
+
+<br>
+
+## 더 자세히 읽기
+
+이 장은 개요다. 다음 두 장에서 [자릿값과 음수](07-place-value-and-number-line.md), [분수의 네 연산과 비율](08-fractions-and-ratios.md)을 실제 계산으로 풀어낸다. 거듭제곱과 근호는 [대수 교재](../algebra/04-powers-and-roots.md)에서 다시 배운다.
+
 <br>
 
 <!-- lesson-nav:start -->
-[상위 목차](README.md) · [다음: 수학 기호](02-notation.md)
+[상위 목차](README.md) · [다음: 자릿값과 수직선](07-place-value-and-number-line.md)
 <!-- lesson-nav:end -->

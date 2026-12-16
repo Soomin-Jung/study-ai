@@ -14,10 +14,13 @@
     ],
     "00-math-primer": [
       "01-numbers-and-arithmetic.md",
+      "07-place-value-and-number-line.md",
+      "08-fractions-and-ratios.md",
       "02-notation.md",
       "03-greek-letters.md",
       "04-functions-and-graphs.md",
       "05-equations-and-proof.md",
+      "09-sequences-and-series.md",
       "06-trigonometry.md"
     ],
     "calculus": [
@@ -62,6 +65,17 @@
       "02-fourier-and-sampling.md",
       "03-differential-equations.md",
       "04-numerical-precision.md"
+    ],
+    "algebra": [
+      "01-variables-and-expressions.md",
+      "02-polynomials-and-equations.md",
+      "03-functions-and-inverses.md",
+      "04-powers-and-roots.md",
+      "05-exponential-growth.md",
+      "06-logarithms.md",
+      "07-log-laws-and-equations.md",
+      "08-log-bases-and-e.md",
+      "09-logarithms-in-ai.md"
     ]
   }
 }

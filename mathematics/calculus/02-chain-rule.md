@@ -1,6 +1,6 @@
 # 편미분, gradient와 연쇄법칙
 
-[목차](README.md) · [다음: 적분](03-integral.md)
+[목차](README.md) · [적분](03-integral.md)
 
 <br>
 
@@ -53,5 +53,5 @@ L=(a+b)², a=w, b=2w라면 dL/dw=2(a+b)×1+2(a+b)×2=6(a+b)=18w다. 두 경로�
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 미분](01-derivative.md) · [상위 목차](README.md) · [다음: 적분](03-integral.md)
+[이전: 미분 공식 유도](04-derivative-rules.md) · [상위 목차](README.md) · [다음: 적분](03-integral.md)
 <!-- lesson-nav:end -->

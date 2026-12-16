@@ -45,5 +45,5 @@
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 적분](03-integral.md) · [상위 목차](README.md) · [다음: 다변수 미분과 Taylor](05-multivariable-taylor.md)
+[이전: 미분](01-derivative.md) · [상위 목차](README.md) · [다음: 연쇄법칙](02-chain-rule.md)
 <!-- lesson-nav:end -->
