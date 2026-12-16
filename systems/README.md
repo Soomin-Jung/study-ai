@@ -1,6 +1,6 @@
 # Computer Systems & Operating Systems — 컴퓨터 시스템과 운영체제
 
-[홈](../README.md) · [하드웨어](../hardware/README.md) · [배포 최적화 개론](../deployment/fundamentals/README.md)
+[홈](../README.md) · [하드웨어](../hardware/README.md) · [배포 최적화](../deployment/fundamentals/README.md)
 
 GPU 추론은 GPU만으로 실행되지 않는다. CPU가 요청을 처리하고, 운영체제가 스레드와 메모리를 배치하고, 드라이버가 GPU 작업을 제출하며, 패브릭이 데이터를 전달한다. 이 계층을 이해해야 모델이 느린 상황과 호스트가 느린 상황을 구별할 수 있다.
 
@@ -35,3 +35,7 @@ flowchart TD
 ~~~
 
 예시는 가상 토폴로지와 공개 자료에 기반한다. 실제 장비의 NUMA 구성, 드라이버 모드, PCIe/NVLink 경로는 모델명이나 CPU 종류만으로 확정하지 않는다.
+
+<br>
+
+[하드웨어 통신 심화](../hardware/interconnect/README.md) — 전기 신호에서 PCIe·BIOS·NUMA 경로·HCA·InfiniBand switch·GDRDMA까지.

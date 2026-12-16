@@ -393,3 +393,7 @@ counter 이름은 driver와 switch OS별로 다르므로 vendor documentation의
 - NVIDIA, [SHARP User Manual](https://networking-docs.nvidia.com/sharpum/3150)
 
 > 본질: InfiniBand와 RoCE를 이해한다는 것은 port rate를 비교하는 일이 아니라, **HCA·switch·routing·flow control·congestion control·topology가 GPU traffic을 끝까지 어떻게 운반하는지 설명하는 것**이다.
+
+<br>
+
+[IB switch 물리 구조](../interconnect/06-infiniband-switch.md) · [경로별 대역폭 계산](../interconnect/08-path-budget.md).

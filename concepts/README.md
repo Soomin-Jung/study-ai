@@ -17,3 +17,4 @@
 | API·routing·accounting | [Architecture](../architecture/README.md) | 요청 전체 경로 |
 | HBM·SM·RDMA·NVSwitch | [Hardware](../hardware/README.md) | 연산·전송 한계 |
 | CPU ISA·NUMA·PCIe·cgroup | [Computer Systems & OS](../systems/README.md) | 호스트 성능·물리 배치 |
+| SerDes·PCIe transaction·HCA·IB switch·GDRDMA | [하드웨어 통신](../hardware/interconnect/README.md) | 물리 경로·대역폭·오류·혼잡 |

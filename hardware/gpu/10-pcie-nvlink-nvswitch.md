@@ -280,3 +280,7 @@ CUDA Samples의 `p2pBandwidthLatencyTest`는 기능과 상대 비교에 유용�
 - NVIDIA, [Fabric Manager User Guide](https://docs.nvidia.com/datacenter/tesla/fabric-manager-user-guide/)
 
 > 본질: 노드 내부 GPU 통신 성능은 GPU 칩 이름이 아니라, **endpoint가 어느 link와 switch를 몇 번 거쳐 연결됐는지, 그 경로가 실제로 peer transaction을 허용하는지**가 결정한다.
+
+<br>
+
+[전기 신호와 PCIe transaction](../interconnect/01-signals-and-links.md) · [BIOS·PCIe 제어](../interconnect/03-firmware-and-pcie-control.md) · [홉과 물리 병목](../interconnect/04-topology-and-bottlenecks.md).

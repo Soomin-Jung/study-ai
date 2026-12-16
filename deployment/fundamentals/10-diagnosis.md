@@ -56,3 +56,5 @@ TP/EP group은 동기화 경계에서 늦은 rank를 기다릴 수 있다. 평�
 [관측과 실험 심화](../optimization/07-observability-and-experiment-design.md) · [운영 튜닝](../optimization/08-production-tuning-runbook.md).
 
 호스트 원인에 대한 별도 관측: [시스템 메트릭과 병목](../../systems/09-observability.md) · [CPU/GPU/NIC 배치](../../systems/10-serving-placement.md).
+
+[물리 통신 병목의 계측](../../hardware/interconnect/07-measurement.md) · [경로별 비용 계산](../../hardware/interconnect/08-path-budget.md).

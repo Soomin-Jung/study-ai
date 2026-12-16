@@ -55,3 +55,5 @@ NVIDIA의 GPUDirect RDMA 문서는 PCIe 주소 변환 조건 및 topology 제약
 IOMMU 또는 ACS 변경은 DMA isolation 및 가상화 보안에 영향을 줄 수 있으므로 이 교재에서는 무조건 비활성화하라는 처방을 하지 않는다. 공식 플랫폼 지원 조건, 운영 보안 정책, isolated test 및 실제 경로 확인을 우선한다.
 
 공식: [CUDA compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/), [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/), [GPUDirect RDMA](https://docs.nvidia.com/cuda/gpudirect-rdma/), [NCCL GPU troubleshooting](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting/gpu_troubleshooting.html).
+
+[BIOS 및 PCIe 제어](../hardware/interconnect/03-firmware-and-pcie-control.md) · [HCA와 GDRDMA](../hardware/interconnect/05-hca-and-gdrdma.md).

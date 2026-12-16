@@ -59,3 +59,5 @@ lspci -nn
 표기는 NVIDIA 도구 버전의 legend를 우선한다. CPU Affinity/NUMA Affinity는 장치 지역성을 나타내는 힌트이며 GPU 번호가 CUDA_VISIBLE_DEVICES로 재정렬될 수 있다. NIC의 PCI BDF(Bus Device Function, 버스·장치·함수 주소)와 NUMA node도 대조한다.
 
 공식: [nvidia-smi](https://docs.nvidia.com/deploy/nvidia-smi/), [Grace Hopper architecture](https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/), [coherent memory modes](https://developer.nvidia.com/blog/understanding-memory-management-on-hardware-coherent-platforms/), [DCGM topology](https://docs.nvidia.com/datacenter/dcgm/latest/learn/core-services/topology-and-links.html).
+
+[물리 링크와 PCIe transaction](../hardware/interconnect/02-pcie-transactions.md) · [NUMA·홉과 병목](../hardware/interconnect/04-topology-and-bottlenecks.md).

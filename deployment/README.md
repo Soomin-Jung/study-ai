@@ -4,9 +4,9 @@
 
 <br>
 
-## 배포 최적화 개론
+## 배포 최적화
 
-[모델부터 GPU, Scheduler, 메트릭까지 이어지는 통합 개론](fundamentals/README.md) — 13개 장으로 구성한 입문·설계 교재. 기존 세부 교재는 심화 경로로 연결한다.
+[배포 최적화](fundamentals/README.md) — 모델, GPU, Scheduler, 메트릭과 실험 설계.
 
 <br>
 

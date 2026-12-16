@@ -1,4 +1,4 @@
-# 대규모 언어 모델 배포 최적화 개론
+# 배포 최적화
 
 [배포 목차](../README.md) · [수학](../../mathematics/README.md) · [GPU](../../hardware/README.md) · [추론 엔진](../../inference/README.md)
 
@@ -10,6 +10,7 @@ Inference Serving Optimization(추론 서빙 최적화)은 모델 품질을 허�
 
 | 장 | 내용 |
 |---|---|
+| [하드웨어 통신](../../hardware/interconnect/README.md) | 전기 신호, PCIe, BIOS, HCA, IB switch, GDRDMA |
 | [00. 컴퓨터 시스템과 OS](../../systems/README.md) | CPU ISA, NUMA, PCIe/NVLink, Linux, cgroup, 드라이버 |
 | [01. 모델과 자원 회계](01-resource-accounting.md) | 활성 parameter, FLOPs, roofline, prefill/decode |
 | [02. 수치 표현과 양자화](02-model-precision.md) | FP32/BF16/FP16/FP8/FP4/INT, W/A/accumulator, scale |

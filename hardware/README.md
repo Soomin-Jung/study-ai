@@ -36,3 +36,9 @@ FLOPs는 연산 횟수, FLOP/s는 연산 속도, bytes/s는 bandwidth다. arithm
 ## CUDA kernel과 GPU 프로그래밍
 
 [CUDA 독립 교재](cuda/README.md) — Host/device, grid/block/warp, memory coalescing, GEMM tiling, Tensor Core, stream/event, kernel fusion, FlashAttention, profiling.
+
+<br>
+
+## 하드웨어 통신
+
+[하드웨어 통신](interconnect/README.md) — 신호·SerDes·PCIe transaction·firmware·NUMA hop·HCA·InfiniBand switch·GDRDMA·물리 계측과 경로별 비용 계산.

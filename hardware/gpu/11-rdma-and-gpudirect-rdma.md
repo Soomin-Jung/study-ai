@@ -396,3 +396,7 @@ ib_write_bw -d <HCA_DEVICE> --use_cuda=<GPU_INDEX> <SERVER_ADDRESS>
 - linux-rdma, [perftest](https://github.com/linux-rdma/perftest)
 
 > 본질: RDMA를 이해한다는 것은 `빠른 network`라고 부르는 것이 아니라, **등록된 memory, key, queue, completion과 NIC DMA가 어떤 순서로 remote memory operation을 완성하는지 설명하는 것**이다.
+
+<br>
+
+[HCA 내부 데이터 경로](../interconnect/05-hca-and-gdrdma.md) · [물리 병목 계측](../interconnect/07-measurement.md).
