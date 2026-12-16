@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 import re
+import runpy
 import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -92,3 +93,6 @@ if errors:
     print("\n".join(errors))
     sys.exit(1)
 print(f"OK: {count} relative references; SVG XML checked; {nav_count} lesson navigation footers checked")
+
+# The examples use only the standard library, including in CI.
+runpy.run_path(str(ROOT / "tools/check_math_examples.py"), run_name="__main__")

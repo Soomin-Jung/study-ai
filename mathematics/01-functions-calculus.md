@@ -56,7 +56,7 @@ w=0,b=0,x=2,y=1이면 a=.5, gradient=-.25. SGD의 learning rate .1이면 w=.025.
 
 ## Hessian, curvature, Jacobian
 
-Jacobian J의 원소 J_ij=∂y_i/∂x_j는 벡터 함수의 국소 선형 근사다. Hessian은 scalar loss의 이차 미분 행렬. 위 L의 Hessian은 diag(2,6), w2 방향 곡률이 더 크다. 최적화 알고리즘은 방향마다 서로 다른 곡률과 scale을 다뤄야 한다.
+Jacobian J의 원소 J_ij=∂y_i/∂x_j는 벡터 함수의 국소 선형 근사다. Hessian은 scalar loss의 이차 미분 행렬. $L(w_1,w_2)=w_1^2+3w_2^2$의 Hessian은 diag(2,6), w2 방향 곡률이 더 크다. 최적화 알고리즘은 방향마다 서로 다른 곡률과 scale을 다뤄야 한다.
 
 <br>
 

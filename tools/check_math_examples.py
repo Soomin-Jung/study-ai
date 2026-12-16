@@ -76,8 +76,47 @@ def inference():
     near(1e20-(1e20+log(2)), 0)
 
 
+def algebra():
+    # Exact rational arithmetic. Check signs, exclusions and squaring separately.
+    for i in range(-80, 81):
+        x = F(i, 8)
+        near(2*x**3-3*x**2+5, (x-2)*(2*x*x+x+2)+9)
+        if x != 1:
+            near((x*x-1)/(x-1), x+1)
+        if x != -1:
+            near((x-2)/(x+1) > 0, x < -1 or x > 2)
+            near((x-2)**2/(x+1) <= 0, x < -1 or x == 2)
+        if x >= -2:
+            near((x+2)**.5 > x, x < 2)
+        near(sum((y-x)**2 for y in [1, 2, 6]), 14+3*(x-3)**2)
+        if x > 0 and x != 1:
+            near(log(4, x) > 2, 1 < x < 2)
+        if x:
+            near(log(x*x), 2*log(abs(x)))
+    for a, b, c, d in product(range(-2, 3), repeat=4):
+        if a:
+            for x in (-3, 0, 2):
+                near(4*a*(a*x*x+b*x+c), (2*a*x+b)**2-(b*b-4*a*c))
+        det = a*d-b*c
+        if det:
+            u, v = 5, 1
+            x, y = F(d*u-b*v, det), F(a*v-c*u, det)
+            near(a*x+b*y, u)
+            near(c*x+d*y, v)
+    for n in range(1, 51):
+        near(sum(F(18*i, n*n) for i in range(n)), 9-F(9, n))
+        near(sum(F(18*i, n*n) for i in range(1, n+1)), 9+F(9, n))
+    for k in range(-16, 17):
+        x = k*pi/8
+        near(sin(x+pi/2), cos(x))
+        near(sin(2*x+pi/2), cos(2*x))
+    near(log(2)/log(1.2), 3.8017840169239308)
+    near(log1p(exp(-1)), .31326168751822286)
+
+
 if __name__ == '__main__':
+    algebra()
     growth()
     waves()
     inference()
-    print('OK: selected growth, wave, linear algebra, probability and loss examples')
+    print('OK: selected algebra, growth, wave, linear algebra, probability and loss examples')

@@ -15,6 +15,9 @@
 
 ## 실제 교재: AI Mathematics
 
+- [대수학(Algebra)](../mathematics/algebra/README.md)에서 항등식과 방정식을 구별하고 다항식의 근, 정의역, 연립방정식, 역함수를 거쳐 지수와 로그를 읽는다.
+- 논문에서 식을 만났다면 [제곱 오차의 최소화](../mathematics/algebra/02-polynomials-and-equations.md), [로그 우도와 로짓](../mathematics/algebra/09-logarithms-in-ai.md), [삼각함수의 배율과 위상](../mathematics/geometry/03-amplitude-frequency-phase.md)에서 필요한 유도로 돌아간다.
+
 - [수학 교재 인덱스](../mathematics/README.md) — 함수·미분, 활성화 함수와 도함수, 벡터·선형대수, 확률·정규화. SVG 그래프와 재현 코드 포함.
 - [VLM 원리와 기술 계보](../vlm/00-lineage.md) — 수학에서 시각 encoder와 멀티모달 LLM까지 연결하는 사례.
 

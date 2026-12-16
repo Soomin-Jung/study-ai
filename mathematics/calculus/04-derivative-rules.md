@@ -10,11 +10,28 @@
 
 극한의 선형성으로 (af+bg)'=af'+bg'를 얻는다. 곱의 변화는 f(x+h)g(x+h)-f(x)g(x)이며, 중간에 f(x+h)g(x)를 더하고 빼면
 
+다음처럼 하나씩만 변하는 두 차이가 생긴다. $f,g$가 $x$에서 미분 가능하고 $h\ne0$이라고 하자.
+
 ~~~math
-(fg)'=f'g+fg'
+\begin{aligned}
+&\frac{f(x+h)g(x+h)-f(x)g(x)}h\\
+&=f(x+h)\frac{g(x+h)-g(x)}h
+  +g(x)\frac{f(x+h)-f(x)}h\\
+&\longrightarrow f(x)g'(x)+g(x)f'(x).
+\end{aligned}
 ~~~
 
-이다. 두 함수가 모두 변하므로 두 항이 생긴다. 나눗셈은 g≠0에서 역수와 곱의 법칙으로 (f/g)'=(f'g-fg')/g²를 얻는다.
+첫 항에서 $f(x+h)\to f(x)$인 이유는 [미분 가능하면 연속](01-derivative.md)이기 때문이다. 이것이 곱의 미분법(product rule)이다. $f=g=x$이면 두 항이 각각 $x$여서 합이 $2x$다. 도함수끼리 곱하면 1이 되어 틀린다.
+
+이제 $g(x)\ne0$을 더 가정한다. 연속이므로 $|g(x+h)-g(x)|<|g(x)|/2$인 충분히 작은 $h$에서는 $g(x+h)$도 0이 아니다. 역수(reciprocal)의 차를 통분한다.
+
+~~~math
+\frac{1/g(x+h)-1/g(x)}h
+=-\frac{1}{g(x+h)g(x)}\frac{g(x+h)-g(x)}h
+\longrightarrow-\frac{g'(x)}{g(x)^2}.
+~~~
+
+$f/g=f\cdot(1/g)$에 방금 구한 두 공식을 쓰면 $f'/g-fg'/g^2=(f'g-fg')/g^2$다. 이 몫의 미분법(quotient rule)은 분모가 0인 점에서 약분이 가능해도 그 점의 도함수를 보장하지 않는다.
 
 <br>
 

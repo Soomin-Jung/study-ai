@@ -81,6 +81,25 @@ def build():
     b.set(ylim=(-2.6, 2.6), xlim=(-.2, 5.2), aspect="equal")
     save(fig, "algebra-inverse")
 
+    fig, (a,) = panels([""], width=5, height=5)
+    x = np.linspace(-3, np.log2(5), 512)
+    a.plot(x, 2**x, c=BLUE, label=r"$2^x$")
+    a.plot(2**x, x, c=RED, label=r"$\log_2 x$")
+    a.plot([-3, 5], [-3, 5], "--", c=INK, lw=1, label="$y=x$")
+    a.plot([2, 4], [4, 2], ":", lw=1, c=MINT)
+    a.scatter([2, 4], [4, 2], c=[BLUE, RED], zorder=4)
+    a.set(xlim=(-3, 5), ylim=(-3, 5), aspect="equal", xticks=range(-3, 6), yticks=range(-3, 6))
+    a.legend(frameon=False, loc="upper left")
+    save(fig, "exponents-logarithms")
+
+    fig, (a,) = panels([""], width=7)
+    p = np.geomspace(.001, 1, 500)
+    a.plot(p, -np.log(p), c=BLUE)
+    p = np.array([.01, .1, .8, 1])
+    a.scatter(p, -np.log(p), c=RED, zorder=4)
+    a.set(xlabel="Probability  p", ylabel="Loss  (nat)", xlim=(-.02, 1.02), ylim=(-.2, 5))
+    save(fig, "negative-log")
+
 
 if __name__ == "__main__":
     build()

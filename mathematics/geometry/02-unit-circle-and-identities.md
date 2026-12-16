@@ -62,6 +62,23 @@ $b$를 $-b$로 바꾸면 코사인은 그대로이고 사인만 부호가 바뀐
 
 <br>
 
+## 탄젠트의 덧셈정리에서 빠지는 각
+
+탄젠트(tangent)는 세로 좌표와 가로 좌표의 비다. 위 두 덧셈정리(angle addition formulas)로 그 비를 만들고 분자(numerator)와 분모(denominator)를 $\cos a\cos b$로 나눈다.
+
+~~~math
+\tan(a+b)=
+\frac{\sin a\cos b+\cos a\sin b}
+     {\cos a\cos b-\sin a\sin b}
+=\frac{\tan a+\tan b}{1-\tan a\tan b}.
+~~~
+
+맨 왼쪽부터 $\cos(a+b)\ne0$이 필요하다. 마지막 변형에는 $\cos a\ne0,\cos b\ne0$도 필요하다. $a=b=\pi/4$이면 각 탄젠트는 1이지만 분모는 0이다. 합이 $\pi/2$라서 단위원(unit circle)의 가로 좌표가 0이다. 반대로 $a=\pi/2,b=\pi/4$이면 합의 탄젠트는 $-1$이지만 마지막 식에 $\tan a$를 넣을 수 없다. 이 경우에는 합의 사인과 코사인을 먼저 계산해야 한다.
+
+$b=-a$를 대입할 수 있을 때 분자는 0, 분모는 $1+\tan^2 a$다. 이 분모는 $\sin^2 a+\cos^2 a=1$을 $\cos^2 a$로 나누어 얻는 $1/\cos^2 a$와 같다. [탄젠트의 도함수(derivative)](../calculus/04-derivative-rules.md)에도 같은 식이 등장한다.
+
+<br>
+
 ## 배각과 반각에서 부호가 사라지는 단계
 
 $b=a$를 대입하면 $\sin(2a)=2\sin a\cos a$다. 코사인은 $\sin^2 a+\cos^2 a=1$로 한쪽을 없앨 수 있다.
