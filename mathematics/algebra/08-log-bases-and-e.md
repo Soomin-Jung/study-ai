@@ -63,6 +63,9 @@ print(math.log2(x), math.log10(x), math.log(x))
 
 밑 변환식에서 ln x=log₂x×ln2다. 같은 정보를 다른 척도로 표현한 것이다.
 
+
+[로그의 다양한 형태](11-log-transformations.md)에 밑 2·e·10을 같은 축에 겹친 비교 그림이 있다.
+
 <br>
 
 <!-- lesson-nav:start -->

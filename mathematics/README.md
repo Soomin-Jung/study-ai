@@ -6,19 +6,50 @@
 
 <br>
 
-## 기초부터 읽기
+## 학문별 분류
 
-| 순서 | 분야 | 읽는 내용 |
-|---|---|---|
-| 1 | [수학을 읽는 법](00-math-primer/README.md) | 수, 자릿값, 분수, 기호, 그리스 문자, 그래프, 등식, 수열, 삼각함수 |
-| 2 | [대수, 함수, 지수와 로그](algebra/README.md) | 문자 계산, 방정식, 역함수, 지수법칙, 로그 법칙, 밑 2·10·e |
-| 3 | [선형대수](linear-algebra/README.md) | 벡터와 내적, 행렬곱, 소거법, 기저, 역행렬, 고유값, SVD, PCA |
-| 4 | [미적분](calculus/README.md) | 극한, 미분법, 적분법, 자연상수 e, 급수와 Taylor 근사 |
-| 5 | [확률과 통계](probability-statistics/README.md) | 경우의 수, 확률변수, 평균·분산, 우도, 표본화, 신뢰구간, 정보이론 |
-| 6 | [활성화 함수](activations/README.md) | 개별 함수의 출력, 미분, 포화, GLU |
-| 7 | [정규화](normalization/README.md) | LayerNorm, RMSNorm, 통계량과 Jacobian |
-| 8 | [최적화](optimization/README.md) | 경사하강, 수렴, AdamW, Muon |
-| 9 | [공학수학](engineering-math/README.md) | 복소수, 회전, 푸리에, 표본화, 미분방정식, 정밀도 |
+수학의 분야는 서로 겹치며 아래 구분은 학습용 분류다. 분야 전체를 끝내야 다음 분야로 넘어갈 수 있는 것은 아니다.
+
+| 분야 | 내용 |
+|---|---|
+| [기초 산술과 수학 언어](00-math-primer/README.md) | 수, 분수, 기호, 수열, 그래프 |
+| [정수론](number-theory/README.md) | 약수, 소수, 합동식, 정수 인덱스 |
+| [이산수학](discrete-math/README.md) | 논리, 집합, 조합, 그래프 |
+| [대수학과 함수](algebra/README.md) | 식, 방정식, 역함수, 지수·로그, 그래프 변환 |
+| [기하학과 삼각함수](geometry/README.md) | 거리, 각도, 단위원, 삼각함수, 파형 |
+| [선형대수학](linear-algebra/README.md) | 벡터, 행렬, 기저, 고유값, SVD |
+| [해석학의 입문: 미적분](calculus/README.md) | 극한, 연속, 미분, 적분, 급수 |
+| [확률론과 통계학](probability-statistics/README.md) | 사건, 분포, 추정, 우도, 정보이론 |
+| [최적화](optimization/README.md) | 경사하강, 수렴, AdamW, Muon |
+| [공학수학](engineering-math/README.md) | 복소수, 푸리에, 미분방정식, 수치해석 |
+| [AI 응용: 활성화](activations/README.md) · [정규화](normalization/README.md) | 함수·미분·확률통계의 응용 |
+
+<br>
+
+## 기초부터 읽는 순서
+
+~~~mermaid
+flowchart TD
+ A["산술과 수학 기호"] --> B["대수·함수·지수·로그"]
+ A --> N["정수론·이산수학"]
+ B --> G["기하·삼각함수"]
+ B --> C["미적분"]
+ B --> L["선형대수학"]
+ N --> P["확률·통계"]
+ C --> P
+ G --> L
+ C --> E["공학수학"]
+ G --> E
+ L --> E
+ C --> O["최적화"]
+ L --> O
+ P --> O
+ O --> I["AI 응용"]
+ P --> I
+ E --> I
+~~~
+
+처음에는 [기초 산술](00-math-primer/README.md) → [대수·함수](algebra/README.md) → [기하·삼각함수](geometry/README.md) → [선형대수](linear-algebra/README.md)와 [미적분](calculus/README.md) → [확률통계](probability-statistics/README.md)를 권한다. 정수론과 이산수학의 입문은 기초와 병행할 수 있다. 공학수학과 최적화는 앞에서 읽은 개념을 결합한다. 필요한 수식이 등장할 때 관련 학문으로 돌아가는 것도 정상적인 학습 방식이다.
 
 <br>
 
@@ -42,7 +73,7 @@
 
 [행렬곱·GEMM·QKV](../llm/attention/00a-matrix-gemm-to-qkv-from-zero.md) · [Attention](../llm/attention/00-foundations.md) · [VLM](../vlm/README.md) · [추측적 디코딩](../inference/speculative-decoding/03-exact-sampling.md) · [하드웨어 통신](../hardware/interconnect/README.md) · [배포 최적화](../deployment/fundamentals/README.md).
 
-그래프는 정의된 함수의 수치 평가를 나타내며 실제 모델의 활성화 분포나 벤치마크가 아니다. 축과 단위를 확인한다. [기존 그래프 생성 코드](plot_math.py)와 [보강 그래프 생성 코드](plot_review_figures.py), [기초 교재 그래프 생성 코드](plot_foundation_figures.py)를 제공한다. [학습 지도](../learning-paths/core-forge.md).
+그래프는 부호, 계수, 정의역, 축, 이동을 한 번에 하나씩 바꿔 기준 함수와 비교한다. [그래프 생성 코드](plot_atlas.py)는 비교 그림의 원본이다. 그래프는 정의된 함수의 수치 평가를 나타내며 실제 모델의 활성화 분포나 벤치마크가 아니다. 축과 단위를 확인한다. [기존 그래프 생성 코드](plot_math.py)와 [보강 그래프 생성 코드](plot_review_figures.py), [기초 교재 그래프 생성 코드](plot_foundation_figures.py)를 제공한다. [학습 지도](../learning-paths/core-forge.md).
 
 참고 교재: [OpenStax](https://openstax.org/subjects/math), [Mathematics for Machine Learning](https://mml-book.github.io/), [NIST Engineering Statistics Handbook](https://www.itl.nist.gov/div898/handbook/). 수식·설명의 적용 조건을 구분한다.
 

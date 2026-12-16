@@ -83,7 +83,24 @@
       "06-logarithms.md",
       "07-log-laws-and-equations.md",
       "08-log-bases-and-e.md",
-      "09-logarithms-in-ai.md"
+      "09-logarithms-in-ai.md",
+      "10-function-transformations.md",
+      "11-log-transformations.md",
+      "12-growth-and-inverse-scales.md"
+    ],
+    "number-theory": [
+      "01-divisibility-and-primes.md",
+      "02-modular-arithmetic.md"
+    ],
+    "geometry": [
+      "01-coordinate-geometry.md",
+      "02-unit-circle-and-identities.md",
+      "03-amplitude-frequency-phase.md",
+      "04-inverse-trigonometry.md"
+    ],
+    "discrete-math": [
+      "01-logic-and-sets.md",
+      "02-combinatorics-and-graphs.md"
     ]
   }
 }

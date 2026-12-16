@@ -36,6 +36,9 @@
 
 [회전과 RoPE](../03-linear-algebra.md) · [푸리에 분석](../engineering-math/02-fourier-and-sampling.md).
 
+
+[기하학과 삼각함수](../geometry/README.md)에서 특수각, 탄젠트, 역삼각함수, 진폭·주기·위상별 그래프를 이어 읽는다.
+
 <br>
 
 <!-- lesson-nav:start -->

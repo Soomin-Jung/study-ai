@@ -49,5 +49,5 @@
 <br>
 
 <!-- lesson-nav:start -->
-[이전: 이진 로그, 상용로그, 자연로그](08-log-bases-and-e.md) · [상위 목차](README.md)
+[이전: 이진 로그, 상용로그, 자연로그](08-log-bases-and-e.md) · [상위 목차](README.md) · [다음: 함수의 변환](10-function-transformations.md)
 <!-- lesson-nav:end -->

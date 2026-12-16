@@ -48,6 +48,9 @@ b^(log_b x)=x는 x>0에서 성립하고, log_b(b^y)=y는 모든 실수 y에서 �
 
 다음 장에서는 로그 계산법을 지수법칙에서 직접 유도한다.
 
+
+[로그의 다양한 형태](11-log-transformations.md)에서 -ln x, ln(-x), ln|x| 및 이동·배율 변화의 그래프를 비교한다.
+
 <br>
 
 <!-- lesson-nav:start -->

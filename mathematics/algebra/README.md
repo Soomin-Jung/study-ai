@@ -17,6 +17,9 @@
 7. [로그 법칙과 방정식](07-log-laws-and-equations.md)
 8. [이진 로그, 상용로그, 자연로그](08-log-bases-and-e.md)
 9. [로그의 실제 사용: 확률, AI, 시스템](09-logarithms-in-ai.md)
+10. [함수의 변환: 부호, 크기, 이동](10-function-transformations.md)
+11. [로그의 다양한 형태와 그래프](11-log-transformations.md)
+12. [성장률, 로그 축과 점근적 크기](12-growth-and-inverse-scales.md)
 
 참고: [OpenStax Algebra and Trigonometry 2e](https://openstax.org/details/books/algebra-and-trigonometry-2e). 각 장의 계산은 설명용으로 직접 전개하였다.
 
