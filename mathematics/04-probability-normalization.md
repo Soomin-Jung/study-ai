@@ -15,7 +15,7 @@ exp(x)>0이며 exp(a+b)=exp(a)exp(b). log는 역함수이며 곱을 합으로 �
 
 ## 2. 평균, 분산, 표준편차, RMS
 
-평균 μ=Σx_i/n, 분산 v=Σ(x_i−μ)²/n(모집단 정의), RMS=√(Σx_i²/n). RMS²=v+μ². 평균이 0일 때 RMS와 표준편차가 같다.
+[분산 전개](normalization/01-statistics-and-gradients.md)에서 쓰는 Root Mean Square(제곱평균제곱근, RMS)를 함께 계산한다. 평균 μ=Σx_i/n, 분산 v=Σ(x_i−μ)²/n(모집단 정의), RMS=√(Σx_i²/n). RMS²=v+μ². 평균이 0일 때 RMS와 표준편차가 같다.
 
 예 x=[1,2,3]: 평균 2, 분산 2/3, 표준편차≈.8165, RMS≈2.1602. 평균을 제거하는 것과 scale만 바꾸는 것을 구분한다.
 

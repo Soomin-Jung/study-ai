@@ -2,7 +2,7 @@
 
 [수학 목차](../README.md)
 
-수 배열의 의미에서 행렬곱, 기저, 역행렬, 고유값과 특잇값 분해까지 이어간다. 기저를 이해한 후 고유값을 읽는다.
+수 배열의 의미에서 행렬곱, 기저, 역행렬, 고유값과 특잇값 분해까지 이어간다. 4장에서 최소제곱의 잔차 조건을 얻고 5장에서 직교기저로 그 식을 푸는 QR 분해를 읽는다. 7장의 주성분 분석에는 [표본분산](../probability-statistics/02-statistical-inference.md)과 [공분산](../probability-statistics/04-expectation-and-covariance.md)이 필요하다.
 
 <br>
 

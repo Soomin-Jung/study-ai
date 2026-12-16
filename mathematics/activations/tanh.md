@@ -16,11 +16,11 @@ sigmoid의 입력을 2배로 하고 출력을 확대·이동해 (-1,1)로 보낸
 \tanh x=2\sigma(2x)-1,\quad (\tanh x)'=1-\tanh^2 x
 ~~~
 
-x는 함수 입력인 실수 점수다. 출력과 도함수는 서로 다른 수량이다.
+실수 $x$에서 $\cosh x=(e^x+e^{-x})/2$, $\sinh x=(e^x-e^{-x})/2$를 각각 쌍곡코사인과 쌍곡사인이라 한다. 제곱의 차를 인수분해하면 $(\cosh x+\sinh x)(\cosh x-\sinh x)=e^xe^{-x}=1$이다. 그래서 이 좌표는 쌍곡선 위에 놓인다. 두 번째 좌표를 첫 번째로 나눈 것이 쌍곡탄젠트다. $\cosh x$는 항상 양수라 [일반 탄젠트](../geometry/02-unit-circle-and-identities.md)에서 보았던 수직 점근선이 없다.
 
 ![tanh의 이론 함수 그래프](../assets/activation-tanh.svg)
 
-가로축 x는 입력, 세로축은 출력이다. 모델의 실제 activation 분포가 아니다.
+가로축은 실수 입력, 세로축은 함수값이다.
 
 <br>
 

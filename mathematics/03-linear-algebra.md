@@ -34,7 +34,7 @@ rank는 변환의 독립적인 출력 방향 수. [[1,2],[2,4]]의 두 번째 �
 A=U\Sigma V^T,\qquad A_k=\sum_{i=1}^k\sigma_i u_iv_i^T
 ~~~
 
-특잇값을 큰 순서대로 두고 상위 k개만 남기면 Frobenius norm 기준 최적 rank-k 근사다. 오차 제곱은 나머지 특잇값 제곱의 합. LoRA는 pretrained W에 low-rank update ΔW=BA를 학습하는 방식이지 원본 W 전체를 SVD로 잘라내는 방식은 아니다.
+특잇값을 큰 순서대로 두고 상위 k개만 남기면 Frobenius norm 기준 랭크가 k 이하인 행렬 중 최적 근사다. 오차 제곱은 나머지 특잇값 제곱의 합. LoRA는 pretrained W에 low-rank update ΔW=BA를 학습하는 방식이지 원본 W 전체를 SVD로 잘라내는 방식은 아니다.
 
 <br>
 

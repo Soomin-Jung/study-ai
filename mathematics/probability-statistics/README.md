@@ -18,7 +18,9 @@
 
 <br>
 
-## 관련 교재
+## 분포와 추정을 연결하는 순서
+
+밀도와 누적분포의 관계가 낯설다면 2장 직후에 7장의 그림과 [적분](../calculus/03-integral.md)을 먼저 읽는다. 4장의 표준오차는 3장의 공분산 전개를 사용한다. 5장의 추정은 관측한 자료를 고정하고 모수를 움직이며, 6장의 교차 엔트로피는 자료가 나오는 분포를 고정하고 예측 분포를 움직인다.
 
 [조건부 확률](../06-probability-from-events.md) · [Softmax와 교차 엔트로피](../07-softmax-cross-entropy.md) · [Decision의 calibration](../../decision/04-calibration.md)
 

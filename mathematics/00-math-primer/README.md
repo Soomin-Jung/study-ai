@@ -18,7 +18,7 @@
 8. [수열과 급수](09-sequences-and-series.md)
 9. [삼각함수](06-trigonometry.md)
 
-이후 [대수, 함수, 지수와 로그](../algebra/README.md)로 이어진다.
+수열의 무한합과 각도의 회전행렬은 첫 독서에서 개념만 읽고, 각각 [극한](../calculus/00-limits-and-continuity.md)과 [기하학](../geometry/README.md)을 배운 뒤 계산을 다시 따라갈 수 있다. 이후 [대수, 함수, 지수와 로그](../algebra/README.md)로 이어진다.
 
 <br>
 

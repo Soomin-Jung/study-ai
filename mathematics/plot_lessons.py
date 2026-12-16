@@ -88,3 +88,57 @@ for ax,title in zip(rows,['Taylor polynomial at 0','Absolute error']):
     ax.set(xlabel='x',title=title)
     ax.legend(fontsize=9)
 save(fig,'taylor')
+
+fig,rows=plt.subplots(2,2,figsize=(9,6),layout='constrained')
+for ax in rows.flat:
+    axes(ax)
+x=np.linspace(-.2,1.2,401)
+rows[0,0].vlines([0,1],0,[.7,.3],color=blue,lw=3)
+rows[0,0].scatter([0,1],[.7,.3],color=blue)
+rows[0,0].set(title='Bernoulli: P(X = x)',ylim=(-.05,1.1),xlim=(-.2,1.2))
+for i,(a,b,h) in enumerate([(-.2,0,0),(0,1,.7),(1,1.2,1)]):
+    ax=rows[0,1]
+    ax.plot([a,b],[h,h],color=blue,lw=2)
+    if i!=2:
+        ax.scatter(b,h,facecolor='white',edgecolor=blue,zorder=3)
+    if i!=0:
+        ax.scatter(a,h,color=blue,zorder=3)
+ax.set(title='P(X ≤ x)',ylim=(-.05,1.1),xlim=(-.2,1.2))
+a,b=rows[1]
+a.plot([0,.5],[2,2],color=blue,lw=2)
+a.hlines([0,0],[-.2,.5],[0,1.2],colors=blue,lw=2)
+a.fill_between([.1,.3],0,2,color=blue,alpha=.25)
+a.set(title='Uniform density on [0, 0.5]',ylim=(-.1,2.4),xlim=(-.2,1.2))
+a.text(.55,1.1,'Area = 0.4')
+b.plot(x,np.clip(2*x,0,1),color=blue,lw=2)
+b.scatter([.1,.3],[.2,.6],color=red,zorder=4)
+b.set(title='P(Y ≤ y)',ylim=(-.05,1.1),xlim=(-.2,1.2))
+for ax in rows[0]: ax.set_xlabel('x')
+for ax in rows[1]: ax.set_xlabel('y')
+save(fig,'mass')
+
+fig,rows=plt.subplots(1,2,figsize=(9,3.6),layout='constrained')
+a,b=rows
+t=np.linspace(0,1,601)
+a.plot(t,3*np.cos(2*pi*t)+2*np.sin(4*pi*t),color=blue)
+a.set(xlabel='Time (s)',ylabel='Signal',title='3 cos(2πt) + 2 sin(4πt)')
+b.bar([-2,-1,1,2],[1,1.5,1.5,1],color=[red,blue,blue,red],width=.45)
+b.set(xlabel='Frequency (Hz)',ylabel='Magnitude',title='Fourier coefficients |cₖ|',xticks=[-2,-1,0,1,2])
+for ax in rows: axes(ax)
+save(fig,'spectrum')
+
+fig,rows=plt.subplots(1,2,figsize=(9,3.6),layout='constrained')
+for a in rows: axes(a)
+v=np.array([.7,.2,.1])
+w=np.array([.4,.4,.2])
+for i,(p,label) in enumerate([(v,'p'),(w,'q')]):
+    rows[0].bar(np.arange(3)+.36*i-.18,p,width=.34,label=label,color=[blue,red][i],hatch=['','//'][i])
+rows[0].legend()
+rows[0].set(xticks=[0,1,2],xticklabels=['A','B','C'],ylabel='Probability')
+h=-v@np.log(v)
+kl=v@np.log(v/w)
+rows[1].bar([0,1],[h,h],color=blue,label='H(p)')
+rows[1].bar(1,kl,bottom=h,color=red,hatch='//',label='KL(p || q)')
+rows[1].set(xticks=[0,1],xticklabels=['H(p)','H(p,q)'],ylabel='nat',ylim=(0,1.35),xlim=(-.6,1.6))
+rows[1].legend(ncol=2,fontsize=9)
+save(fig,'entropy')

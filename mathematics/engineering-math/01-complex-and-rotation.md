@@ -12,22 +12,31 @@ i²=-1인 i를 도입한다. z=a+bi를 복소평면의 (a,b)로 나타내면 크
 
 <br>
 
-## 오일러 공식
+## 실수의 지수급수에서 회전으로
 
-지수, 사인, 코사인의 멱급수에서 e^(iθ)의 짝수 차수는 cos θ, 홀수 차수는 i sin θ가 된다.
+[테일러 나머지](../calculus/07-series-and-integration.md)를 사인과 코사인에 적용하면 어느 차수에서도 도함수 절댓값이 1 이하이므로 오차가 0으로 간다. 사인을 차례로 미분하면 코사인, 음의 사인, 음의 코사인, 다시 사인이 된다. 원점의 값은 0, 1, 0, −1 순으로 반복된다. 코사인은 한 칸 뒤에서 출발한다. 그래서
 
 ~~~math
-e^{i\theta}=\cos\theta+i\sin\theta
+\sin\theta=\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots,\qquad
+\cos\theta=1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots .
 ~~~
 
-따라서 z=r e^(iθ)로 쓰면 복소수 곱셈에서 크기는 곱하고 각도는 더한다. e^(iθ)의 크기는 1이다. 위상 θ는 2π 주기로 같은 점을 나타낸다.
+복소수 $z$에는 $\sum_{n=0}^{\infty}z^n/n!$로 지수함수를 **정의**한다. 각 항의 크기를 합한 급수는 실수 $e^{|z|}$로 수렴하므로 짝수항과 홀수항을 따로 모을 수 있다. $z=i\theta$를 넣으면 $i^{2k}=(-1)^k$, $i^{2k+1}=i(-1)^k$다. 따라서
+
+~~~math
+e^{i\theta}=\left(1-\frac{\theta^2}{2!}+\cdots\right)
++i\left(\theta-\frac{\theta^3}{3!}+\cdots\right)
+=\cos\theta+i\sin\theta .
+~~~
+
+이것이 오일러 공식이다. 크기는 $\sqrt{\cos^2\theta+\sin^2\theta}=1$이다. 두 각에 대한 식을 곱해 실수부와 허수부를 나누면 [덧셈정리](../geometry/02-unit-circle-and-identities.md)에 의해 각이 더해진다. 따라서 0이 아닌 복소수를 $r e^{i\theta}$로 쓰면 곱에서 크기는 곱하고 위상은 더한다. 위상은 $2\pi$의 정수배만큼 차이가 나도 같은 점이다. 0에서는 위상을 하나로 정할 수 없다.
 
 ~~~math
 e^{i\theta}(x+iy)
 =(x\cos\theta-y\sin\theta)+i(x\sin\theta+y\cos\theta)
 ~~~
 
-이는 실수 2×2 회전행렬과 같다. 복소수 표현이 반드시 복소 dtype으로 계산해야 한다는 뜻은 아니다.
+두 좌표가 실수 회전행렬의 두 행과 일치한다. 계산할 때는 실수 두 개를 한 쌍으로 보관해도 된다.
 
 <br>
 

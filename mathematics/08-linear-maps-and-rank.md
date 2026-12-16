@@ -43,7 +43,7 @@ W∈R^(d_out×d_in)에 직접 update를 학습하면 d_out×d_in개의 parameter
 
 ## 랭크의 범위와 파라미터 회계
 
-m×n 행렬의 rank는 최대 min(m,n)이다. rank(BA)≤min(rank(B),rank(A))≤r이므로 LoRA update의 rank는 r 이하이지만 합 W+BA의 rank가 r 이하가 되는 것은 아니다. 저랭크의 자유도와 실제 저장 parameter 수도 구분한다. SVD에서 U,V의 직교변환에는 반사도 포함될 수 있다. [SVD 유도와 PCA](linear-algebra/05-svd-and-pca.md).
+m×n 행렬의 rank는 최대 min(m,n)이다. rank(BA)≤min(rank(B),rank(A))≤r이므로 LoRA update의 rank는 r 이하이지만 합 W+BA의 rank가 r 이하가 되는 것은 아니다. 저랭크의 자유도와 실제 저장 parameter 수도 구분한다. 가령 $r=1$에서 $B$를 2배로 늘리고 $A$를 절반으로 줄이면 두 배열은 달라져도 $BA$는 같다. 일반적으로 가역인 $r\times r$ 행렬 $S$에 대해 $(BS)(S^{-1}A)=BA$이다. 같은 변화량을 표현하는 인수 쌍이 여러 개여서 저장 숫자 수만으로 독립적인 변화 방향의 수를 알 수 없다. SVD에서 U,V의 직교변환에는 반사도 포함될 수 있다. [SVD 유도와 PCA](linear-algebra/05-svd-and-pca.md).
 
 <br>
 

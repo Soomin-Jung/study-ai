@@ -7,7 +7,7 @@
 
 ## 1. 선형변환만으로 부족한 이유
 
-두 affine layer를 연결하면 $(xW_1+b_1)W_2+b_2=x(W_1W_2)+(b_1W_2+b_2)$다. 깊이를 늘려도 하나의 affine 변환으로 축약 가능하다. 중간에 비선형 함수가 있으면 입력에 따라 서로 다른 변환이 생긴다. 단, Transformer의 attention/normalization 자체도 비선형이므로 FFN activation이 모델 내 유일한 비선형 연산은 아니다.
+입력에 가중행렬을 곱한 뒤 편향을 더하는 층을 affine layer(아핀 층)라 한다. 한 토큰을 행벡터로 놓고 두 아핀 층을 연결하면 $(xW_1+b_1)W_2+b_2=x(W_1W_2)+(b_1W_2+b_2)$다. 깊이를 늘려도 하나의 affine 변환으로 축약 가능하다. 중간에 비선형 함수가 있으면 입력에 따라 서로 다른 변환이 생긴다. 단, Transformer의 attention/normalization 자체도 비선형이므로 FFN activation이 모델 내 유일한 비선형 연산은 아니다.
 
 ![활성화 함수의 출력과 미분](assets/activations.svg)
 

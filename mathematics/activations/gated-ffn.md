@@ -37,7 +37,13 @@ flowchart LR
 
 ## 두 갈래의 gradient와 연산량
 
-m=g⊙u에서 scalar loss L의 각 성분 gradient는 ∂L/∂g_i=(∂L/∂m_i)u_i, ∂L/∂u_i=(∂L/∂m_i)g_i다. 두 projection이 각각 학습되므로 gate와 value가 상호작용한다. bias 없는 row-vector 관례에서 B개 토큰, hidden d, 중간 h이면 3개 행렬의 GEMM FLOPs는 multiply-add=2 기준 약 6Bdh다. activation과 곱셈은 별도 비용이다. 원래 GLU의 sigmoid gate와 SiLU gate를 구별한다. [연쇄법칙](../calculus/02-chain-rule.md).
+m=g⊙u에서 scalar loss L의 각 성분 gradient는 ∂L/∂g_i=(∂L/∂m_i)u_i, ∂L/∂u_i=(∂L/∂m_i)g_i다. $a=xW_g$라 놓고 $s$를 SiLU, $d_m$을 $m$에 대한 손실 기울기 배열이라 쓰자. 한 입력이 두 경로에 모두 쓰였으므로 입력 기울기는
+
+~~~math
+d_x=((d_m\odot u)\odot s'(a))W_g^T+(d_m\odot g)W_u^T.
+~~~
+
+두 괄호가 모두 $B\times h$이고 전치된 행렬은 $h\times d$라서 두 결과를 합할 수 있다. $g_i=0$이면 해당 위치에서 $u_i$ 쪽 기여는 사라지지만 $u_i$와 $s'(a_i)$가 0이 아니면 게이트 쪽 기여는 남을 수 있다. 두 projection이 각각 학습되므로 gate와 value가 상호작용한다. bias 없는 row-vector 관례에서 B개 토큰, hidden d, 중간 h이면 3개 행렬의 GEMM FLOPs는 multiply-add=2 기준 약 6Bdh다. activation과 곱셈은 별도 비용이다. 원래 GLU의 sigmoid gate와 SiLU gate를 구별한다. [연쇄법칙](../calculus/02-chain-rule.md).
 
 <br>
 

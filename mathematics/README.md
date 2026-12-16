@@ -71,9 +71,20 @@ flowchart TD
 
 ## 기술과 연결하기
 
+기술 문서에서 수학으로 돌아올 때는 읽던 식에서 출발한다.
+
+| 기술에서 만난 문제 | 먼저 읽을 계산 | 이어서 읽을 이론 |
+|---|---|---|
+| 언어 모델의 다음 토큰 손실 | [조건부 확률의 곱](06-probability-from-events.md) | [로그 확률과 손실의 미분](07-softmax-cross-entropy.md) |
+| 이미지와 문장 벡터의 유사도 | [내적과 투영](linear-algebra/06-vector-operations.md) | [역코사인과 각도 복원](geometry/04-inverse-trigonometry.md) |
+| GPU의 행렬곱 연산량과 오차 | [행과 열의 합산](linear-algebra/02-matrix-as-map.md) | [표현 간격과 조건수](engineering-math/04-numerical-precision.md) |
+| 분산 추론의 통신 하한과 전체 p95 | [수량과 단위](05-numbers-units-growth.md) | [요청별 짝과 분위수](probability-statistics/02-statistical-inference.md) |
+| 회전 위치 임베딩과 신호 처리 | [각도와 주기](geometry/03-amplitude-frequency-phase.md) | [복소 회전](engineering-math/01-complex-and-rotation.md)과 [표본화](engineering-math/02-fourier-and-sampling.md) |
+| 추측적 디코딩의 기대 수락 길이 | [분포가 겹치는 질량](probability-statistics/03-information-theory.md) | [등비합과 위치별 조건](00-math-primer/09-sequences-and-series.md) |
+
 [행렬곱·GEMM·QKV](../llm/attention/00a-matrix-gemm-to-qkv-from-zero.md) · [Attention](../llm/attention/00-foundations.md) · [VLM](../vlm/README.md) · [추측적 디코딩](../inference/speculative-decoding/03-exact-sampling.md) · [하드웨어 통신](../hardware/interconnect/README.md) · [배포 최적화](../deployment/fundamentals/README.md).
 
-그래프는 부호, 계수, 정의역, 축, 이동을 한 번에 하나씩 바꿔 기준 함수와 비교한다. [그래프 생성 코드](plot_atlas.mjs)는 비교 그림의 원본이다. [추가 비교 그래프](plot_atlas_extra.mjs)는 도함수·분포·행렬변환을 그린다. 그래프는 정의된 함수의 수치 평가를 나타내며 실제 모델의 활성화 분포나 벤치마크가 아니다. 축과 단위를 확인한다. [단위원과 파형, 코사인·탄젠트 변형 및 테일러 오차](plot_lessons.py)는 저장소 루트에서 NumPy와 Matplotlib을 설치한 뒤 <code>python mathematics/plot_lessons.py</code>로 생성한다. [기존 그래프 생성 코드](plot_math.py)와 [보강 그래프 생성 코드](plot_review_figures.py), [기초 교재 그래프 생성 코드](plot_foundation_figures.py)를 제공한다. [학습 지도](../learning-paths/core-forge.md).
+그래프는 부호, 계수, 정의역, 축, 이동을 한 번에 하나씩 바꿔 기준 함수와 비교한다. [그래프 생성 코드](plot_atlas.mjs)는 비교 그림의 원본이다. [추가 비교 그래프](plot_atlas_extra.mjs)는 도함수·분포·행렬변환을 그린다. 그래프는 정의된 함수의 수치 평가를 나타내며 실제 모델의 활성화 분포나 벤치마크가 아니다. 축과 단위를 확인한다. [단위원과 파형, 코사인·탄젠트, 테일러 오차, 분포와 정보량, 주파수 성분](plot_lessons.py)는 저장소 루트에서 NumPy와 Matplotlib을 설치한 뒤 <code>python mathematics/plot_lessons.py</code>로 생성한다. [기존 그래프 생성 코드](plot_math.py)와 [보강 그래프 생성 코드](plot_review_figures.py), [기초 교재 그래프 생성 코드](plot_foundation_figures.py)를 제공한다. [학습 지도](../learning-paths/core-forge.md).
 
 참고 교재: [OpenStax](https://openstax.org/subjects/math), [Mathematics for Machine Learning](https://mml-book.github.io/), [NIST Engineering Statistics Handbook](https://www.itl.nist.gov/div898/handbook/). 수식·설명의 적용 조건을 구분한다.
 
