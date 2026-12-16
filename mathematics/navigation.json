@@ -24,22 +24,30 @@
       "06-trigonometry.md"
     ],
     "calculus": [
+      "00-limits-and-continuity.md",
       "01-derivative.md",
+      "04-derivative-rules.md",
       "02-chain-rule.md",
       "03-integral.md",
-      "04-derivative-rules.md",
+      "06-exp-log-calculus.md",
+      "07-series-and-integration.md",
       "05-multivariable-taylor.md"
     ],
     "linear-algebra": [
       "01-tensor-and-matrix.md",
+      "06-vector-operations.md",
       "02-matrix-as-map.md",
+      "07-linear-systems.md",
       "04-basis-and-inverse.md",
       "03-eigen.md",
       "05-svd-and-pca.md"
     ],
     "probability-statistics": [
+      "00-counting-and-events.md",
       "01-random-variables.md",
+      "04-expectation-and-covariance.md",
       "02-statistical-inference.md",
+      "05-likelihood-and-sampling.md",
       "03-information-theory.md"
     ],
     "activations": [
