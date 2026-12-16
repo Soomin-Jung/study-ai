@@ -2,6 +2,8 @@
 
 [수학 목차](../README.md) · [단원 목차](README.md)
 
+<br>
+
 ## 각도를 수로 표현한다
 
 180°=π rad이다. 30°=π/6, 45°=π/4, 60°=π/3이다. 단위원 위 점 P=(cos θ,sin θ)는 x축 양의 방향에서 반시계로 θ만큼 회전한 점이다. 음수 각도는 시계 방향이다.
@@ -33,20 +35,52 @@ tan θ=sin θ/cos θ이다. cos θ=0인 π/2+kπ에서는 정의되지 않는다
 
 ![탄젠트의 불연속 구간](../assets/atlas-tan.svg)
 
-그래프의 끊긴 부분을 직선으로 이어서는 안 된다.
+사인과 코사인은 모든 실수 각을 받아 −1부터 1까지의 모든 좌표를 지난다. 반 바퀴 뒤에는 두 좌표가 동시에 반대가 되므로 그 비인 탄젠트는 그대로다. $\pi/2$에 왼쪽에서 접근하면 분자는 1에, 분모는 양의 쪽에서 0에 접근한다. 오른쪽에서는 분모만 음의 쪽으로 바뀐다. 따라서 왼쪽 값은 한없이 커지고 오른쪽 값은 한없이 작아진다. 그림의 수직 점선은 두 가지를 나누는 경계다. $-\pi/2$와 $\pi/2$ 사이에서 기울기가 임의의 실수 $m$인 직선 $y=mx$는 원의 오른쪽 반원과 정확히 한 번 만난다. 즉 이 구간 하나에서 탄젠트의 치역이 이미 실수 전체다.
 
 <br>
 
-## 덧셈정리
+## 두 번의 회전을 좌표로 계산하기
 
-각 a를 회전하고 이어 b만큼 회전하면 a+b의 회전이다. 두 2×2 회전행렬을 곱하면
+먼저 각 $a$만큼 회전한 점은 $(\cos a,\sin a)$다. 이 점까지 가는 이동을 가로 성분과 세로 성분으로 나누고 두 이동을 함께 $b$만큼 돌린다. 회전은 평행사변형의 대응 변을 그대로 평행하게 보존하므로 두 이동을 더한 대각선도 같은 각만큼 돌아간다.
+
+오른쪽 한 단위는 $(\cos b,\sin b)$로 간다. 위쪽 한 단위는 여기서 반시계로 90° 더 돌린 $(-\sin b,\cos b)$다. 가로와 세로를 바꾸고 새 가로의 부호를 바꾸는 이유는 오른쪽 방향이 위로, 위쪽 방향이 왼쪽으로 가기 때문이다. 따라서 최종 위치는
 
 ~~~math
-\cos(a+b)=\cos a\cos b-\sin a\sin b,\qquad
-\sin(a+b)=\sin a\cos b+\cos a\sin b
+(\cos a)(\cos b,\sin b)+(\sin a)(-\sin b,\cos b).
 ~~~
 
-가 나온다. a=b를 대입하면 sin 2a=2sin a cos a, cos 2a=cos²a−sin²a이다. [복소수와 회전](../engineering-math/01-complex-and-rotation.md).
+한 번에 $a+b$만큼 돌린 점과 두 좌표가 같아야 한다.
+
+~~~math
+\begin{aligned}
+\cos(a+b)&=\cos a\cos b-\sin a\sin b,\\
+\sin(a+b)&=\sin a\cos b+\cos a\sin b.
+\end{aligned}
+~~~
+
+$b$를 $-b$로 바꾸면 코사인은 그대로이고 사인만 부호가 바뀐다. 따라서 $\cos(a-b)=\cos a\cos b+\sin a\sin b$, $\sin(a-b)=\sin a\cos b-\cos a\sin b$다. 두 벡터의 내적에서 각의 **차**가 등장하는 근거이기도 하다.
+
+<br>
+
+## 배각과 반각에서 부호가 사라지는 단계
+
+$b=a$를 대입하면 $\sin(2a)=2\sin a\cos a$다. 코사인은 $\sin^2 a+\cos^2 a=1$로 한쪽을 없앨 수 있다.
+
+~~~math
+\cos(2a)=\cos^2a-\sin^2a
+=2\cos^2a-1=1-2\sin^2a.
+~~~
+
+$2a=\theta$로 놓고 제곱 항을 한쪽에 모으면
+
+~~~math
+\cos^2(\theta/2)=\frac{1+\cos\theta}{2},\qquad
+\sin^2(\theta/2)=\frac{1-\cos\theta}{2}.
+~~~
+
+제곱근을 취하면 절댓값까지 결정된다. 예컨대 $\theta=3\pi/2$이면 두 제곱이 모두 $1/2$이지만 반각 $3\pi/4$는 둘째 사분면이다. 따라서 코사인은 $-\sqrt2/2$, 사인은 $\sqrt2/2$다. 원래 각에 한 바퀴를 더하면 반각은 반 바퀴 달라지므로 원래 코사인값 하나만으로 두 부호를 복원할 수 없다.
+
+[OpenStax 삼각 항등식 표](https://math.libretexts.org/Workbench/Algebra_and_Trigonometry_2e_%28OpenStax%29/14%3A_Appendix/14.01%3A_Proofs_Identities_and_Toolkit_Functions)에서 합차식의 부호를 대조할 수 있다. 같은 회전을 [복소수의 곱](../engineering-math/01-complex-and-rotation.md)으로도 표현한다.
 
 <br>
 

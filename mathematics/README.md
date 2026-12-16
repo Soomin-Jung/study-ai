@@ -73,7 +73,7 @@ flowchart TD
 
 [행렬곱·GEMM·QKV](../llm/attention/00a-matrix-gemm-to-qkv-from-zero.md) · [Attention](../llm/attention/00-foundations.md) · [VLM](../vlm/README.md) · [추측적 디코딩](../inference/speculative-decoding/03-exact-sampling.md) · [하드웨어 통신](../hardware/interconnect/README.md) · [배포 최적화](../deployment/fundamentals/README.md).
 
-그래프는 부호, 계수, 정의역, 축, 이동을 한 번에 하나씩 바꿔 기준 함수와 비교한다. [그래프 생성 코드](plot_atlas.mjs)는 비교 그림의 원본이다. [추가 비교 그래프](plot_atlas_extra.mjs)는 도함수·분포·행렬변환을 그린다. 그래프는 정의된 함수의 수치 평가를 나타내며 실제 모델의 활성화 분포나 벤치마크가 아니다. 축과 단위를 확인한다. [기존 그래프 생성 코드](plot_math.py)와 [보강 그래프 생성 코드](plot_review_figures.py), [기초 교재 그래프 생성 코드](plot_foundation_figures.py)를 제공한다. [학습 지도](../learning-paths/core-forge.md).
+그래프는 부호, 계수, 정의역, 축, 이동을 한 번에 하나씩 바꿔 기준 함수와 비교한다. [그래프 생성 코드](plot_atlas.mjs)는 비교 그림의 원본이다. [추가 비교 그래프](plot_atlas_extra.mjs)는 도함수·분포·행렬변환을 그린다. 그래프는 정의된 함수의 수치 평가를 나타내며 실제 모델의 활성화 분포나 벤치마크가 아니다. 축과 단위를 확인한다. [단위원과 파형, 코사인·탄젠트 변형 및 테일러 오차](plot_lessons.py)는 저장소 루트에서 NumPy와 Matplotlib을 설치한 뒤 <code>python mathematics/plot_lessons.py</code>로 생성한다. [기존 그래프 생성 코드](plot_math.py)와 [보강 그래프 생성 코드](plot_review_figures.py), [기초 교재 그래프 생성 코드](plot_foundation_figures.py)를 제공한다. [학습 지도](../learning-paths/core-forge.md).
 
 참고 교재: [OpenStax](https://openstax.org/subjects/math), [Mathematics for Machine Learning](https://mml-book.github.io/), [NIST Engineering Statistics Handbook](https://www.itl.nist.gov/div898/handbook/). 수식·설명의 적용 조건을 구분한다.
 
