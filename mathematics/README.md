@@ -53,6 +53,16 @@ flowchart TD
 
 <br>
 
+## 서로 다른 과목을 함께 읽어야 하는 지점
+
+| 궁금한 문제 | 먼저 읽을 근거 | 그 근거가 쓰이는 계산 |
+|---|---|---|
+| 직교하는 고유방향이 왜 존재할까 | [닫힌 구간의 극값과 단위구면](calculus/00-limits-and-continuity.md) | [스펙트럼 정리](linear-algebra/03-eigen.md) → [저랭크 근사의 두 오차](linear-algebra/05-svd-and-pca.md) |
+| 표본에서 평균을 빼면 왜 한 차원이 줄까 | [직교기저와 투영](linear-algebra/04-basis-and-inverse.md) | [표본분산과 t분포](probability-statistics/02-statistical-inference.md) → [층 정규화의 미분](normalization/01-statistics-and-gradients.md) |
+| 보폭을 줄이면 항상 더 정확해질까 | [테일러 오차](calculus/07-series-and-integration.md) | [이산화 오차](engineering-math/03-differential-equations.md)와 [잡음이 있는 경사하강](optimization/01-gradient-and-adam.md) |
+
+<br>
+
 ## 논문 수식에서 대수학으로 돌아가기
 
 [대수학(algebra) 개념서](algebra/README.md)에서 기호를 읽는 순서와 각 식의 유도 위치를 찾을 수 있다. 분모를 지워도 되는지 궁금하면 [약분과 정의역](algebra/02a-domain-and-sign.md), 평균을 왜 빼는지 궁금하면 [완전제곱과 제곱 오차](algebra/02-polynomials-and-equations.md), 토큰마다 로그를 더하는 이유가 궁금하면 [확률의 곱과 로그](algebra/09-logarithms-in-ai.md)에서 시작한다.
@@ -90,7 +100,7 @@ flowchart TD
 
 [행렬곱·GEMM·QKV](../llm/attention/00a-matrix-gemm-to-qkv-from-zero.md) · [Attention](../llm/attention/00-foundations.md) · [VLM](../vlm/README.md) · [추측적 디코딩](../inference/speculative-decoding/03-exact-sampling.md) · [하드웨어 통신](../hardware/interconnect/README.md) · [배포 최적화](../deployment/fundamentals/README.md).
 
-그래프는 부호, 계수, 정의역, 축, 이동을 한 번에 하나씩 바꿔 기준 함수와 비교한다. [다항식·방정식·역함수 그림](plot_algebra.py)은 <code>python mathematics/plot_algebra.py</code>로 재생성한다. [그래프 생성 코드](plot_atlas.mjs)는 비교 그림의 원본이다. [추가 비교 그래프](plot_atlas_extra.mjs)는 도함수·분포·행렬변환을 그린다. 그래프는 정의된 함수의 수치 평가를 나타내며 실제 모델의 활성화 분포나 벤치마크가 아니다. 축과 단위를 확인한다. [단위원과 파형, 코사인·탄젠트, 테일러 오차, 분포와 정보량, 주파수 성분](plot_lessons.py)는 저장소 루트에서 NumPy와 Matplotlib을 설치한 뒤 <code>python mathematics/plot_lessons.py</code>로 생성한다. [기초 함수·활성화·할선·리만 합 그림](plot_examples.py)은 <code>python -B mathematics/plot_examples.py</code>로 만든다. [기존 그래프 생성 코드](plot_math.py)와 [보강 그래프 생성 코드](plot_review_figures.py), [기초 교재 그래프 생성 코드](plot_foundation_figures.py)를 제공한다. [학습 지도](../learning-paths/core-forge.md).
+그래프는 부호, 계수, 정의역, 축, 이동을 한 번에 하나씩 바꿔 기준 함수와 비교한다. [다항식·방정식·역함수 그림](plot_algebra.py)은 <code>python mathematics/plot_algebra.py</code>로 재생성한다. [그래프 생성 코드](plot_atlas.mjs)는 비교 그림의 원본이다. [추가 비교 그래프](plot_atlas_extra.mjs)는 도함수·분포·행렬변환을 그린다. 그래프는 정의된 함수의 수치 평가를 나타내며 실제 모델의 활성화 분포나 벤치마크가 아니다. 축과 단위를 확인한다. [단위원과 파형, 코사인·탄젠트, 테일러 오차, 분포와 정보량, 주파수 성분](plot_lessons.py)는 저장소 루트에서 NumPy와 Matplotlib을 설치한 뒤 <code>python mathematics/plot_lessons.py</code>로 생성한다. [기초 함수·활성화·할선·리만 합 그림](plot_examples.py)은 <code>python -B mathematics/plot_examples.py</code>로 만든다. [기존 그래프 생성 코드](plot_math.py)와 [보강 그래프 생성 코드](plot_review_figures.py), [기초 교재 그래프 생성 코드](plot_foundation_figures.py)를 제공한다. [이산화 간격 비교](plot_euler.py)와 [고유방향과 학습률 그림](plot_spectral.py)은 파이썬 표준 라이브러리만으로 생성한다. 기존 생성기 중 파일명이 plot_math.py, plot_review_figures.py, plot_foundation_figures.py인 세 개는 비교용 그림을 assets/reproduced에 저장하므로 원본과 배치가 다를 수 있다. [학습 지도](../learning-paths/core-forge.md).
 
 참고 교재: [OpenStax](https://openstax.org/subjects/math), [Mathematics for Machine Learning](https://mml-book.github.io/), [NIST Engineering Statistics Handbook](https://www.itl.nist.gov/div898/handbook/). 수식·설명의 적용 조건을 구분한다.
 

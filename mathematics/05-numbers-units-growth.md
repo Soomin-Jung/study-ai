@@ -16,7 +16,17 @@
 | 대역폭 W | byte/s | 초당 전달량 |
 | 산술 집약도 I | FLOP/byte | 이동 데이터당 연산 |
 
-F/P와 B/W는 모두 second다. 실행과 전송이 완벽히 겹치면 전체 시간의 하한은 두 값 중 큰 값이다. 직렬 실행이라면 합이 기본 모델이다. 실제 장비는 launch, synchronization, memory latency와 utilization의 제약을 받는다.
+F/P와 B/W는 모두 second다. $P,W$를 각각 넘을 수 없는 처리율로 두면 소요 시간 $t$ 동안 $F\le Pt$, $B\le Wt$가 동시에 성립한다. 따라서 겹침 여부와 무관하게 $t\ge\max(F/P,B/W)$다. 두 작업이 각자 최고 속도로 실행되고 짧은 쪽이 긴 쪽에 완전히 겹칠 때 이 하한에 도달한다.
+
+$F,B>0$이면 이를 처리율로 바꿀 수 있다.
+
+~~~math
+\frac Ft\le \min\left(P,\frac FB W\right)=\min(P,IW).
+~~~
+
+두 상한이 같아지는 $I=P/W$가 경계다. 그 아래에서는 데이터 이동량을 절반으로 줄이면 $IW$가 두 배가 되지만 실제 상한은 여전히 $P$를 넘지 못한다. 이때 $B$는 선택한 메모리 경계를 실제로 통과한 바이트 수다. 같은 가중치도 여러 번 읽으면 그만큼 누적한다.
+
+연산과 전송을 차례로 수행하면 두 시간의 합이 하한이다. 실제 장비는 launch, synchronization, memory latency와 utilization의 제약을 받는다.
 
 십진 단위 GB=10^9 bytes와 이진 GiB=2^30 bytes를 구분한다. 80GB는 약 74.5GiB다. 모델 parameter 수는 element 개수이고 weight bytes는 dtype에 따라 달라진다. FP8이라도 scale, alignment, 다른 dtype의 tensor가 더해질 수 있다.
 

@@ -51,6 +51,10 @@ LayerNorm은 일반적인 Transformer에서 token마다 hidden feature 통계를
 
 <br>
 
+통계를 계산하는 축이 달라지면 한 입력이 다른 출력에 미치는 범위도 달라진다. [정규화의 미분](01-statistics-and-gradients.md)에서 한 묶음의 모든 성분을 함께 이동했을 때 어느 방향의 변화가 사라지는지 계산한다.
+
+<br>
+
 ## RMSNorm은 왜 평균을 빼지 않는가
 
 ~~~math

@@ -50,7 +50,7 @@ z=wx+b,\quad a=\sigma(z),\quad L=(a-y)^2/2
 \frac{\partial L}{\partial w}=(a-y)\,a(1-a)\,x
 ~~~
 
-w=0,b=0,x=2,y=1이면 a=.5, gradient=-.25. SGD의 learning rate .1이면 w=.025. activation의 기울기가 작다면 뒤에서 큰 gradient가 전달되어도 앞쪽으로 작게 전달된다. 깊은 네트워크에서는 여러 Jacobian의 곱이 나타나므로 vanishing/exploding gradient가 발생할 수 있다. 실제 네트워크는 residual 등 여러 경로를 가지므로 단순한 곱만으로 전체 현상을 설명하지 않는다.
+w=0,b=0,x=2,y=1이면 a=.5, gradient=-.25. SGD의 learning rate .1이면 w=.025. 활성화 함수의 국소 기울기가 0.01이면 이 경로로 전달되는 기울기는 들어온 값의 1%다. 들어온 값이 10,000이라면 결과는 100이므로 절댓값 자체가 작다고 단정할 수는 없다. 깊은 네트워크에서는 여러 Jacobian의 곱이 나타나므로 vanishing/exploding gradient가 발생할 수 있다. 실제 네트워크는 residual 등 여러 경로를 가지므로 단순한 곱만으로 전체 현상을 설명하지 않는다.
 
 <br>
 

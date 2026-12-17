@@ -26,7 +26,7 @@ P(B\mid A)=\frac{P(A\cap B)}{P(A)},\qquad P(A)>0
 P(A\cap B)=P(B\mid A)P(A)=P(A\mid B)P(B)
 ~~~
 
-이 관계를 정리하면 Bayes rule을 얻는다.
+양쪽 조건부 확률을 모두 쓰려면 $P(A)>0$에 더해 $P(B)>0$이어야 한다. 마지막 등식을 $P(B)$로 나누면 베이즈 정리를 얻는다.
 
 ~~~math
 P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}

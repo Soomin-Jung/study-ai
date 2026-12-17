@@ -33,7 +33,7 @@ $0<s<1$에서는 둘 다 양수다. 따라서 수열은 증가하며 1로 위가
 
 ![cubic Newton–Schulz의 특잇값 변환](../assets/math-review-newton-schulz.svg)
 
-실제 Muon은 빠른 유한 반복을 위한 별도 계수의 quintic polynomial을 사용하므로 위 cubic 식과 정확히 같지 않다. 원 구현의 계수와 scaling은 실험적으로 선택되었으며 모든 특잇값이 정확히 1로 수렴한다고 주장하지 않는다. 실제 업데이트에 weight decay, momentum/Nesterov, matrix aspect-ratio scaling 및 다른 parameter용 optimizer가 결합될 수 있다.
+[PyTorch Muon의 공개 인자](https://docs.pytorch.org/docs/main/generated/torch.optim.Muon.html)에 제시된 계수 $(3.4445,-4.775,2.0315)$를 쓰는 5차식은 $g(s)=3.4445s-4.775s^3+2.0315s^5$다. 직접 1을 대입하면 $g(1)=0.701$이다. 앞의 3차 반복과 달리 1이 고정점조차 아니므로 앞에서 증명한 단조수렴을 이 식에 적용할 수 없다. 위 그림은 3차식만 나타낸다. 실제 배포에서는 설치한 버전의 계수와 반복 횟수를 확인해야 한다. 원 구현의 계수와 scaling은 실험적으로 선택되었으며 모든 특잇값이 정확히 1로 수렴한다고 주장하지 않는다. 실제 업데이트에 weight decay, momentum/Nesterov, matrix aspect-ratio scaling 및 다른 parameter용 optimizer가 결합될 수 있다.
 
 공식 근거: [Keller Jordan, Muon](https://kellerjordan.github.io/posts/muon/), [PyTorch Muon](https://docs.pytorch.org/docs/main/generated/torch.optim.Muon.html).
 

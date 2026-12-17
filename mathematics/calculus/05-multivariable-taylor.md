@@ -35,7 +35,13 @@ J=\begin{bmatrix}2x&1\\y&x\end{bmatrix}
 L(w+\delta)\approx L(w)+\nabla L(w)^T\delta+\frac12\delta^TH(w)\delta
 ~~~
 
-Hessian(헤세 행렬) H_ij=∂²L/(∂w_i∂w_j)다. 1/2는 일차 기울기 변화가 이동 과정에서 누적되는 적분 계수다. L(a,b)=a²+3b²에서는 H=diag(2,6)이며 이차 근사가 정확하다.
+헤세 행렬(Hessian)의 성분은 $H_{ij}=\partial^2 L/(\partial w_i\partial w_j)$다. 두 번 연속 미분 가능하다고 하고 선분 위에서 $g(t)=L(w+t\delta)$라 놓자. 연쇄법칙을 두 번 쓰면 $g'(0)=\nabla L(w)^T\delta$, $g''(t)=\delta^TH(w+t\delta)\delta$다. [한 변수 테일러의 적분 나머지](07-series-and-integration.md)를 $t=1$에서 쓰면
+
+~~~math
+g(1)-g(0)-g'(0)=\int_0^1(1-t)\delta^TH(w+t\delta)\delta\,dt.
+~~~
+
+선분 전체에서 $H$를 출발점 값으로 고정하면 $\int_0^1(1-t)\,dt=1/2$가 남는다. 실제로 버린 항은 적분 안의 행렬을 $H(w+t\delta)-H(w)$로 바꾼 값이다. 연속성 때문에 이 차이는 이동이 짧아질수록 선분 전체에서 작아진다. 양쪽에 $\delta$가 한 번씩 더 곱해지므로 오차를 $\|\delta\|^2$으로 나눈 값도 0으로 간다. L(a,b)=a²+3b²에서는 H=diag(2,6)이며 이차 근사가 정확하다.
 
 ![곡률이 다른 방향의 손실 등고선](../assets/math-review-contour.svg)
 

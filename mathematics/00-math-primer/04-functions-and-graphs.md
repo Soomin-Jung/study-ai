@@ -42,7 +42,7 @@ $a<b$일 때 $1/a-1/b=(b-a)/(ab)$다. 두 입력이 양수이면 이 차가 양�
 
 ![시그모이드](../assets/primer-sigmoid.svg)
 
-실수 전체를 0과 1 사이로 보낸다. 가운데는 민감하고 양끝은 변화가 작다. 이 곡선이 왜 나오는지는 [활성화 함수](../02-activations.md) 및 [Softmax와 cross entropy](../07-softmax-cross-entropy.md)에서 이어간다.
+이 장에서는 $\sigma(x)=1/(1+e^{-x})$를 쓴다. $e$는 약 2.718인 [자연상수](../algebra/08-log-bases-and-e.md)다. 지수 부분은 항상 양수이므로 분모가 1보다 커져 $0<\sigma(x)<1$이다. $x=0$에서는 분모가 2이고, $x$가 커질수록 $e^{-x}$가 작아져 출력은 1에 가까워진다. 가운데는 민감하고 양끝은 변화가 작다. 이 곡선이 왜 나오는지는 [활성화 함수](../02-activations.md) 및 [Softmax와 cross entropy](../07-softmax-cross-entropy.md)에서 이어간다.
 
 그래프의 축을 먼저 읽으면 함수가 입력을 확대하는지 압축하는지, 어떤 정보를 잃는지 해석할 수 있다.
 

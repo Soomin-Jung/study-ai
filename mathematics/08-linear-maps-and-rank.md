@@ -2,7 +2,7 @@
 
 [수학 목차](README.md) · [벡터·행렬](03-linear-algebra.md) · [GEMM에서 QKV까지](../llm/attention/00a-matrix-gemm-to-qkv-from-zero.md)
 
-선형변환 A는 A(x+y)=Ax+Ay, A(cx)=cAx를 만족한다. basis vector를 어디로 보내는지 알면 모든 vector의 변환이 결정된다. 행렬의 각 열은 입력 basis vector의 변환 결과다. affine의 bias는 원점을 이동하므로 엄밀한 선형변환과 구분한다.
+선형변환 A는 A(x+y)=Ax+Ay, A(cx)=cAx를 만족한다. basis vector를 어디로 보내는지 알면 모든 vector의 변환이 결정된다. 표준 좌표로 적은 행렬의 각 열은 입력 표준기저 벡터의 변환 결과다. affine의 bias는 원점을 이동하므로 엄밀한 선형변환과 구분한다.
 
 <br>
 

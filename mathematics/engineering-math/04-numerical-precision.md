@@ -77,6 +77,8 @@ Log-sum-exp에서 최대값을 빼는 방법, variance의 안정적인 누적, �
 
 따라서 조건수는 최악의 상대 증폭 상한이다. 모든 방향이 같은 배율로 증폭되는 것은 아니다. 열이 독립인 $A$에서 $A^TA$의 고유값은 [특잇값](../linear-algebra/05-svd-and-pca.md)의 제곱이므로 정규방정식의 조건수는 원래의 제곱이다. [QR 분해](../linear-algebra/04-basis-and-inverse.md)를 쓰는 이유가 여기에 있다. 합산의 상쇄는 [분산 누적](../normalization/01-statistics-and-gradients.md), 지수 계산의 범위와 큰 값의 차는 [로그 확률](../07-softmax-cross-entropy.md)에서 따로 다룬다.
 
+<br>
+
 ## 반복해서 풀 때 어느 시점에 멈출까
 
 근삿값 $x_k$를 식에 넣고 남는 차이 $r_k=b-Ax_k$를 잔차라 한다. 정답 $x_*$와의 차이를 $e_k=x_*-x_k$라 하면 $r_k=Ae_k$다. 잔차의 일부를 더하는 리처드슨 반복은

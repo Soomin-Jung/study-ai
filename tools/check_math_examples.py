@@ -114,9 +114,61 @@ def algebra():
     near(log1p(exp(-1)), .31326168751822286)
 
 
+def review_examples():
+    # Geometric remainder and worst-direction versus aggregate error.
+    for ratio in (F(-3, 4), F(0), F(1, 2)):
+        for n in range(1, 16):
+            partial = sum(ratio**i for i in range(n))
+            near(1/(1-ratio)-partial, ratio**n/(1-ratio))
+    near(20/21.25, 16/17)
+    near(sum(v*v for v in (1, .5)), 1.25)
+    for k in range(101):
+        theta = k*pi/100
+        assert cos(theta)**2 + .25*sin(theta)**2 <= 1 + 1e-14
+    near(3.4445 - 4.775 + 2.0315, .701)
+    for h in (.5, 1, 1.5, 2):
+        n = round(6/h)
+        states = [1.]
+        for _ in range(n):
+            states.append(states[-1] - h*states[-1])
+        near(states[-1], (1-h)**n)
+        assert abs(exp(-6)-states[-1]) <= 3*h
+    # Check the full LayerNorm derivative by central differences.
+    values = [1., 2., 5.]
+    eps = .01
+
+    def center(x):
+        return [v - sum(x)/len(x) for v in x]
+
+    def scale(c):
+        return (sum(v*v for v in c)/len(c)+eps)**.5
+
+    def normalize(x):
+        c = center(x)
+        return [v/scale(c) for v in c]
+
+    c = center(values)
+    s = scale(c)
+    for h in ([1., 1., 1.], c, [3., -4., 1.], [1., 0., 0.]):
+        dot = sum(v*t for v, t in zip(c, h))
+        step = 1e-5
+        plus, minus = [normalize([v+d*t for v, t in zip(values, h)])
+                       for d in (step, -step)]
+        for i, v in enumerate(center(h)):
+            estimate = (plus[i]-minus[i])/(2*step)
+            exact = v/s - c[i]*dot/(3*s**3)
+            assert abs(exact-estimate) < 1e-8
+    # Identical bucket counts can hide different order statistics.
+    for tail in (101, 499):
+        data = [100]*90 + [tail]*10
+        assert sum(x <= 100 for x in data) == 90
+        assert abs(data[94] - 300) == 199
+
+
 if __name__ == '__main__':
     algebra()
     growth()
     waves()
     inference()
+    review_examples()
     print('OK: selected algebra, growth, wave, linear algebra, probability and loss examples')

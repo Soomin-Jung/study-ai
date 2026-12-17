@@ -103,7 +103,7 @@ SwiGLU FFN에서
 G=\mathrm{SiLU}(XW_g),\qquad U=XW_u,\qquad Y=(G\odot U)W_d
 ~~~
 
-G와 U는 서로 다른 학습 가능한 projection. σ gate인 원래 GLU와 달리 SwiGLU의 SiLU 값은 0~1로 제한되지 않는다. 따라서 확률 gate가 아니라 입력 의존적인 곱셈 modulation이다.
+토큰 수를 $T$, 입력 폭을 $D$, 중간 폭을 $F$라 하자. $W_g,W_u$는 각각 $D\times F$인 학습 행렬이다. $U$는 선형변환의 출력이고 $G$는 다른 선형변환에 SiLU까지 적용한 결과다. σ gate인 원래 GLU와 달리 SwiGLU의 SiLU 값은 0~1로 제한되지 않는다. 따라서 확률 gate가 아니라 입력 의존적인 곱셈 modulation이다.
 
 작은 예: G 이전 값 -1, U=3이면 SiLU(-1)×3≈−.807. G 이전 값 2, U=3이면 약 5.285. 이것은 한 feature에 대한 설명이며 실제 게이트는 행렬로 계산한다.
 
